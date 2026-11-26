@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "sweep-acycloids-not-oriented-matroids"
-  description: "Pure core Lean 4 (zero Mathlib imports) formalization answering Padrol–Philippe (Combinatorica 44, 2024) Question 7.21 in the negative in every VC-dimension rank r >= 4 via window sweep acycloids W(n, m) (9 of 9 claims proved in Lean; zero sorry, zero native_decide, standard axioms only). Rank 3 remains open. Companion page: https://mathdiscoveries.org/results/sweep-acycloids-not-oriented-matroids."
+  description: "Pure core Lean 4 (zero Mathlib imports) formalization answering Padrol–Philippe (Combinatorica 44, 2024) Question 7.21 in the negative in every VC-dimension rank r >= 4 via window sweep acycloids W(n, m) (main results: 8 of 11 in Lean (73%, plus Lemma 6 = 9 compared Lean theorems) and 3 by written literature transfer; zero sorry, zero native_decide, standard axioms only). Rank 3 remains open. Companion page: https://mathdiscoveries.org/results/sweep-acycloids-not-oriented-matroids."
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/sweep-acycloids-not-oriented-matroids"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint stating and proving all nine compared theorems in writing; this package formalizes all 9 of 9 claims in pure core Lean 4 (zero Mathlib imports). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+    note: "Companion preprint stating and proving all nine compared theorems in writing; this package formalizes 8 of 11 main results (73%) plus Lemma 6 (9 compared Lean theorems in total) in pure core Lean 4 (zero Mathlib imports), while 3 main claims rely on written transfers from Padrol–Philippe (2024). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
   - title: "Sweeps, polytopes, oriented matroids, and allowable graphs of permutations"
     authors:
       - "Arnau Padrol"
@@ -54,7 +54,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Main results: 9 of 9 claims proved in pure core Lean 4 (100%, zero Mathlib imports, zero sorry, zero native_decide, standard axioms only), answering Padrol–Philippe Question 7.21 in the negative in every VC-dimension rank r >= 4 via W(n, m) for 3 <= m <= n/2 and proving realizability for m <= 2 over every linearly ordered commutative ring with 0 < 1. The rank-3 case remains open."
+  scope: "Main results: 8 of 11 in Lean (73%, plus Lemma 6 = 9 compared Lean theorems covering 58 of 58 public declarations in Verify.lean, zero Mathlib imports, zero sorry, zero native_decide, standard axioms only) · 3 by written proof (literature transfers via Padrol–Philippe Theorem 7.15, Theorem 7.19, and Corollary 7.20). Answers Padrol–Philippe Question 7.21 in the negative in every VC-dimension rank r >= 4 via W(n, m) for 3 <= m <= n/2 and proves realizability for m <= 2 over every linearly ordered commutative ring with 0 < 1. The rank-3 case remains open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -77,7 +77,7 @@ automation:
   notes: "Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None; blind cross-family statement-fidelity audit confirmed 9 of 9 claims exact in Lean. Identifying W(n, m) as a simple sweep acycloid uses the Padrol–Philippe (2024) Theorem 7.15 transfer from simple allowable graphs of permutations, while the underlying reversal, isometric simple-swap walk, single-pair flip, and transitivity properties are proved directly in Lean. The rank-3 case of Question 7.21 remains open."
+  divergences: "None on the 9 compared Lean theorems; blind cross-family statement-fidelity audit confirmed all 9 Lean theorems exact. Identifying W(n, m) as a simple sweep acycloid, deducing strictness in Padrol–Philippe Theorem 7.19, and linking the da Silva criterion use the 3 written literature transfers (Padrol–Philippe Theorem 7.15, Theorem 7.19, and Corollary 7.20), so overall companion-paper coverage is 8 of 11 main results in Lean (73%) · 3 by written proof. The rank-3 case of Question 7.21 remains open."
 
 review:
   status: agent-reviewed
@@ -86,7 +86,7 @@ review:
   notes: "All 58 public declarations in SweepAcycloid are checked via SweepAcycloid/Verify.lean (zero sorry, zero native_decide, standard axioms propext, Classical.choice, Quot.sound only), and all 9 compared theorems match Challenge.lean via kernel-Expr Comparator. Mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
 
 alignment:
-  namespace: "SweepAcycloidChallenge"
+  namespace: "SweepAcycloid"
   theorems:
     - name: "claim1_reversal_and_bijection"
       informal: "For all n, m >= 1 with 2m <= n, W(n, m) is closed under word reversal and admits an explicit bijection with Fin (n - 2m + 2) x Perm (n - 1), so |W(n, m)| = (n - 2m + 2)(n - 1)!."
