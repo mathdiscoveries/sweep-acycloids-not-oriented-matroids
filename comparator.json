@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SweepAcycloidChallenge.claim1_reversal_and_bijection",
+    "SweepAcycloidChallenge.claim2_isometric_simple_sweep_acycloid",
+    "SweepAcycloidChallenge.claim3_vc_dimension_eq",
+    "SweepAcycloidChallenge.claim4_restriction_and_repaired_contraction",
+    "SweepAcycloidChallenge.claim5_not_oriented_matroid",
+    "SweepAcycloidChallenge.claim6_dasilva_potential_not_sweep",
+    "SweepAcycloidChallenge.claim7_tamura_c0_band63",
+    "SweepAcycloidChallenge.claim8_realizable_m1_m2",
+    "SweepAcycloidChallenge.claim9_padrol_philippe_q721_all_ranks_ge_4"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

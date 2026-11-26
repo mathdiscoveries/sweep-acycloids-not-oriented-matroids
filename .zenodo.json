@@ -1,0 +1,30 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Padrol-Philippe Question 7.21 Answered No in Every Rank r >= 4: Window Sweep Acycloids W(n, m)",
+  "description": "Pure core Lean 4 (zero Mathlib imports) formalization proving 9 of 9 claims (100%) answering Padrol-Philippe (Combinatorica 44, 2024) Question 7.21 in the negative in every VC-dimension rank r >= 4 via window sweep acycloids W(n, m) (rank 3 remains open; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "oriented matroids",
+    "sweep acycloids",
+    "allowable graphs of permutations",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/sweep-acycloids-not-oriented-matroids",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "No human mathematician has yet refereed the proof. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+}
