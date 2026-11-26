@@ -303,7 +303,7 @@ theorem sanity_restrictOM_neg :
 
 -- 20. IsOrientedMatroid
 theorem sanity_isOrientedMatroid_pos : IsOrientedMatroid parallelOM2 :=
-  claim4_restriction_and_repaired_contraction.2.2.1
+  claim4_restriction_and_repaired_contraction_impl.2.2.1
 
 theorem sanity_isOrientedMatroid_neg : ¬ IsOrientedMatroid (fun _ : Fin 1 → Sign => False) :=
   fun h => h.1
@@ -336,7 +336,7 @@ theorem sanity_isSweep_pos : IsSweep (InWindow 4 1) (fun _ : Fin 4 => 0) := by
   simp
 
 theorem sanity_isSweep_neg : ¬ IsSweep (InWindow 6 3) daSilvaBlock :=
-  (claim6_dasilva_potential_not_sweep 6 3 (by omega) (by omega)).2
+  (claim6_dasilva_potential_not_sweep_impl 6 3 (by omega) (by omega)).2
 
 -- 25. IsPartitionComp
 theorem sanity_isPartitionComp_pos :
@@ -357,7 +357,7 @@ theorem sanity_daSilvaBlock_neg : daSilvaBlock (⟨0, by decide⟩ : Fin 4) ≠ 
 
 -- 27. IsPotentialSweep
 theorem sanity_isPotentialSweep_pos : IsPotentialSweep (InWindow 6 3) daSilvaBlock :=
-  (claim6_dasilva_potential_not_sweep 6 3 (by omega) (by omega)).1
+  (claim6_dasilva_potential_not_sweep_impl 6 3 (by omega) (by omega)).1
 
 theorem sanity_isPotentialSweep_neg :
     ¬ IsPotentialSweep (fun _ : Perm 3 => False) daSilvaBlock :=
@@ -385,7 +385,7 @@ theorem sanity_reorientAt2_neg :
 -- 30. IsTamuraC0Tope
 theorem sanity_isTamuraC0Tope_pos :
     IsTamuraC0Tope (reorientAt2 (fun i : Fin 5 => if i.val < 2 then Sign.pos else Sign.neg)) := by
-  have h := claim7_tamura_c0_band63 (fun i : Fin 5 => if i.val < 2 then Sign.pos else Sign.neg)
+  have h := claim7_tamura_c0_band63_impl (fun i : Fin 5 => if i.val < 2 then Sign.pos else Sign.neg)
   have hband : IsFullSupport (fun i : Fin 5 => if i.val < 2 then Sign.pos else Sign.neg) ∧
       ((sumFin 5 fun i : Fin 5 =>
           if (if i.val < 2 then Sign.pos else Sign.neg) = Sign.pos then 1 else 0) = 2 ∨

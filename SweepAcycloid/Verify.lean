@@ -44,17 +44,17 @@ Only standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) are pe
 #print axioms SweepAcycloid.signVec_ne_zero
 
 -- PermWalks (Claims 1 & 2)
-#print axioms SweepAcycloid.claim1_reversal_and_bijection
+#print axioms SweepAcycloid.claim1_reversal_and_bijection_impl
 #print axioms SweepAcycloid.signVec_neg_iff
 #print axioms SweepAcycloid.signVec_swapAdjPerm_other
 #print axioms SweepAcycloid.signVec_swapAdjPerm_swapped
 #print axioms SweepAcycloid.invDist_self
 #print axioms SweepAcycloid.invDist_le_of_adjSwap
 #print axioms SweepAcycloid.walk_length_ge_invDist
-#print axioms SweepAcycloid.claim2_isometric_simple_sweep_acycloid
+#print axioms SweepAcycloid.claim2_isometric_simple_sweep_acycloid_impl
 
 -- VCDim (Claim 3)
-#print axioms SweepAcycloid.claim3_vc_dimension_eq
+#print axioms SweepAcycloid.claim3_vc_dimension_eq_impl
 
 -- OrientedMatroid (Claims 4 & 5)
 #print axioms SweepAcycloid.sign_negate_invol
@@ -64,21 +64,21 @@ Only standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) are pe
 #print axioms SweepAcycloid.restrictOM_topes
 #print axioms SweepAcycloid.contractOM_isOM
 #print axioms SweepAcycloid.contractOM_topes
-#print axioms SweepAcycloid.claim4_restriction_and_repaired_contraction
+#print axioms SweepAcycloid.claim4_restriction_and_repaired_contraction_impl
 #print axioms SweepAcycloid.star_restriction_eq_band
-#print axioms SweepAcycloid.claim5_not_oriented_matroid
+#print axioms SweepAcycloid.claim5_not_oriented_matroid_impl
 
 -- DaSilva (Claim 6)
-#print axioms SweepAcycloid.claim6_dasilva_potential_not_sweep
+#print axioms SweepAcycloid.claim6_dasilva_potential_not_sweep_impl
 
 -- TamuraC0 (Claim 7)
-#print axioms SweepAcycloid.claim7_tamura_c0_band63
+#print axioms SweepAcycloid.claim7_tamura_c0_band63_impl
 
 -- Realizability (Claim 8)
-#print axioms SweepAcycloid.claim8_realizable_m1_m2
+#print axioms SweepAcycloid.claim8_realizable_m1_m2_impl
 
 -- Main (Claim 9)
-#print axioms SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4
+#print axioms SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4_impl
 
 -- Examples (Box 1 Sanity Examples)
 #print axioms SweepAcycloid.example_signVec_id3
