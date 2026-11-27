@@ -31,8 +31,14 @@ sources:
     id: "doi:10.1007/s00493-023-00062-3"
     type: paper
     location: "https://doi.org/10.1007/s00493-023-00062-3"
-    relationship: background
-    note: "Combinatorica 44 (2024), 63-123 (arXiv:2102.06134v3). Asks Question 7.21 and defines simple allowable graphs (Def. 7.5), acycloids (Def. 7.10), and sweep acycloids (Def. 7.13); proves Theorem 7.15, Lemma 7.17, Theorem 7.19, and Corollary 7.20. Read in full from arXiv v3."
+    relationship: independently-proves
+    note: "Combinatorica 44 (2024), 63-123 (arXiv:2102.06134v3). Asks Question 7.21 and defines simple allowable graphs (Def. 7.5), acycloids (Def. 7.10), and sweep acycloids (Def. 7.13); proves Theorem 7.15, Lemma 7.17, Theorem 7.19, and Corollary 7.20. Theorem 22(a) (claim8_realizable_m1_m2, m = 1) independently re-proves the printed example of Section 2.2.1 (the vertices of a standard simplex, or any affinely independent points, have all of S_n as sweep permutations). Theorem 9 (claim_simple_allowable_graph_and_sweep_acycloid) and Theorem 1(b) (claim_q721_direct_all_ranks_ge_4) independently prove, for Pi = W(n, m), the conclusion of Theorem 7.15 (first claim), under the tope reading of Definition 7.13(i). Read in full from arXiv v3."
+  - title: "Standard oriented-matroid minor closure, finite tope existence, and braid-arrangement rank"
+    authors:
+      - "Folklore"
+    type: folklore
+    relationship: independently-proves
+    note: "Lemma 15(a)-(b) (claim4_restriction_and_repaired_contraction, closure of the covector axioms (V0)-(V3) under restriction and contraction), Lemma 16 (claim_exists_tope_fin, existence of a tope on a finite ground set), and Proposition 12 (claim_vc_m1, VC dimension n - 1 of T_{S_n}, the tope set of the braid / graphic K_n oriented matroid) independently prove standard textbook facts of oriented-matroid theory. The standard monograph reference (Björner et al., 1999) has not yet been read in full [to check] and is therefore not listed as a formalizes or independently-proves source."
   - title: "Geometric realizations using regular subdivisions: construction of many polytopes, sweep polytopes, s-permutahedra"
     authors:
       - "Eva Philippe"
@@ -58,6 +64,14 @@ sources:
     location: "https://doi.org/10.1007/s00454-019-00111-z"
     relationship: background
     note: "Discrete Comput. Geom. 63 (2020), 377-417 (arXiv:1701.05525v3). Defines the minimal excluded partial-cube minor family Q^- = {Q_n^{-*}, Q_n^{--}(m)} in Section 5 (p. 21), matching the explicit minor Q_N^{--}(N) proved inside T_{W(n, m)}. Read in full from arXiv v3."
+  - title: "Axioms for maximal vectors of an oriented matroid: a combinatorial characterization of the regions determined by an arrangement of pseudohyperplanes"
+    authors:
+      - "Ilda P. F. da Silva"
+    id: "doi:10.1016/0195-6698(95)90052-7"
+    type: paper
+    location: "https://doi.org/10.1016/0195-6698(95)90052-7"
+    relationship: background
+    note: "European J. Combin. 16 (1995), 125-145 (zbMATH 0824.52018). Background reference for the potential-sweep characterization of oriented-matroid tope sets motivating claim6_dasilva_potential_not_sweep, used only as collected in Padrol and Philippe (2024, Corollary 7.20) [unread; to check]."
 
 related_formalizations: []
 
