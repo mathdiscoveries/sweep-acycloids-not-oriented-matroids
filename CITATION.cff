@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
-title: "Padrol-Philippe (Combinatorica 2024) Question 7.21 Answered No in Every Rank r >= 4: Window Sweep Acycloids W(n, m)"
+title: "Window Sweep Acycloids W(n, m) Answer Padrol–Philippe Question 7.21 in Every Rank r >= 4"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
