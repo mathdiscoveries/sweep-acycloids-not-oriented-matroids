@@ -4,7 +4,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import SweepAcycloid
+public import Solution
 
 /-!
 # Non-Vacuity Witnesses and Definition Sanity Tests for `SweepAcycloid`
@@ -303,7 +303,7 @@ theorem sanity_restrictOM_neg :
 
 -- 20. IsOrientedMatroid
 theorem sanity_isOrientedMatroid_pos : IsOrientedMatroid parallelOM2 :=
-  claim4_restriction_and_repaired_contraction_impl.2.2.1
+  claim4_restriction_and_repaired_contraction.2.2.1
 
 theorem sanity_isOrientedMatroid_neg : ¬ IsOrientedMatroid (fun _ : Fin 1 → Sign => False) :=
   fun h => h.1
@@ -336,7 +336,7 @@ theorem sanity_isSweep_pos : IsSweep (InWindow 4 1) (fun _ : Fin 4 => 0) := by
   simp
 
 theorem sanity_isSweep_neg : ¬ IsSweep (InWindow 6 3) daSilvaBlock :=
-  (claim6_dasilva_potential_not_sweep_impl 6 3 (by omega) (by omega)).2
+  (claim6_dasilva_potential_not_sweep 6 3 (by omega) (by omega)).2
 
 -- 25. IsPartitionComp
 theorem sanity_isPartitionComp_pos :
@@ -357,7 +357,7 @@ theorem sanity_daSilvaBlock_neg : daSilvaBlock (⟨0, by decide⟩ : Fin 4) ≠ 
 
 -- 27. IsPotentialSweep
 theorem sanity_isPotentialSweep_pos : IsPotentialSweep (InWindow 6 3) daSilvaBlock :=
-  (claim6_dasilva_potential_not_sweep_impl 6 3 (by omega) (by omega)).1
+  (claim6_dasilva_potential_not_sweep 6 3 (by omega) (by omega)).1
 
 theorem sanity_isPotentialSweep_neg :
     ¬ IsPotentialSweep (fun _ : Perm 3 => False) daSilvaBlock :=
@@ -385,7 +385,7 @@ theorem sanity_reorientAt2_neg :
 -- 30. IsTamuraC0Tope
 theorem sanity_isTamuraC0Tope_pos :
     IsTamuraC0Tope (reorientAt2 (fun i : Fin 5 => if i.val < 2 then Sign.pos else Sign.neg)) := by
-  have h := claim7_tamura_c0_band63_impl (fun i : Fin 5 => if i.val < 2 then Sign.pos else Sign.neg)
+  have h := claim7_tamura_c0_band63 (fun i : Fin 5 => if i.val < 2 then Sign.pos else Sign.neg)
   have hband : IsFullSupport (fun i : Fin 5 => if i.val < 2 then Sign.pos else Sign.neg) ∧
       ((sumFin 5 fun i : Fin 5 =>
           if (if i.val < 2 then Sign.pos else Sign.neg) = Sign.pos then 1 else 0) = 2 ∨
@@ -447,5 +447,44 @@ theorem sanity_linearOrderedCommRing_neg :
 theorem sanity_sumFinR_pos : sumFinR intRing 2 (fun _ => (3 : Int)) = 6 := rfl
 
 theorem sanity_sumFinR_neg : sumFinR intRing 2 (fun _ => (3 : Int)) ≠ 5 := by decide
+
+/-! ### Part 3: Draft 2 Upgrade Non-Vacuity Witnesses and Definition Sanity Tests -/
+
+theorem claim_window_cardinality_nonvacuous :
+    ∃ (n m w k : Nat), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n),
+      ∃ (_hw : w + 2 * m = n + 2), ∃ (_hk : k + 1 = n), True :=
+  ⟨6, 3, 2, 5, by omega, by omega, by omega, by omega, trivial⟩
+
+theorem claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous :
+    ∃ (n m : Nat), ∃ (_hn : 4 ≤ n), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n), True :=
+  ⟨6, 3, by omega, by omega, by omega, trivial⟩
+
+theorem claim_q721_direct_all_ranks_ge_4_nonvacuous :
+    ∃ (r : Nat), ∃ (_hr : 4 ≤ r), True :=
+  ⟨4, by omega, trivial⟩
+
+theorem claim_shattered_characterization_nonvacuous :
+    ∃ (n m k : Nat), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n),
+      ∃ (x : Fin n), ∃ (_hx : x.val + 1 = n),
+      ∃ (_P : Fin k → Pair n), True :=
+  ⟨6, 3, 0, by omega, by omega, ⟨5, by decide⟩, rfl, fun r => Fin.elim0 r, trivial⟩
+
+theorem claim_vc_m1_nonvacuous :
+    ∃ (n d : Nat), ∃ (_hn : 2 ≤ n), ∃ (_hd : d + 1 = n), True :=
+  ⟨4, 3, by omega, by omega, trivial⟩
+
+theorem claim_shattered_not_matroid_nonvacuous :
+    ∃ (n m a b : Nat), ∃ (_hm : 3 ≤ m), ∃ (_h2m : 2 * m ≤ n),
+      ∃ (_ha : a + m = n), ∃ (_hb : b = a + 1), True :=
+  ⟨6, 3, 3, 4, by omega, by omega, by omega, by omega, trivial⟩
+
+theorem claim_knauer_marc_minor_nonvacuous :
+    ∃ (n m N kp kn : Nat), ∃ (_hm : 3 ≤ m), ∃ (_h2m : 2 * m ≤ n),
+      ∃ (_hkp : kp + 3 = m), ∃ (_hkn : kn + 2 = m), ∃ (_hN : kp + kn + N + 1 = n), True :=
+  ⟨6, 3, 4, 0, 1, by omega, by omega, by omega, by omega, by omega, trivial⟩
+
+theorem claim_exists_tope_fin_nonvacuous :
+    ∃ (k : Nat), ∃ (L : (Fin k → Sign) → Prop), ∃ (_hL : IsOrientedMatroid L), True :=
+  ⟨2, parallelOM2, claim4_restriction_and_repaired_contraction.2.2.1, trivial⟩
 
 end SweepAcycloid

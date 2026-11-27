@@ -2,15 +2,22 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "SweepAcycloid.claim_q721_direct_all_ranks_ge_4",
     "SweepAcycloid.claim1_reversal_and_bijection",
+    "SweepAcycloid.claim_window_cardinality",
     "SweepAcycloid.claim2_isometric_simple_sweep_acycloid",
+    "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid",
+    "SweepAcycloid.claim_shattered_characterization",
     "SweepAcycloid.claim3_vc_dimension_eq",
+    "SweepAcycloid.claim_vc_m1",
+    "SweepAcycloid.claim_shattered_not_matroid",
     "SweepAcycloid.claim4_restriction_and_repaired_contraction",
+    "SweepAcycloid.claim_exists_tope_fin",
     "SweepAcycloid.claim5_not_oriented_matroid",
     "SweepAcycloid.claim6_dasilva_potential_not_sweep",
+    "SweepAcycloid.claim_knauer_marc_minor",
     "SweepAcycloid.claim7_tamura_c0_band63",
-    "SweepAcycloid.claim8_realizable_m1_m2",
-    "SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4"
+    "SweepAcycloid.claim8_realizable_m1_m2"
   ],
   "definition_names": [],
   "permitted_axioms": [

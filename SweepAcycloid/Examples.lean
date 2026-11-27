@@ -7,6 +7,7 @@ module
 public import SweepAcycloid.Defs
 public import SweepAcycloid.PermBase
 public import SweepAcycloid.PermWalks
+public import SweepAcycloid.Draft2Upgrades
 
 /-!
 # Concrete Sanity Examples for Box 1 (`SweepAcycloid`)
@@ -51,5 +52,23 @@ theorem example_tamura_allpos_not_tope :
   | 2, _ => left; rfl
   | 3, _ => right; rfl
   | 4, _ => right; rfl
+
+theorem example_fact_5 : fact 5 = 120 := rfl
+
+theorem example_orthTriplePPM_bad :
+    ¬ OrthTriplePPM Sign.pos Sign.pos Sign.neg := by
+  rintro (⟨h, _, _⟩ | ⟨_, h | h | h⟩) <;> cases h
+
+theorem example_isKnauerMarcQmm_allpos_false :
+    ¬ IsKnauerMarcQmm 4 (fun _ => Sign.pos) := by
+  rintro ⟨_, _, hhi⟩
+  exact absurd hhi (by decide)
+
+theorem example_isKnauerMarcQmm_balanced_true :
+    IsKnauerMarcQmm 4 (fun i : Fin 4 => if i.val < 2 then Sign.pos else Sign.neg) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro i; by_cases h : i.val < 2 <;> simp [h]
+  · decide
+  · decide
 
 end SweepAcycloid

@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Padrol-Philippe Question 7.21 Answered No in Every Rank r >= 4: Window Sweep Acycloids W(n, m)",
-  "description": "Pure core Lean 4 (zero Mathlib imports) formalization answering Padrol-Philippe (Combinatorica 44, 2024) Question 7.21 in the negative in every VC-dimension rank r >= 4 via window sweep acycloids W(n, m) (main results: 8 of 11 in Lean (73%, plus Lemma 6 = 9 compared Lean theorems) and 3 by written literature transfer; rank 3 remains open; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "title": "Padrol-Philippe (Combinatorica 2024) Question 7.21 Answered No in Every Rank r >= 4: Window Sweep Acycloids W(n, m)",
+  "description": "Pure core Lean 4 (zero Mathlib imports) formalization answering Padrol-Philippe (Combinatorica 44, 2024) Question 7.21 in the negative in every VC-dimension rank r >= 4 via window sweep acycloids W(n, m). Main results: 14 of 14 in Lean (100%) · Abstract claims: 14 of 14 in Lean (100%) · 2 supporting lemmas = 16 of 16 numbered claims compared in Challenge.lean (72 of 72 verified declarations in Verify.lean; zero sorry, zero native_decide, standard axioms only). Uses the tope reading of Padrol-Philippe Definition 7.13(i) (extension to all covectors cited from Section 7.4 and Lemma 7.17). Rank 3 remains open. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -27,6 +27,16 @@
     },
     {
       "identifier": "10.1007/s00493-023-00062-3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "http://hdl.handle.net/2445/217199",
+      "relation": "references",
+      "resource_type": "publication-thesis"
+    },
+    {
+      "identifier": "10.2977/prims/1195167272",
       "relation": "references",
       "resource_type": "publication-article"
     },

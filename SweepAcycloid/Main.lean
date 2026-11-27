@@ -24,7 +24,7 @@ namespace SweepAcycloid
 /-- **Claim 9:** For every rank `r ≥ 4`, `W(r + 2, 3)` is a simple allowable graph of
 permutations / simple sweep acycloid of VC-dimension rank `r` whose sign-vector set is
 not the tope set of any oriented matroid on `Pair (r + 2)`. -/
-theorem claim9_padrol_philippe_q721_all_ranks_ge_4_impl (r : Nat) (hr : 4 ≤ r) :
+theorem claim9_padrol_philippe_q721_all_ranks_ge_4 (r : Nat) (hr : 4 ≤ r) :
     (∀ σ : Perm (r + 2), InWindow (r + 2) 3 σ →
       ∃ τ : Perm (r + 2), IsReverse σ τ ∧ InWindow (r + 2) 3 τ) ∧
     (∀ σ τ : Perm (r + 2), InWindow (r + 2) 3 σ → InWindow (r + 2) 3 τ →

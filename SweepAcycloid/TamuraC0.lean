@@ -11,7 +11,7 @@ public import SweepAcycloid.OrientedMatroid
 
 Proves `claim7_tamura_c0_band63_impl`: the restriction of `T_{W(6, 3)}` to the five star
 pairs `(i, 5)` equals the band `[2, 3]` on `Fin 5` and equals the tope set of Tamura's
-5-element non-matroidal acycloid `C_0` (Handa 1993, Proposition 7.7 [to check]) after reorienting
+5-element non-matroidal acycloid `C_0` (Handa 1993, Proposition 7.7, p. 262) after reorienting
 coordinate `2` (1-based element `3`).
 -/
 

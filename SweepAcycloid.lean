@@ -14,3 +14,4 @@ public import SweepAcycloid.TamuraC0
 public import SweepAcycloid.Realizability
 public import SweepAcycloid.Main
 public import SweepAcycloid.Examples
+public import SweepAcycloid.Draft2Upgrades

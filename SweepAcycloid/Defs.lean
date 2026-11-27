@@ -181,7 +181,7 @@ def IsPotentialSweep {n : Nat} (S : Perm n → Prop) (blk : Fin n → Nat) : Pro
 def daSilvaBlock {n : Nat} (i : Fin n) : Nat :=
   if i.val = 0 then 0 else if i.val = 1 then 2 else 1
 
-/-- The five circuits of Tamura's non-matroidal acycloid `C_0` (Handa 1993, Prop. 7.7 [to check]):
+/-- The five circuits of Tamura's non-matroidal acycloid `C_0` (Handa 1993, Prop. 7.7, p. 262):
 `0+-++`, `+0-++`, `++0++`, `++-0+`, `++-+0`. -/
 def tamuraC0Circuit (c i : Fin 5) : Sign :=
   if i = c then Sign.zero else if i.val = 2 then Sign.neg else Sign.pos

@@ -9,14 +9,30 @@ public import SweepAcycloid
 /-!
 # Palomar Solution Module for `SweepAcycloid`
 
-Declares and proves all nine compared theorems of `Challenge.lean` in `namespace SweepAcycloid`,
-delegating directly to the proved pure-kernel `SweepAcycloid` library (zero `sorry`,
-zero `native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only).
+Declares and proves all 16 compared theorems of `Challenge.lean` in `namespace SweepAcycloid`,
+delegating directly to the proved pure-kernel `SweepAcycloid` library (zero Mathlib imports,
+zero `sorry`, zero `native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only).
 -/
 
 @[expose] public section
 
 namespace SweepAcycloid
+
+/-- **Direct Master Theorem Answering Padrol–Philippe Question 7.21 (eliminates Draft 1 Corollary 2):**
+For every rank `r ≥ 4`, `W(r + 2, 3)` is a simple allowable graph of permutations (Def. 7.5),
+`T_{W(r + 2, 3)}` is a simple sweep acycloid (Defs. 7.10 & 7.13) of VC dimension exactly `r`,
+and `T_{W(r + 2, 3)}` is not the tope set of any oriented matroid on `Pair (r + 2)`. -/
+theorem claim_q721_direct_all_ranks_ge_4 (r : Nat) (hr : 4 ≤ r) :
+    IsSimpleAllowableGraph (InWindow (r + 2) 3) ∧
+    IsSimpleAcycloid (TopeSet (InWindow (r + 2) 3)) ∧
+    IsSweepAcycloid (TopeSet (InWindow (r + 2) 3)) ∧
+    (∃ P : Fin r → Pair (r + 2), Function.Injective P ∧ IsShattered (InWindow (r + 2) 3) P) ∧
+    (∀ P : Fin (r + 1) → Pair (r + 2), Function.Injective P →
+      ¬ IsShattered (InWindow (r + 2) 3) P) ∧
+    (¬ ∃ L : (Pair (r + 2) → Sign) → Prop,
+      IsOrientedMatroid L ∧
+      ∀ T : Pair (r + 2) → Sign, IsTope L T ↔ TopeSet (InWindow (r + 2) 3) T) :=
+  claim_q721_direct_all_ranks_ge_4_impl r hr
 
 /-- **Claim 1:** `W(n, m)` is closed under reversal (P1) and admits an explicit bijection
 with `Fin w × Perm k` where `w = n - 2m + 2` and `k = n - 1`. -/
@@ -25,6 +41,16 @@ theorem claim1_reversal_and_bijection (n m w k : Nat)
     (∀ σ : Perm n, InWindow n m σ → ∃ τ : Perm n, IsReverse σ τ ∧ InWindow n m τ) ∧
     Nonempty (Bijection {σ : Perm n // InWindow n m σ} (Fin w × Perm k)) :=
   claim1_reversal_and_bijection_impl n m w k hm h2m hw hk
+
+/-- **Exact Window Cardinality (eliminates Draft 1 Corollary 5):**
+For `1 ≤ m`, `2 * m ≤ n`, `w + 2 * m = n + 2`, `k + 1 = n`, the window set `W(n, m)`
+admits an explicit bijection with `Fin (w * fact k)`, and every bijection of `W(n, m)`
+with `Fin c` satisfies `c = w * fact k`. -/
+theorem claim_window_cardinality (n m w k : Nat)
+    (hm : 1 ≤ m) (h2m : 2 * m ≤ n) (hw : w + 2 * m = n + 2) (hk : k + 1 = n) :
+    Nonempty (Bijection {σ : Perm n // InWindow n m σ} (Fin (w * fact k))) ∧
+    ∀ c : Nat, Nonempty (Bijection {σ : Perm n // InWindow n m σ} (Fin c)) → c = w * fact k :=
+  claim_window_cardinality_impl n m w k hm h2m hw hk
 
 /-- **Claim 2:** For `n ≥ 4`, `1 ≤ m`, `2 * m ≤ n`, `W(n, m)` has isometric simple-swap walks
 (exact distance `invDist`), every pair is flipped by an edge inside `W(n, m)` (no loops,
@@ -42,6 +68,28 @@ theorem claim2_isometric_simple_sweep_acycloid (n m : Nat)
       signVec σ ⟨i, k, Nat.lt_trans hij hjk⟩ = signVec σ ⟨i, j, hij⟩) :=
   claim2_isometric_simple_sweep_acycloid_impl n m hn hm h2m
 
+/-- **Simple Allowable Graph and Simple Sweep Acycloid (eliminates Draft 1 Corollary 7):**
+For `4 ≤ n`, `1 ≤ m`, `2 * m ≤ n`, `W(n, m)` is a simple allowable graph of permutations
+(Padrol–Philippe Definition 7.5) and `T_{W(n, m)}` is a simple sweep acycloid
+(Padrol–Philippe Definitions 7.10 and 7.13). -/
+theorem claim_simple_allowable_graph_and_sweep_acycloid (n m : Nat)
+    (hn : 4 ≤ n) (hm : 1 ≤ m) (h2m : 2 * m ≤ n) :
+    IsSimpleAllowableGraph (InWindow n m) ∧
+    IsSimpleAcycloid (TopeSet (InWindow n m)) ∧
+    IsSweepAcycloid (TopeSet (InWindow n m)) :=
+  claim_simple_allowable_graph_and_sweep_acycloid_impl n m hn hm h2m
+
+/-- **Exact Characterization of Shattered Sets of `T_{W(n, m)}`:**
+For `1 ≤ m`, `2 * m ≤ n`, distinguished letter `x : Fin n` with `x.val + 1 = n`,
+and any family `P : Fin k → Pair n`, `P` is shattered by `T_{W(n, m)}` if and only if
+`P` is a forest whose connected component containing `x` satisfies `|C_P(x)| + m ≤ n + 1`. -/
+theorem claim_shattered_characterization (n m k : Nat)
+    (hm : 1 ≤ m) (h2m : 2 * m ≤ n) (x : Fin n) (hx : x.val + 1 = n)
+    (P : Fin k → Pair n) :
+    IsShattered (InWindow n m) P ↔
+      IsForest P ∧ compSize P x + m ≤ n + 1 :=
+  claim_shattered_characterization_impl n m k hm h2m x hx P
+
 /-- **Claim 3:** For `n ≥ 4`, `2 ≤ m`, `2 * m ≤ n`, the VC dimension of `T_{W(n, m)}`
 is exactly `d = n - 2`: some `d` pairs are shattered, and no `d + 1` distinct pairs are. -/
 theorem claim3_vc_dimension_eq (n m d : Nat)
@@ -49,6 +97,26 @@ theorem claim3_vc_dimension_eq (n m d : Nat)
     (∃ P : Fin d → Pair n, Function.Injective P ∧ IsShattered (InWindow n m) P) ∧
     (∀ P : Fin (d + 1) → Pair n, Function.Injective P → ¬ IsShattered (InWindow n m) P) :=
   claim3_vc_dimension_eq_impl n m d hn hm h2m hd
+
+/-- **VC Dimension for `m = 1` (`W(n, 1) = S_n`):**
+For `2 ≤ n` and `d + 1 = n`, the VC dimension of `T_{W(n, 1)}` is exactly `n - 1`. -/
+theorem claim_vc_m1 (n d : Nat) (hn : 2 ≤ n) (hd : d + 1 = n) :
+    (∃ P : Fin d → Pair n, Function.Injective P ∧ IsShattered (InWindow n 1) P) ∧
+    (∀ P : Fin (d + 1) → Pair n, Function.Injective P → ¬ IsShattered (InWindow n 1) P) :=
+  claim_vc_m1_impl n d hn hd
+
+/-- **Failure of the Matroid Augmentation Axiom on the Shattered Complex:**
+For every `3 ≤ m` and `2 * m ≤ n`, with `a = n - m` and `b = a + 1`, there exist shattered
+injective families `A : Fin a → Pair n` and `B : Fin b → Pair n` such that appending any pair
+of `B` outside `A` to `A` yields a family that is not shattered by `T_{W(n, m)}`. -/
+theorem claim_shattered_not_matroid (n m a b : Nat)
+    (hm : 3 ≤ m) (h2m : 2 * m ≤ n) (ha : a + m = n) (hb : b = a + 1) :
+    ∃ (A : Fin a → Pair n) (B : Fin b → Pair n),
+      Function.Injective A ∧ Function.Injective B ∧
+      IsShattered (InWindow n m) A ∧ IsShattered (InWindow n m) B ∧
+      ∀ j : Fin b, (∀ i : Fin a, B j ≠ A i) →
+        ¬ IsShattered (InWindow n m) (appendPair A (B j)) :=
+  claim_shattered_not_matroid_impl n m a b hm h2m ha hb
 
 /-- **Claim 4:** Oriented-matroid restriction and repaired contraction tope rules,
 together with the 2-element parallel counterexample to the unrepaired contraction rule. -/
@@ -77,6 +145,13 @@ theorem claim4_restriction_and_repaired_contraction :
       IsTope (ContractOM parallelOM2 ⟨1, Nat.lt_succ_self 1⟩) (fun _ => Sign.zero)) :=
   claim4_restriction_and_repaired_contraction_impl
 
+/-- **Finite-Ground-Set Tope Existence:**
+Every oriented matroid `L` on a finite ground set `Fin k` possesses at least one tope. -/
+theorem claim_exists_tope_fin (k : Nat) (L : (Fin k → Sign) → Prop)
+    (hL : IsOrientedMatroid L) :
+    ∃ T : Fin k → Sign, IsTope L T :=
+  claim_exists_tope_fin_impl k L hL
+
 /-- **Claim 5:** For every `n, m` with `3 ≤ m` and `2 * m ≤ n`, `T_{W(n, m)}` is not
 the tope set of any oriented matroid on `Pair n`. -/
 theorem claim5_not_oriented_matroid (n m : Nat) (hm : 3 ≤ m) (h2m : 2 * m ≤ n) :
@@ -90,6 +165,23 @@ theorem claim6_dasilva_potential_not_sweep (n m : Nat) (hm : 3 ≤ m) (h2m : 2 *
     IsPotentialSweep (InWindow n m) (@daSilvaBlock n) ∧
     ¬ IsSweep (InWindow n m) (@daSilvaBlock n) :=
   claim6_dasilva_potential_not_sweep_impl n m hm h2m
+
+/-- **Knauer–Marc Excluded Partial-Cube Minor Theorem:**
+For every `3 ≤ m` and `2 * m ≤ n`, letting `kp = m - 3`, `kn = m - 2`, and `N = n - 2m + 4 ≥ 4`,
+restricting `T_{W(n, m)}` to the star pairs `(i, kp + kn + N)` and taking the `2m - 5` halfspace
+restrictions fixing the first `kp` coordinates to `+` and the next `kn` coordinates to `-`
+produces identically the Knauer–Marc minimal excluded partial-cube minor `Q_N^{--}(N)`. -/
+theorem claim_knauer_marc_minor (n m N kp kn : Nat)
+    (hm : 3 ≤ m) (h2m : 2 * m ≤ n) (hkp : kp + 3 = m) (hkn : kn + 2 = m)
+    (hN : kp + kn + N + 1 = n) :
+    4 ≤ N ∧
+    ∀ v : Fin N → Sign,
+      (∃ σ : Perm n, InWindow n m σ ∧
+        (∀ j : Fin kp, signVec σ ⟨⟨j.val, Nat.lt_trans (Nat.lt_of_lt_of_le j.isLt (Nat.le_trans (Nat.le_add_right kp kn) (Nat.le_add_right (kp + kn) N))) (Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN)⟩, ⟨kp + kn + N, Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN⟩, Nat.lt_of_lt_of_le j.isLt (Nat.le_trans (Nat.le_add_right kp kn) (Nat.le_add_right (kp + kn) N))⟩ = Sign.pos) ∧
+        (∀ j : Fin kn, signVec σ ⟨⟨kp + j.val, Nat.lt_trans (Nat.lt_of_lt_of_le (Nat.add_lt_add_left j.isLt kp) (Nat.le_add_right (kp + kn) N)) (Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN)⟩, ⟨kp + kn + N, Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN⟩, Nat.lt_of_lt_of_le (Nat.add_lt_add_left j.isLt kp) (Nat.le_add_right (kp + kn) N)⟩ = Sign.neg) ∧
+        (∀ i : Fin N, v i = signVec σ ⟨⟨kp + kn + i.val, Nat.lt_trans (Nat.add_lt_add_left i.isLt (kp + kn)) (Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN)⟩, ⟨kp + kn + N, Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN⟩, Nat.add_lt_add_left i.isLt (kp + kn)⟩)) ↔
+      IsKnauerMarcQmm N v :=
+  claim_knauer_marc_minor_impl n m N kp kn hm h2m hkp hkn hN
 
 /-- **Claim 7:** For `(n, m) = (6, 3)`, the restriction of `T_{W(6, 3)}` to the five star
 pairs `(i, 5)` equals the band `[2, 3]` on `Fin 5` and equals Tamura's `C_0` topes
@@ -115,25 +207,5 @@ theorem claim8_realizable_m1_m2 (n d1 d2 : Nat)
     (∃ P : Fin n → Fin d2 → R,
       ∀ σ : Perm n, InWindow n 2 σ ↔ ∃ u : Fin d2 → R, IsSweepOrder ord P u σ) :=
   claim8_realizable_m1_m2_impl n d1 d2 hn hd1 hd2 R ord
-
-/-- **Claim 9:** For every rank `r ≥ 4`, `W(r + 2, 3)` is a simple allowable graph of
-permutations / simple sweep acycloid of VC-dimension rank `r` whose sign-vector set is
-not the tope set of any oriented matroid on `Pair (r + 2)`. -/
-theorem claim9_padrol_philippe_q721_all_ranks_ge_4 (r : Nat) (hr : 4 ≤ r) :
-    (∀ σ : Perm (r + 2), InWindow (r + 2) 3 σ →
-      ∃ τ : Perm (r + 2), IsReverse σ τ ∧ InWindow (r + 2) 3 τ) ∧
-    (∀ σ τ : Perm (r + 2), InWindow (r + 2) 3 σ → InWindow (r + 2) 3 τ →
-      WalkIn (InWindow (r + 2) 3) (invDist σ τ) σ τ) ∧
-    (∀ e : Pair (r + 2), ∃ σ τ : Perm (r + 2),
-      InWindow (r + 2) 3 σ ∧ InWindow (r + 2) 3 τ ∧
-      IsAdjSwap σ τ ∧ signVec σ e ≠ signVec τ e ∧
-      ∀ f : Pair (r + 2), f ≠ e → signVec σ f = signVec τ f) ∧
-    (∃ P : Fin r → Pair (r + 2), Function.Injective P ∧ IsShattered (InWindow (r + 2) 3) P) ∧
-    (∀ P : Fin (r + 1) → Pair (r + 2), Function.Injective P →
-      ¬ IsShattered (InWindow (r + 2) 3) P) ∧
-    (¬ ∃ L : (Pair (r + 2) → Sign) → Prop,
-      IsOrientedMatroid L ∧
-      ∀ T : Pair (r + 2) → Sign, IsTope L T ↔ TopeSet (InWindow (r + 2) 3) T) :=
-  claim9_padrol_philippe_q721_all_ranks_ge_4_impl r hr
 
 end SweepAcycloid
