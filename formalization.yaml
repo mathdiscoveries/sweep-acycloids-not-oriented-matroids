@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/sweep-acycloids-not-oriented-matroids"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint (Draft 3) stating and proving all 16 compared claims in writing. Main results: 14 of 14 in Lean (100%) · Abstract claims: 14 of 14 in Lean (100%) · 2 supporting lemmas = 16 of 16 numbered claims (100%) in pure core Lean 4 (zero Mathlib imports). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+    note: "Companion preprint (Draft 3) stating and proving all 16 compared claims in writing. Main results: 14 of 14 in Lean (100%) · Abstract claims: 14 of 14 in Lean (100%) · 2 supporting lemmas = 16 of 16 numbered claims (100%) in pure core Lean 4 (zero Mathlib imports). Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
   - title: "Sweeps, polytopes, oriented matroids, and allowable graphs of permutations"
     authors:
       - "Arnau Padrol"
@@ -91,15 +91,15 @@ automation:
         - "gemini-4-neon"
         - "claude-opus-5-5"
         - "gemini-4-carbon"
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents built and directed by Tyler B. Hughes (statement-first pure-kernel Lean 4 formalization, blind cross-model back-translation and statement-fidelity audit, governed preprint and multi-draft cross-family blind refereeing)."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems built and directed by Tyler B. Hughes (statement-first pure-kernel Lean 4 formalization, blind cross-model back-translation and statement-fidelity audit, governed preprint and multi-draft cross-family blind refereeing)."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel Lean 4 formalization with zero Mathlib dependencies, blind cross-model back-translation, blind statement-fidelity verification across all 16 claims, and multi-draft cross-family refereeing."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 16 compared Lean theorems (14 of 14 main results, 14 of 14 abstract claims, and 2 supporting lemmas): blind cross-family statement-fidelity review confirmed all 16 Lean theorems exact (8 Stage 3 theorems audited by the OpenAI blind Lean auditor and 8 Draft2Upgrades theorems audited by the Anthropic Draft 2 blind referee). Note on scope: IsSweepAcycloid formalizes the tope reading of Padrol–Philippe Definition 7.13(i) (the reading used in Padrol–Philippe's proof of Theorem 7.15), while extension of clause (i) from topes to all covectors (faces) is cited from Padrol–Philippe Section 7.4 and Lemma 7.17 rather than formalized. The rank-3 case of Question 7.21 remains open."
@@ -145,3 +145,5 @@ alignment:
       informal: "Proposition 21: For (n, m) = (6, 3), restricting T_{W(6, 3)} to the five star pairs (i, 5) gives all full sign vectors on Fin 5 with 2 or 3 pluses, matching Tamura's non-matroidal acycloid C_0 (Handa 1993, Prop. 7.7) after reorienting coordinate 2 (1-based element 3)."
     - name: "claim8_realizable_m1_m2"
       informal: "Theorem 22: For all n >= 4 and every linearly ordered commutative ring R with 0 < 1, W(n, 1) is realizable as the exact sweep permutation set of a point configuration in R^(n-1) and W(n, 2) is realizable in R^(n-2)."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Arnau Padrol, Folklore, Eva Philippe, and Keiichi Handa and cited authors in sources."
