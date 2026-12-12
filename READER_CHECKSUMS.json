@@ -1,0 +1,58 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "c92ec7db397c144ea00ab55274a39192dd0be15ea06eb4e93a634092ff73b6dd",
+      "source_lines": 60,
+      "reader_sha256": "e391d46f297b4ed35bd55807a60f2f15901e53261b4c14d6caa56572da4222bc",
+      "reader_lines": 62,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "SweepAcycloid/Defs.lean",
+      "source_sha256": "1b7c660cf2e16f1ff0cf25ed3de75a73a5cdb7785e6c221329589ef09e050083",
+      "source_lines": 246,
+      "reader_sha256": "1b7c660cf2e16f1ff0cf25ed3de75a73a5cdb7785e6c221329589ef09e050083",
+      "reader_lines": 246,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5d2c44cb2cc5d7a8c8b9c21eb4179f43c0b251ee1b96cf9dfddfbd2d9c8d5808",
+      "dossier_code_sha256": "ffffca27420f2461e7a63ba84820a0deeeb0e86a6369ca2dea05b0605a50bf1d"
+    },
+    {
+      "path": "SweepAcycloid/Sanity.lean",
+      "source_sha256": "f643a864306582303d4a88e44a2e2007b6487a0de647804802bfb6f04ddfd1f0",
+      "source_lines": 671,
+      "reader_sha256": "f643a864306582303d4a88e44a2e2007b6487a0de647804802bfb6f04ddfd1f0",
+      "reader_lines": 671,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "52b5a150f081a5939acc8db9b6d597d448993e04971368d0fc864954071e5d00",
+      "dossier_code_sha256": "c78cbbab29817d03fd66ed0895a806b7358498d213768377926b48c0fd158cbd"
+    },
+    {
+      "path": "SweepAcycloid/fidelity.json",
+      "source_sha256": "5c8f2ed2af7e994b21c36c139c537a8a230faff38ff03a1f9480572ddd547e2f",
+      "source_lines": 208,
+      "reader_sha256": "af9ba178661ee7b7419099c5d1bc2fee380cf09cc586a9e81abdd146a689a04c",
+      "reader_lines": 171,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "SweepAcycloid/receipt.json",
+      "source_sha256": "3f60011f727217fe56868446ef7d6c009050e276c682b6386ddffdef3edca3c3",
+      "source_lines": 3589,
+      "reader_sha256": "32fe71f7a1fbd23ae7d4d2386f359a78c992a6ed7dc14fc96862b1c3bf750d92",
+      "reader_lines": 3157,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "cff28f6359cbae1dbe301dd1b39c32a0823234ac2e33413420ed74f504cce9ec",
+      "source_lines": 184,
+      "reader_sha256": "9add6f35efe3b4da268f2a64fba972ba4c2825cb8796ba6349c50e9d34ce831e",
+      "reader_lines": 181,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

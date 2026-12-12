@@ -1,0 +1,1094 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.AdjSwapFlips",
+      "type": "{n : Nat} → SweepAcycloid.Perm n → SweepAcycloid.Perm n → SweepAcycloid.Pair n → Prop",
+      "value": "fun {n : Nat} (σ μ : SweepAcycloid.Perm n) (e : SweepAcycloid.Pair n) =>\n  SweepAcycloid.IsAdjSwap σ μ ∧\n    SweepAcycloid.signVec σ e ≠ SweepAcycloid.signVec μ e ∧\n      ∀ (f : SweepAcycloid.Pair n), f ≠ e → SweepAcycloid.signVec σ f = SweepAcycloid.signVec μ f"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "toFun",
+              "type": "α → β"
+            },
+            {
+              "binder": "explicit",
+              "name": "inv",
+              "type": "β → α"
+            },
+            {
+              "binder": "explicit",
+              "name": "left_inv",
+              "type": "∀ (a : α), inv (toFun a) = a"
+            },
+            {
+              "binder": "explicit",
+              "name": "right_inv",
+              "type": "∀ (b : β), toFun (inv b) = b"
+            }
+          ],
+          "name": "SweepAcycloid.Bijection.mk",
+          "type": "{α β : Type} →\n  (toFun : α → β) →\n    (inv : β → α) → (∀ (a : α), inv (toFun a) = a) → (∀ (b : β), toFun (inv b) = b) → SweepAcycloid.Bijection α β"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "toFun",
+          "projection": "SweepAcycloid.Bijection.toFun",
+          "type": "α → β"
+        },
+        {
+          "binder": "explicit",
+          "name": "inv",
+          "projection": "SweepAcycloid.Bijection.inv",
+          "type": "β → α"
+        },
+        {
+          "binder": "explicit",
+          "name": "left_inv",
+          "projection": "SweepAcycloid.Bijection.left_inv",
+          "type": "∀ (a : α), inv (toFun a) = a"
+        },
+        {
+          "binder": "explicit",
+          "name": "right_inv",
+          "projection": "SweepAcycloid.Bijection.right_inv",
+          "type": "∀ (b : β), toFun (inv b) = b"
+        }
+      ],
+      "kind": "structure",
+      "name": "SweepAcycloid.Bijection",
+      "type": "Type → Type → Type"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.Conforms",
+      "type": "{E : Type} → (E → SweepAcycloid.Sign) → (E → SweepAcycloid.Sign) → Prop",
+      "value": "fun {E : Type} (X Y : E → SweepAcycloid.Sign) => ∀ (e : E), X e = SweepAcycloid.Sign.zero ∨ X e = Y e"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.ContractOM",
+      "type": "{E : Type} → ((E → SweepAcycloid.Sign) → Prop) → (e : E) → ({ f : E // f ≠ e } → SweepAcycloid.Sign) → Prop",
+      "value": "fun {E : Type} (L : (E → SweepAcycloid.Sign) → Prop) (e : E) (Y : { f : E // f ≠ e } → SweepAcycloid.Sign) =>\n  ∃ (X : E → SweepAcycloid.Sign), L X ∧ X e = SweepAcycloid.Sign.zero ∧ ∀ (f : { f : E // f ≠ e }), Y f = X f.val"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "u",
+              "type": "Fin n"
+            }
+          ],
+          "name": "SweepAcycloid.GraphPathAvoid.refl",
+          "type": "∀ {n k : Nat} {P : Fin k → SweepAcycloid.Pair n} {forbid : Fin k} (u : Fin n), SweepAcycloid.GraphPathAvoid P forbid u u"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "u",
+              "type": "Fin n"
+            },
+            {
+              "binder": "implicit",
+              "name": "w",
+              "type": "Fin n"
+            },
+            {
+              "binder": "implicit",
+              "name": "v",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "r",
+              "type": "Fin k"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "r ≠ forbid"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "(P r).fst = u ∧ (P r).snd = w ∨ (P r).fst = w ∧ (P r).snd = u"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "SweepAcycloid.GraphPathAvoid P forbid w v"
+            }
+          ],
+          "name": "SweepAcycloid.GraphPathAvoid.step",
+          "type": "∀ {n k : Nat} {P : Fin k → SweepAcycloid.Pair n} {forbid : Fin k} {u w v : Fin n} (r : Fin k),\n  r ≠ forbid →\n    (P r).fst = u ∧ (P r).snd = w ∨ (P r).fst = w ∧ (P r).snd = u →\n      SweepAcycloid.GraphPathAvoid P forbid w v → SweepAcycloid.GraphPathAvoid P forbid u v"
+        }
+      ],
+      "kind": "inductive",
+      "name": "SweepAcycloid.GraphPathAvoid",
+      "type": "{n k : Nat} → (Fin k → SweepAcycloid.Pair n) → Fin k → Fin n → Fin n → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.InWindow",
+      "type": "(n : Nat) → Nat → SweepAcycloid.Perm n → Prop",
+      "value": "fun (n m : Nat) (σ : SweepAcycloid.Perm n) => ∀ (x : Fin n), ↑x + 1 = n → m ≤ ↑(σ.inv x) + 1 ∧ ↑(σ.inv x) + m ≤ n",
+      "value_typed": "fun (n m : Nat) (σ : SweepAcycloid.Perm n) =>\n  ∀ (x : Fin n), (↑x : Nat) + 1 = n → m ≤ (↑(σ.inv x) : Nat) + 1 ∧ (↑(σ.inv x) : Nat) + m ≤ n"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsAcycloid",
+      "type": "{E : Type} → ((E → SweepAcycloid.Sign) → Prop) → Prop",
+      "value": "fun {E : Type} (T : (E → SweepAcycloid.Sign) → Prop) =>\n  (∃ (X : E → SweepAcycloid.Sign), T X) ∧\n    (∀ (X Y : E → SweepAcycloid.Sign),\n        T X → T Y → ∀ (e : E), X e ≠ SweepAcycloid.Sign.zero ↔ Y e ≠ SweepAcycloid.Sign.zero) ∧\n      (∀ (X : E → SweepAcycloid.Sign), T X → T fun (e : E) => (X e).negate) ∧\n        ∀ (X Y : E → SweepAcycloid.Sign),\n          T X →\n            T Y →\n              X ≠ Y →\n                ∃ (f : E),\n                  (X f = SweepAcycloid.Sign.pos ∧ Y f = SweepAcycloid.Sign.neg ∨\n                      X f = SweepAcycloid.Sign.neg ∧ Y f = SweepAcycloid.Sign.pos) ∧\n                    ∃ (Z : E → SweepAcycloid.Sign),\n                      T Z ∧\n                        (∀ (e : E), SweepAcycloid.ParallelIn T f e → Z e = (X e).negate) ∧\n                          ∀ (e : E), ¬SweepAcycloid.ParallelIn T f e → Z e = X e"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.IsAdjSwap.eq_1",
+          "statement": "∀ {n : Nat} (σ τ : SweepAcycloid.Perm n), SweepAcycloid.IsAdjSwap σ τ = ∃ (k : Nat), ∃ (hk : k + 1 < n), τ.toFun ⟨k, ⋯⟩ = σ.toFun ⟨k + 1, hk⟩ ∧ τ.toFun ⟨k + 1, hk⟩ = σ.toFun ⟨k, ⋯⟩ ∧ ∀ (i : Fin n), (↑i : Nat) ≠ k → (↑i : Nat) ≠ k + 1 → τ.toFun i = σ.toFun i"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.IsAdjSwap",
+      "type": "{n : Nat} → SweepAcycloid.Perm n → SweepAcycloid.Perm n → Prop",
+      "value": "fun {n : Nat} (σ τ : SweepAcycloid.Perm n) =>\n  ∃ (k : Nat),\n    ∃ (hk : k + 1 < n),\n      τ.toFun ⟨k, ⋯⟩ = σ.toFun ⟨k + 1, hk⟩ ∧\n        τ.toFun ⟨k + 1, hk⟩ = σ.toFun ⟨k, ⋯⟩ ∧ ∀ (i : Fin n), ↑i ≠ k → ↑i ≠ k + 1 → τ.toFun i = σ.toFun i",
+      "value_typed": "fun {n : Nat} (σ τ : SweepAcycloid.Perm n) =>\n  ∃ (k : Nat),\n    ∃ (hk : k + 1 < n),\n      τ.toFun ⟨k, ⋯⟩ = σ.toFun ⟨k + 1, hk⟩ ∧\n        τ.toFun ⟨k + 1, hk⟩ = σ.toFun ⟨k, ⋯⟩ ∧\n          ∀ (i : Fin n), (↑i : Nat) ≠ k → (↑i : Nat) ≠ k + 1 → τ.toFun i = σ.toFun i"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsForest",
+      "type": "{n k : Nat} → (Fin k → SweepAcycloid.Pair n) → Prop",
+      "value": "fun {n k : Nat} (P : Fin k → SweepAcycloid.Pair n) =>\n  ∀ (r : Fin k), ¬SweepAcycloid.GraphPathAvoid P r (P r).fst (P r).snd"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsFullSupport",
+      "type": "{E : Type} → (E → SweepAcycloid.Sign) → Prop",
+      "value": "fun {E : Type} (X : E → SweepAcycloid.Sign) => ∀ (e : E), X e ≠ SweepAcycloid.Sign.zero"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsKnauerMarcQmm",
+      "type": "(N : Nat) → (Fin N → SweepAcycloid.Sign) → Prop",
+      "value": "fun (N : Nat) (v : Fin N → SweepAcycloid.Sign) =>\n  SweepAcycloid.IsFullSupport v ∧\n    (2 ≤ SweepAcycloid.sumFin N fun (i : Fin N) => if v i = SweepAcycloid.Sign.pos then 1 else 0) ∧\n      (SweepAcycloid.sumFin N fun (i : Fin N) => if v i = SweepAcycloid.Sign.pos then 1 else 0) + 1 ≤ N"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsOrientedMatroid",
+      "type": "{E : Type} → ((E → SweepAcycloid.Sign) → Prop) → Prop",
+      "value": "fun {E : Type} (L : (E → SweepAcycloid.Sign) → Prop) =>\n  (L fun (x : E) => SweepAcycloid.Sign.zero) ∧\n    (∀ (X : E → SweepAcycloid.Sign), L X → L fun (e : E) => (X e).negate) ∧\n      (∀ (X Y : E → SweepAcycloid.Sign), L X → L Y → L fun (e : E) => (X e).comp (Y e)) ∧\n        ∀ (X Y : E → SweepAcycloid.Sign),\n          L X →\n            L Y →\n              ∀ (e : E),\n                X e = SweepAcycloid.Sign.pos →\n                  Y e = SweepAcycloid.Sign.neg →\n                    ∃ (Z : E → SweepAcycloid.Sign),\n                      L Z ∧\n                        Z e = SweepAcycloid.Sign.zero ∧\n                          ∀ (f : E),\n                            ¬(X f = SweepAcycloid.Sign.pos ∧ Y f = SweepAcycloid.Sign.neg) →\n                              ¬(X f = SweepAcycloid.Sign.neg ∧ Y f = SweepAcycloid.Sign.pos) → Z f = (X f).comp (Y f)"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsPartitionComp",
+      "type": "{n : Nat} → (Fin n → Nat) → SweepAcycloid.Perm n → SweepAcycloid.Perm n → Prop",
+      "value": "fun {n : Nat} (blk : Fin n → Nat) (σ τ : SweepAcycloid.Perm n) =>\n  ∀ (i j : Fin n), τ.inv i < τ.inv j ↔ blk i < blk j ∨ blk i = blk j ∧ σ.inv i < σ.inv j"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsPotentialSweep",
+      "type": "{n : Nat} → (SweepAcycloid.Perm n → Prop) → (Fin n → Nat) → Prop",
+      "value": "fun {n : Nat} (S : SweepAcycloid.Perm n → Prop) (blk : Fin n → Nat) =>\n  (∃ (σ : SweepAcycloid.Perm n), S σ ∧ SweepAcycloid.RefinesPartition σ blk) ∧\n    ∀ (σ ρ : SweepAcycloid.Perm n),\n      S σ →\n        SweepAcycloid.RefinesPartition σ blk →\n          SweepAcycloid.IsReverse σ ρ → ∃ (τ : SweepAcycloid.Perm n), SweepAcycloid.IsPartitionComp blk ρ τ ∧ S τ"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsReverse",
+      "type": "{n : Nat} → SweepAcycloid.Perm n → SweepAcycloid.Perm n → Prop",
+      "value": "fun {n : Nat} (σ τ : SweepAcycloid.Perm n) => ∀ (i j : Fin n), ↑i + ↑j + 1 = n → τ.toFun i = σ.toFun j",
+      "value_typed": "fun {n : Nat} (σ τ : SweepAcycloid.Perm n) => ∀ (i j : Fin n), (↑i : Nat) + (↑j : Nat) + 1 = n → τ.toFun i = σ.toFun j"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsShattered",
+      "type": "{n k : Nat} → (SweepAcycloid.Perm n → Prop) → (Fin k → SweepAcycloid.Pair n) → Prop",
+      "value": "fun {n k : Nat} (S : SweepAcycloid.Perm n → Prop) (P : Fin k → SweepAcycloid.Pair n) =>\n  ∀ (pattern : Fin k → Bool),\n    ∃ (σ : SweepAcycloid.Perm n),\n      S σ ∧ ∀ (r : Fin k), SweepAcycloid.signVec σ (P r) = SweepAcycloid.Sign.pos ↔ pattern r = true"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsSimpleAcycloid",
+      "type": "{E : Type} → ((E → SweepAcycloid.Sign) → Prop) → Prop",
+      "value": "fun {E : Type} (T : (E → SweepAcycloid.Sign) → Prop) =>\n  SweepAcycloid.IsAcycloid T ∧\n    (∀ (X : E → SweepAcycloid.Sign), T X → SweepAcycloid.IsFullSupport X) ∧\n      ∀ (e f : E), SweepAcycloid.ParallelIn T e f → e = f"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsSimpleAllowableGraph",
+      "type": "{n : Nat} → (SweepAcycloid.Perm n → Prop) → Prop",
+      "value": "fun {n : Nat} (S : SweepAcycloid.Perm n → Prop) =>\n  (∃ (σ : SweepAcycloid.Perm n), S σ) ∧\n    (∀ (σ : SweepAcycloid.Perm n), S σ → ∃ (τ : SweepAcycloid.Perm n), SweepAcycloid.IsReverse σ τ ∧ S τ) ∧\n      ∀ (σ τ : SweepAcycloid.Perm n),\n        S σ → S τ → ∃ (used : SweepAcycloid.Pair n → Prop), SweepAcycloid.SimpleAllowableSeq S used σ τ"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsSweep",
+      "type": "{n : Nat} → (SweepAcycloid.Perm n → Prop) → (Fin n → Nat) → Prop",
+      "value": "fun {n : Nat} (S : SweepAcycloid.Perm n → Prop) (blk : Fin n → Nat) =>\n  ∀ (σ : SweepAcycloid.Perm n), S σ → ∃ (τ : SweepAcycloid.Perm n), SweepAcycloid.IsPartitionComp blk σ τ ∧ S τ"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.IsSweepAcycloid.eq_1",
+          "statement": "∀ {n : Nat} (T : (SweepAcycloid.Pair n → SweepAcycloid.Sign) → Prop), SweepAcycloid.IsSweepAcycloid T = (SweepAcycloid.IsAcycloid T ∧ (∀ (X : SweepAcycloid.Pair n → SweepAcycloid.Sign), T X → ∀ (i j k : Fin n) (hij : (↑i : Nat) < (↑j : Nat)) (hjk : (↑j : Nat) < (↑k : Nat)), SweepAcycloid.OrthTriplePPM (X { fst := i, snd := j, lt := hij }) (X { fst := j, snd := k, lt := hjk }) (X { fst := i, snd := k, lt := ⋯ })) ∧ ∀ (a b c : Fin n) (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c), SweepAcycloid.ParallelIn T (SweepAcycloid.unorderedPair a b hab) (SweepAcycloid.unorderedPair b c hbc) → SweepAcycloid.ParallelIn T (SweepAcycloid.unorderedPair a b hab) (SweepAcycloid.unorderedPair a c hac))"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.IsSweepAcycloid",
+      "type": "{n : Nat} → ((SweepAcycloid.Pair n → SweepAcycloid.Sign) → Prop) → Prop",
+      "value": "fun {n : Nat} (T : (SweepAcycloid.Pair n → SweepAcycloid.Sign) → Prop) =>\n  SweepAcycloid.IsAcycloid T ∧\n    (∀ (X : SweepAcycloid.Pair n → SweepAcycloid.Sign),\n        T X →\n          ∀ (i j k : Fin n) (hij : ↑i < ↑j) (hjk : ↑j < ↑k),\n            SweepAcycloid.OrthTriplePPM (X { fst := i, snd := j, lt := hij }) (X { fst := j, snd := k, lt := hjk })\n              (X { fst := i, snd := k, lt := ⋯ })) ∧\n      ∀ (a b c : Fin n) (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c),\n        SweepAcycloid.ParallelIn T (SweepAcycloid.unorderedPair a b hab) (SweepAcycloid.unorderedPair b c hbc) →\n          SweepAcycloid.ParallelIn T (SweepAcycloid.unorderedPair a b hab) (SweepAcycloid.unorderedPair a c hac)",
+      "value_typed": "fun {n : Nat} (T : (SweepAcycloid.Pair n → SweepAcycloid.Sign) → Prop) =>\n  SweepAcycloid.IsAcycloid T ∧\n    (∀ (X : SweepAcycloid.Pair n → SweepAcycloid.Sign),\n        T X →\n          ∀ (i j k : Fin n) (hij : (↑i : Nat) < (↑j : Nat)) (hjk : (↑j : Nat) < (↑k : Nat)),\n            SweepAcycloid.OrthTriplePPM (X { fst := i, snd := j, lt := hij }) (X { fst := j, snd := k, lt := hjk })\n              (X { fst := i, snd := k, lt := ⋯ })) ∧\n      ∀ (a b c : Fin n) (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c),\n        SweepAcycloid.ParallelIn T (SweepAcycloid.unorderedPair a b hab) (SweepAcycloid.unorderedPair b c hbc) →\n          SweepAcycloid.ParallelIn T (SweepAcycloid.unorderedPair a b hab) (SweepAcycloid.unorderedPair a c hac)"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsSweepOrder",
+      "type": "{R : Type} →\n  SweepAcycloid.LinearOrderedCommRing R → {n d : Nat} → (Fin n → Fin d → R) → (Fin d → R) → SweepAcycloid.Perm n → Prop",
+      "value": "fun {R : Type} (ord : SweepAcycloid.LinearOrderedCommRing R) {n d : Nat} (P : Fin n → Fin d → R) (u : Fin d → R)\n    (σ : SweepAcycloid.Perm n) =>\n  ∀ (i j : Fin n), σ.inv i < σ.inv j ↔ ord.lt (SweepAcycloid.dotProd ord u (P i)) (SweepAcycloid.dotProd ord u (P j))"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsTamuraC0Tope",
+      "type": "(Fin 5 → SweepAcycloid.Sign) → Prop",
+      "value": "fun (v : Fin 5 → SweepAcycloid.Sign) =>\n  SweepAcycloid.IsFullSupport v ∧\n    ∀ (c : Fin 5),\n      ¬SweepAcycloid.Conforms (SweepAcycloid.tamuraC0Circuit c) v ∧\n        ¬SweepAcycloid.Conforms (fun (i : Fin 5) => (SweepAcycloid.tamuraC0Circuit c i).negate) v"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.IsTope",
+      "type": "{E : Type} → ((E → SweepAcycloid.Sign) → Prop) → (E → SweepAcycloid.Sign) → Prop",
+      "value": "fun {E : Type} (L : (E → SweepAcycloid.Sign) → Prop) (T : E → SweepAcycloid.Sign) =>\n  L T ∧ ∀ (U : E → SweepAcycloid.Sign), L U → SweepAcycloid.Conforms T U → U = T"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "zero",
+              "type": "R"
+            },
+            {
+              "binder": "explicit",
+              "name": "one",
+              "type": "R"
+            },
+            {
+              "binder": "explicit",
+              "name": "add",
+              "type": "R → R → R"
+            },
+            {
+              "binder": "explicit",
+              "name": "mul",
+              "type": "R → R → R"
+            },
+            {
+              "binder": "explicit",
+              "name": "neg",
+              "type": "R → R"
+            },
+            {
+              "binder": "explicit",
+              "name": "lt",
+              "type": "R → R → Prop"
+            },
+            {
+              "binder": "explicit",
+              "name": "add_assoc",
+              "type": "∀ (a b c : R), add (add a b) c = add a (add b c)"
+            },
+            {
+              "binder": "explicit",
+              "name": "zero_add",
+              "type": "∀ (a : R), add zero a = a"
+            },
+            {
+              "binder": "explicit",
+              "name": "add_comm",
+              "type": "∀ (a b : R), add a b = add b a"
+            },
+            {
+              "binder": "explicit",
+              "name": "add_left_neg",
+              "type": "∀ (a : R), add (neg a) a = zero"
+            },
+            {
+              "binder": "explicit",
+              "name": "mul_assoc",
+              "type": "∀ (a b c : R), mul (mul a b) c = mul a (mul b c)"
+            },
+            {
+              "binder": "explicit",
+              "name": "one_mul",
+              "type": "∀ (a : R), mul one a = a"
+            },
+            {
+              "binder": "explicit",
+              "name": "mul_comm",
+              "type": "∀ (a b : R), mul a b = mul b a"
+            },
+            {
+              "binder": "explicit",
+              "name": "left_distrib",
+              "type": "∀ (a b c : R), mul a (add b c) = add (mul a b) (mul a c)"
+            },
+            {
+              "binder": "explicit",
+              "name": "lt_irrefl",
+              "type": "∀ (a : R), ¬lt a a"
+            },
+            {
+              "binder": "explicit",
+              "name": "lt_trans",
+              "type": "∀ (a b c : R), lt a b → lt b c → lt a c"
+            },
+            {
+              "binder": "explicit",
+              "name": "lt_trichotomy",
+              "type": "∀ (a b : R), lt a b ∨ a = b ∨ lt b a"
+            },
+            {
+              "binder": "explicit",
+              "name": "zero_lt_one",
+              "type": "lt zero one"
+            },
+            {
+              "binder": "explicit",
+              "name": "add_lt_add_left",
+              "type": "∀ (a b c : R), lt a b → lt (add c a) (add c b)"
+            },
+            {
+              "binder": "explicit",
+              "name": "mul_pos",
+              "type": "∀ (a b : R), lt zero a → lt zero b → lt zero (mul a b)"
+            }
+          ],
+          "name": "SweepAcycloid.LinearOrderedCommRing.mk",
+          "type": "{R : Type} →\n  (zero one : R) →\n    (add mul : R → R → R) →\n      (neg : R → R) →\n        (lt : R → R → Prop) →\n          (∀ (a b c : R), add (add a b) c = add a (add b c)) →\n            (∀ (a : R), add zero a = a) →\n              (∀ (a b : R), add a b = add b a) →\n                (∀ (a : R), add (neg a) a = zero) →\n                  (∀ (a b c : R), mul (mul a b) c = mul a (mul b c)) →\n                    (∀ (a : R), mul one a = a) →\n                      (∀ (a b : R), mul a b = mul b a) →\n                        (∀ (a b c : R), mul a (add b c) = add (mul a b) (mul a c)) →\n                          (∀ (a : R), ¬lt a a) →\n                            (∀ (a b c : R), lt a b → lt b c → lt a c) →\n                              (∀ (a b : R), lt a b ∨ a = b ∨ lt b a) →\n                                lt zero one →\n                                  (∀ (a b c : R), lt a b → lt (add c a) (add c b)) →\n                                    (∀ (a b : R), lt zero a → lt zero b → lt zero (mul a b)) →\n                                      SweepAcycloid.LinearOrderedCommRing R"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "zero",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.zero",
+          "type": "R"
+        },
+        {
+          "binder": "explicit",
+          "name": "one",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.one",
+          "type": "R"
+        },
+        {
+          "binder": "explicit",
+          "name": "add",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.add",
+          "type": "R → R → R"
+        },
+        {
+          "binder": "explicit",
+          "name": "mul",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.mul",
+          "type": "R → R → R"
+        },
+        {
+          "binder": "explicit",
+          "name": "neg",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.neg",
+          "type": "R → R"
+        },
+        {
+          "binder": "explicit",
+          "name": "lt",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.lt",
+          "type": "R → R → Prop"
+        },
+        {
+          "binder": "explicit",
+          "name": "add_assoc",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.add_assoc",
+          "type": "∀ (a b c : R), add (add a b) c = add a (add b c)"
+        },
+        {
+          "binder": "explicit",
+          "name": "zero_add",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.zero_add",
+          "type": "∀ (a : R), add zero a = a"
+        },
+        {
+          "binder": "explicit",
+          "name": "add_comm",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.add_comm",
+          "type": "∀ (a b : R), add a b = add b a"
+        },
+        {
+          "binder": "explicit",
+          "name": "add_left_neg",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.add_left_neg",
+          "type": "∀ (a : R), add (neg a) a = zero"
+        },
+        {
+          "binder": "explicit",
+          "name": "mul_assoc",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.mul_assoc",
+          "type": "∀ (a b c : R), mul (mul a b) c = mul a (mul b c)"
+        },
+        {
+          "binder": "explicit",
+          "name": "one_mul",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.one_mul",
+          "type": "∀ (a : R), mul one a = a"
+        },
+        {
+          "binder": "explicit",
+          "name": "mul_comm",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.mul_comm",
+          "type": "∀ (a b : R), mul a b = mul b a"
+        },
+        {
+          "binder": "explicit",
+          "name": "left_distrib",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.left_distrib",
+          "type": "∀ (a b c : R), mul a (add b c) = add (mul a b) (mul a c)"
+        },
+        {
+          "binder": "explicit",
+          "name": "lt_irrefl",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.lt_irrefl",
+          "type": "∀ (a : R), ¬lt a a"
+        },
+        {
+          "binder": "explicit",
+          "name": "lt_trans",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.lt_trans",
+          "type": "∀ (a b c : R), lt a b → lt b c → lt a c"
+        },
+        {
+          "binder": "explicit",
+          "name": "lt_trichotomy",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.lt_trichotomy",
+          "type": "∀ (a b : R), lt a b ∨ a = b ∨ lt b a"
+        },
+        {
+          "binder": "explicit",
+          "name": "zero_lt_one",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.zero_lt_one",
+          "type": "lt zero one"
+        },
+        {
+          "binder": "explicit",
+          "name": "add_lt_add_left",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.add_lt_add_left",
+          "type": "∀ (a b c : R), lt a b → lt (add c a) (add c b)"
+        },
+        {
+          "binder": "explicit",
+          "name": "mul_pos",
+          "projection": "SweepAcycloid.LinearOrderedCommRing.mul_pos",
+          "type": "∀ (a b : R), lt zero a → lt zero b → lt zero (mul a b)"
+        }
+      ],
+      "kind": "structure",
+      "name": "SweepAcycloid.LinearOrderedCommRing",
+      "type": "Type → Type"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.OrthTriplePPM",
+      "type": "SweepAcycloid.Sign → SweepAcycloid.Sign → SweepAcycloid.Sign → Prop",
+      "value": "fun (a b c : SweepAcycloid.Sign) =>\n  a = SweepAcycloid.Sign.zero ∧ b = SweepAcycloid.Sign.zero ∧ c = SweepAcycloid.Sign.zero ∨\n    (a = SweepAcycloid.Sign.pos ∨ b = SweepAcycloid.Sign.pos ∨ c = SweepAcycloid.Sign.neg) ∧\n      (a = SweepAcycloid.Sign.neg ∨ b = SweepAcycloid.Sign.neg ∨ c = SweepAcycloid.Sign.pos)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "fst",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "snd",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "lt",
+              "type": "↑fst < ↑snd",
+              "type_typed": "(↑fst : Nat) < (↑snd : Nat)"
+            }
+          ],
+          "name": "SweepAcycloid.Pair.mk",
+          "type": "{n : Nat} → (fst snd : Fin n) → ↑fst < ↑snd → SweepAcycloid.Pair n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "fst",
+          "projection": "SweepAcycloid.Pair.fst",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "snd",
+          "projection": "SweepAcycloid.Pair.snd",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "lt",
+          "projection": "SweepAcycloid.Pair.lt",
+          "type": "↑fst < ↑snd",
+          "type_typed": "(↑fst : Nat) < (↑snd : Nat)"
+        }
+      ],
+      "kind": "structure",
+      "name": "SweepAcycloid.Pair",
+      "type": "Nat → Type"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.ParallelIn",
+      "type": "{E : Type} → ((E → SweepAcycloid.Sign) → Prop) → E → E → Prop",
+      "value": "fun {E : Type} (T : (E → SweepAcycloid.Sign) → Prop) (e f : E) =>\n  (∀ (X : E → SweepAcycloid.Sign), T X → X e = X f) ∨ ∀ (X : E → SweepAcycloid.Sign), T X → X e = (X f).negate"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "toFun",
+              "type": "Fin n → Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "inv",
+              "type": "Fin n → Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "left_inv",
+              "type": "∀ (i : Fin n), inv (toFun i) = i"
+            },
+            {
+              "binder": "explicit",
+              "name": "right_inv",
+              "type": "∀ (i : Fin n), toFun (inv i) = i"
+            }
+          ],
+          "name": "SweepAcycloid.Perm.mk",
+          "type": "{n : Nat} →\n  (toFun inv : Fin n → Fin n) →\n    (∀ (i : Fin n), inv (toFun i) = i) → (∀ (i : Fin n), toFun (inv i) = i) → SweepAcycloid.Perm n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "toFun",
+          "projection": "SweepAcycloid.Perm.toFun",
+          "type": "Fin n → Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "inv",
+          "projection": "SweepAcycloid.Perm.inv",
+          "type": "Fin n → Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "left_inv",
+          "projection": "SweepAcycloid.Perm.left_inv",
+          "type": "∀ (i : Fin n), inv (toFun i) = i"
+        },
+        {
+          "binder": "explicit",
+          "name": "right_inv",
+          "projection": "SweepAcycloid.Perm.right_inv",
+          "type": "∀ (i : Fin n), toFun (inv i) = i"
+        }
+      ],
+      "kind": "structure",
+      "name": "SweepAcycloid.Perm",
+      "type": "Nat → Type"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.RefinesPartition",
+      "type": "{n : Nat} → SweepAcycloid.Perm n → (Fin n → Nat) → Prop",
+      "value": "fun {n : Nat} (σ : SweepAcycloid.Perm n) (blk : Fin n → Nat) => ∀ (i j : Fin n), blk i < blk j → σ.inv i < σ.inv j"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.RestrictOM",
+      "type": "{E F : Type} → ((E → SweepAcycloid.Sign) → Prop) → (F → E) → (F → SweepAcycloid.Sign) → Prop",
+      "value": "fun {E F : Type} (L : (E → SweepAcycloid.Sign) → Prop) (ι : F → E) (Y : F → SweepAcycloid.Sign) =>\n  ∃ (X : E → SweepAcycloid.Sign), L X ∧ ∀ (f : F), Y f = X (ι f)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "SweepAcycloid.Sign.neg",
+          "type": "SweepAcycloid.Sign"
+        },
+        {
+          "arguments": [],
+          "name": "SweepAcycloid.Sign.zero",
+          "type": "SweepAcycloid.Sign"
+        },
+        {
+          "arguments": [],
+          "name": "SweepAcycloid.Sign.pos",
+          "type": "SweepAcycloid.Sign"
+        }
+      ],
+      "kind": "inductive",
+      "name": "SweepAcycloid.Sign",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.Sign.comp",
+      "type": "SweepAcycloid.Sign → SweepAcycloid.Sign → SweepAcycloid.Sign",
+      "value": "fun (x x_1 : SweepAcycloid.Sign) =>\n  match x, x_1 with\n  | SweepAcycloid.Sign.zero, b => b\n  | a, x => a"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.Sign.negate",
+      "type": "SweepAcycloid.Sign → SweepAcycloid.Sign",
+      "value": "fun (x : SweepAcycloid.Sign) =>\n  match x with\n  | SweepAcycloid.Sign.neg => SweepAcycloid.Sign.pos\n  | SweepAcycloid.Sign.zero => SweepAcycloid.Sign.zero\n  | SweepAcycloid.Sign.pos => SweepAcycloid.Sign.neg"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "σ",
+              "type": "SweepAcycloid.Perm n"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "S σ"
+            }
+          ],
+          "name": "SweepAcycloid.SimpleAllowableSeq.nil",
+          "type": "∀ {n : Nat} {S : SweepAcycloid.Perm n → Prop} {σ : SweepAcycloid.Perm n},\n  S σ → SweepAcycloid.SimpleAllowableSeq S (fun (x : SweepAcycloid.Pair n) => False) σ σ"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "used",
+              "type": "SweepAcycloid.Pair n → Prop"
+            },
+            {
+              "binder": "implicit",
+              "name": "σ",
+              "type": "SweepAcycloid.Perm n"
+            },
+            {
+              "binder": "implicit",
+              "name": "μ",
+              "type": "SweepAcycloid.Perm n"
+            },
+            {
+              "binder": "implicit",
+              "name": "τ",
+              "type": "SweepAcycloid.Perm n"
+            },
+            {
+              "binder": "implicit",
+              "name": "e",
+              "type": "SweepAcycloid.Pair n"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "S σ"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "SweepAcycloid.AdjSwapFlips σ μ e"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "¬used e"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "SweepAcycloid.SimpleAllowableSeq S used μ τ"
+            }
+          ],
+          "name": "SweepAcycloid.SimpleAllowableSeq.cons",
+          "type": "∀ {n : Nat} {S : SweepAcycloid.Perm n → Prop} {used : SweepAcycloid.Pair n → Prop} {σ μ τ : SweepAcycloid.Perm n}\n  {e : SweepAcycloid.Pair n},\n  S σ →\n    SweepAcycloid.AdjSwapFlips σ μ e →\n      ¬used e →\n        SweepAcycloid.SimpleAllowableSeq S used μ τ →\n          SweepAcycloid.SimpleAllowableSeq S (fun (f : SweepAcycloid.Pair n) => f = e ∨ used f) σ τ"
+        }
+      ],
+      "kind": "inductive",
+      "name": "SweepAcycloid.SimpleAllowableSeq",
+      "type": "{n : Nat} →\n  (SweepAcycloid.Perm n → Prop) → (SweepAcycloid.Pair n → Prop) → SweepAcycloid.Perm n → SweepAcycloid.Perm n → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.TopeSet",
+      "type": "{n : Nat} → (SweepAcycloid.Perm n → Prop) → (SweepAcycloid.Pair n → SweepAcycloid.Sign) → Prop",
+      "value": "fun {n : Nat} (S : SweepAcycloid.Perm n → Prop) (T : SweepAcycloid.Pair n → SweepAcycloid.Sign) =>\n  ∃ (σ : SweepAcycloid.Perm n), S σ ∧ T = SweepAcycloid.signVec σ"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "σ",
+              "type": "SweepAcycloid.Perm n"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "S σ"
+            }
+          ],
+          "name": "SweepAcycloid.WalkIn.nil",
+          "type": "∀ {n : Nat} {S : SweepAcycloid.Perm n → Prop} {σ : SweepAcycloid.Perm n}, S σ → SweepAcycloid.WalkIn S 0 σ σ"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "L",
+              "type": "Nat"
+            },
+            {
+              "binder": "implicit",
+              "name": "σ",
+              "type": "SweepAcycloid.Perm n"
+            },
+            {
+              "binder": "implicit",
+              "name": "μ",
+              "type": "SweepAcycloid.Perm n"
+            },
+            {
+              "binder": "implicit",
+              "name": "τ",
+              "type": "SweepAcycloid.Perm n"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "S σ"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "SweepAcycloid.IsAdjSwap σ μ"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "SweepAcycloid.WalkIn S L μ τ"
+            }
+          ],
+          "name": "SweepAcycloid.WalkIn.cons",
+          "type": "∀ {n : Nat} {S : SweepAcycloid.Perm n → Prop} {L : Nat} {σ μ τ : SweepAcycloid.Perm n},\n  S σ → SweepAcycloid.IsAdjSwap σ μ → SweepAcycloid.WalkIn S L μ τ → SweepAcycloid.WalkIn S (L + 1) σ τ"
+        }
+      ],
+      "kind": "inductive",
+      "name": "SweepAcycloid.WalkIn",
+      "type": "{n : Nat} → (SweepAcycloid.Perm n → Prop) → Nat → SweepAcycloid.Perm n → SweepAcycloid.Perm n → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.appendPair",
+      "type": "{n a : Nat} → (Fin a → SweepAcycloid.Pair n) → SweepAcycloid.Pair n → Fin (a + 1) → SweepAcycloid.Pair n",
+      "value": "fun {n a : Nat} (A : Fin a → SweepAcycloid.Pair n) (e : SweepAcycloid.Pair n) (i : Fin (a + 1)) =>\n  if h : ↑i < a then A ⟨↑i, h⟩ else e",
+      "value_typed": "fun {n a : Nat} (A : Fin a → SweepAcycloid.Pair n) (e : SweepAcycloid.Pair n) (i : Fin (a + 1)) =>\n  if h : (↑i : Nat) < a then A ⟨(↑i : Nat), h⟩ else e"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.compSize",
+      "type": "{n k : Nat} → (Fin k → SweepAcycloid.Pair n) → Fin n → Nat",
+      "value": "fun {n k : Nat} (P : Fin k → SweepAcycloid.Pair n) (x : Fin n) =>\n  SweepAcycloid.sumFin n fun (v : Fin n) => if SweepAcycloid.graphReachSteps P n x v = true then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.daSilvaBlock",
+      "type": "{n : Nat} → Fin n → Nat",
+      "value": "fun {n : Nat} (i : Fin n) => if ↑i = 0 then 0 else if ↑i = 1 then 2 else 1",
+      "value_typed": "fun {n : Nat} (i : Fin n) => if (↑i : Nat) = 0 then 0 else if (↑i : Nat) = 1 then 2 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.dotProd",
+      "type": "{R : Type} → SweepAcycloid.LinearOrderedCommRing R → {d : Nat} → (Fin d → R) → (Fin d → R) → R",
+      "value": "fun {R : Type} (ord : SweepAcycloid.LinearOrderedCommRing R) {d : Nat} (u v : Fin d → R) =>\n  SweepAcycloid.sumFinR ord d fun (r : Fin d) => ord.mul (u r) (v r)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.existsFinBool.eq_1",
+          "statement": "∀ (x_2 : Fin 0 → Bool), SweepAcycloid.existsFinBool 0 x_2 = false"
+        },
+        {
+          "name": "SweepAcycloid.existsFinBool.eq_2",
+          "statement": "∀ (k : Nat) (f : Fin (k + 1) → Bool), SweepAcycloid.existsFinBool k.succ f = (f ⟨k, ⋯⟩ || SweepAcycloid.existsFinBool k fun (i : Fin k) => f ⟨(↑i : Nat), ⋯⟩)"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.existsFinBool",
+      "type": "(k : Nat) → (Fin k → Bool) → Bool",
+      "value": "fun (x : Nat) (x_1 : Fin x → Bool) =>\n  Nat.brecOn (motive := fun (x : Nat) => (Fin x → Bool) → Bool) x SweepAcycloid.existsFinBool._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.extendAt",
+      "type": "{E : Type} →\n  [DecidableEq E] → (e : E) → SweepAcycloid.Sign → ({ f : E // f ≠ e } → SweepAcycloid.Sign) → E → SweepAcycloid.Sign",
+      "value": "fun {E : Type} [DecidableEq E] (e : E) (s : SweepAcycloid.Sign) (Y : { f : E // f ≠ e } → SweepAcycloid.Sign) (f : E) =>\n  if h : f = e then s else Y ⟨f, h⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.fact.eq_1",
+          "statement": "SweepAcycloid.fact 0 = 1"
+        },
+        {
+          "name": "SweepAcycloid.fact.eq_2",
+          "statement": "∀ (k : Nat), SweepAcycloid.fact k.succ = (k + 1) * SweepAcycloid.fact k"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.fact",
+      "type": "Nat → Nat",
+      "value": "fun (x : Nat) => Nat.brecOn x SweepAcycloid.fact._f"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.graphAdjBool",
+      "type": "{n k : Nat} → (Fin k → SweepAcycloid.Pair n) → Fin n → Fin n → Bool",
+      "value": "fun {n k : Nat} (P : Fin k → SweepAcycloid.Pair n) (u v : Fin n) =>\n  SweepAcycloid.existsFinBool k fun (r : Fin k) => (P r).fst == u && (P r).snd == v || (P r).fst == v && (P r).snd == u"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.graphReachSteps.eq_1",
+          "statement": "∀ {n k : Nat} (P : Fin k → SweepAcycloid.Pair n) (x x_1 : Fin n), SweepAcycloid.graphReachSteps P 0 x x_1 = (x == x_1)"
+        },
+        {
+          "name": "SweepAcycloid.graphReachSteps.eq_2",
+          "statement": "∀ {n k : Nat} (P : Fin k → SweepAcycloid.Pair n) (x x_1 : Fin n) (s : Nat), SweepAcycloid.graphReachSteps P s.succ x x_1 = (SweepAcycloid.graphReachSteps P s x x_1 || SweepAcycloid.existsFinBool n fun (w : Fin n) => SweepAcycloid.graphReachSteps P s x w && SweepAcycloid.graphAdjBool P w x_1)"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.graphReachSteps",
+      "type": "{n k : Nat} → (Fin k → SweepAcycloid.Pair n) → Nat → Fin n → Fin n → Bool",
+      "value": "fun {n k : Nat} (P : Fin k → SweepAcycloid.Pair n) (x : Nat) (x_1 x_2 : Fin n) =>\n  Nat.brecOn (motive := fun (x : Nat) => Fin n → Fin n → Bool) x (SweepAcycloid.graphReachSteps._f P) x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.instDecidableEqSign.eq_1",
+          "statement": "∀ (x y : SweepAcycloid.Sign), SweepAcycloid.instDecidableEqSign x y = if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "SweepAcycloid.instDecidableEqSign",
+      "type": "DecidableEq SweepAcycloid.Sign",
+      "value": "fun (x y : SweepAcycloid.Sign) => if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.invDist",
+      "type": "{n : Nat} → SweepAcycloid.Perm n → SweepAcycloid.Perm n → Nat",
+      "value": "fun {n : Nat} (σ τ : SweepAcycloid.Perm n) =>\n  SweepAcycloid.sumFin n fun (i : Fin n) =>\n    SweepAcycloid.sumFin n fun (j : Fin n) =>\n      if h : ↑i < ↑j then\n        if\n            SweepAcycloid.signVec σ { fst := i, snd := j, lt := h } ≠\n              SweepAcycloid.signVec τ { fst := i, snd := j, lt := h } then\n          1\n        else 0\n      else 0",
+      "value_typed": "fun {n : Nat} (σ τ : SweepAcycloid.Perm n) =>\n  SweepAcycloid.sumFin n fun (i : Fin n) =>\n    SweepAcycloid.sumFin n fun (j : Fin n) =>\n      if h : (↑i : Nat) < (↑j : Nat) then\n        if\n            SweepAcycloid.signVec σ { fst := i, snd := j, lt := h } ≠\n              SweepAcycloid.signVec τ { fst := i, snd := j, lt := h } then\n          1\n        else 0\n      else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.parallelOM2.eq_1",
+          "statement": "∀ (X : Fin 2 → SweepAcycloid.Sign), SweepAcycloid.parallelOM2 X = (X ⟨0, SweepAcycloid.parallelOM2._proof_1⟩ = SweepAcycloid.Sign.zero ∧ X ⟨1, SweepAcycloid.parallelOM2._proof_2⟩ = SweepAcycloid.Sign.zero ∨ X ⟨0, SweepAcycloid.parallelOM2._proof_1⟩ = SweepAcycloid.Sign.pos ∧ X ⟨1, SweepAcycloid.parallelOM2._proof_2⟩ = SweepAcycloid.Sign.pos ∨ X ⟨0, SweepAcycloid.parallelOM2._proof_1⟩ = SweepAcycloid.Sign.neg ∧ X ⟨1, SweepAcycloid.parallelOM2._proof_2⟩ = SweepAcycloid.Sign.neg)"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.parallelOM2",
+      "type": "(Fin 2 → SweepAcycloid.Sign) → Prop",
+      "value": "fun (X : Fin 2 → SweepAcycloid.Sign) =>\n  X ⟨0, SweepAcycloid.parallelOM2._proof_1⟩ = SweepAcycloid.Sign.zero ∧\n      X ⟨1, SweepAcycloid.parallelOM2._proof_2⟩ = SweepAcycloid.Sign.zero ∨\n    X ⟨0, SweepAcycloid.parallelOM2._proof_1⟩ = SweepAcycloid.Sign.pos ∧\n        X ⟨1, SweepAcycloid.parallelOM2._proof_2⟩ = SweepAcycloid.Sign.pos ∨\n      X ⟨0, SweepAcycloid.parallelOM2._proof_1⟩ = SweepAcycloid.Sign.neg ∧\n        X ⟨1, SweepAcycloid.parallelOM2._proof_2⟩ = SweepAcycloid.Sign.neg"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.reorientAt2",
+      "type": "(Fin 5 → SweepAcycloid.Sign) → Fin 5 → SweepAcycloid.Sign",
+      "value": "fun (v : Fin 5 → SweepAcycloid.Sign) (i : Fin 5) => if ↑i = 2 then (v i).negate else v i",
+      "value_typed": "fun (v : Fin 5 → SweepAcycloid.Sign) (i : Fin 5) => if (↑i : Nat) = 2 then (v i).negate else v i"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.signVec",
+      "type": "{n : Nat} → SweepAcycloid.Perm n → SweepAcycloid.Pair n → SweepAcycloid.Sign",
+      "value": "fun {n : Nat} (σ : SweepAcycloid.Perm n) (e : SweepAcycloid.Pair n) =>\n  if σ.inv e.fst < σ.inv e.snd then SweepAcycloid.Sign.pos else SweepAcycloid.Sign.neg"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.starPair6.eq_1",
+          "statement": "∀ (i : Fin 5), SweepAcycloid.starPair6 i = { fst := ⟨(↑i : Nat), ⋯⟩, snd := ⟨5, SweepAcycloid.starPair6._proof_2⟩, lt := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.starPair6",
+      "type": "Fin 5 → SweepAcycloid.Pair 6",
+      "value": "fun (i : Fin 5) => { fst := ⟨↑i, ⋯⟩, snd := ⟨5, SweepAcycloid.starPair6._proof_2⟩, lt := ⋯ }",
+      "value_typed": "fun (i : Fin 5) => { fst := ⟨(↑i : Nat), ⋯⟩, snd := ⟨5, SweepAcycloid.starPair6._proof_2⟩, lt := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.sumFin.eq_1",
+          "statement": "∀ (x_2 : Fin 0 → Nat), SweepAcycloid.sumFin 0 x_2 = 0"
+        },
+        {
+          "name": "SweepAcycloid.sumFin.eq_2",
+          "statement": "∀ (k : Nat) (f : Fin (k + 1) → Nat), SweepAcycloid.sumFin k.succ f = f ⟨k, ⋯⟩ + SweepAcycloid.sumFin k fun (i : Fin k) => f ⟨(↑i : Nat), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.sumFin",
+      "type": "(k : Nat) → (Fin k → Nat) → Nat",
+      "value": "fun (x : Nat) (x_1 : Fin x → Nat) =>\n  Nat.brecOn (motive := fun (x : Nat) => (Fin x → Nat) → Nat) x SweepAcycloid.sumFin._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.sumFinR.eq_1",
+          "statement": "∀ {R : Type} (ord : SweepAcycloid.LinearOrderedCommRing R) (x_2 : Fin 0 → R), SweepAcycloid.sumFinR ord 0 x_2 = ord.zero"
+        },
+        {
+          "name": "SweepAcycloid.sumFinR.eq_2",
+          "statement": "∀ {R : Type} (ord : SweepAcycloid.LinearOrderedCommRing R) (d : Nat) (f : Fin (d + 1) → R), SweepAcycloid.sumFinR ord d.succ f = ord.add (f ⟨d, ⋯⟩) (SweepAcycloid.sumFinR ord d fun (i : Fin d) => f ⟨(↑i : Nat), ⋯⟩)"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.sumFinR",
+      "type": "{R : Type} → SweepAcycloid.LinearOrderedCommRing R → (d : Nat) → (Fin d → R) → R",
+      "value": "fun {R : Type} (ord : SweepAcycloid.LinearOrderedCommRing R) (x : Nat) (x_1 : Fin x → R) =>\n  Nat.brecOn (motive := fun (x : Nat) => (Fin x → R) → R) x (SweepAcycloid.sumFinR._f ord) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "SweepAcycloid.tamuraC0Circuit",
+      "type": "Fin 5 → Fin 5 → SweepAcycloid.Sign",
+      "value": "fun (c i : Fin 5) =>\n  if i = c then SweepAcycloid.Sign.zero else if ↑i = 2 then SweepAcycloid.Sign.neg else SweepAcycloid.Sign.pos",
+      "value_typed": "fun (c i : Fin 5) =>\n  if i = c then SweepAcycloid.Sign.zero else if (↑i : Nat) = 2 then SweepAcycloid.Sign.neg else SweepAcycloid.Sign.pos"
+    },
+    {
+      "equations": [
+        {
+          "name": "SweepAcycloid.unorderedPair.eq_1",
+          "statement": "∀ {n : Nat} (a b : Fin n) (hne : a ≠ b), SweepAcycloid.unorderedPair a b hne = if h : (↑a : Nat) < (↑b : Nat) then { fst := a, snd := b, lt := h } else { fst := b, snd := a, lt := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SweepAcycloid.unorderedPair",
+      "type": "{n : Nat} → (a b : Fin n) → a ≠ b → SweepAcycloid.Pair n",
+      "value": "fun {n : Nat} (a b : Fin n) (hne : a ≠ b) =>\n  if h : ↑a < ↑b then { fst := a, snd := b, lt := h } else { fst := b, snd := a, lt := ⋯ }",
+      "value_typed": "fun {n : Nat} (a b : Fin n) (hne : a ≠ b) =>\n  if h : (↑a : Nat) < (↑b : Nat) then { fst := a, snd := b, lt := h } else { fst := b, snd := a, lt := ⋯ }"
+    }
+  ],
+  "footguns": [],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SweepAcycloid.claim1_reversal_and_bijection",
+      "statement": "∀ (n m w k : Nat), 1 ≤ m → 2 * m ≤ n → w + 2 * m = n + 2 → k + 1 = n → (∀ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ → ∃ (τ : SweepAcycloid.Perm n), SweepAcycloid.IsReverse σ τ ∧ SweepAcycloid.InWindow n m τ) ∧ Nonempty (SweepAcycloid.Bijection { σ : SweepAcycloid.Perm n // SweepAcycloid.InWindow n m σ } (Fin w × SweepAcycloid.Perm k))",
+      "statement_sha256": "19f055ffbe98cd10f1284fb65b5ae4b8ecd0aeb0e82de1cad6191e1fc8bded80"
+    },
+    {
+      "name": "SweepAcycloid.claim2_isometric_simple_sweep_acycloid",
+      "statement": "∀ (n m : Nat), 4 ≤ n → 1 ≤ m → 2 * m ≤ n → (∀ (σ τ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ → SweepAcycloid.InWindow n m τ → SweepAcycloid.WalkIn (SweepAcycloid.InWindow n m) (SweepAcycloid.invDist σ τ) σ τ) ∧ (∀ (L : Nat) (σ τ : SweepAcycloid.Perm n), SweepAcycloid.WalkIn (SweepAcycloid.InWindow n m) L σ τ → SweepAcycloid.invDist σ τ ≤ L) ∧ (∀ (e : SweepAcycloid.Pair n), ∃ (σ : SweepAcycloid.Perm n), ∃ (τ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ ∧ SweepAcycloid.InWindow n m τ ∧ SweepAcycloid.IsAdjSwap σ τ ∧ SweepAcycloid.signVec σ e ≠ SweepAcycloid.signVec τ e ∧ ∀ (f : SweepAcycloid.Pair n), f ≠ e → SweepAcycloid.signVec σ f = SweepAcycloid.signVec τ f) ∧ ∀ (σ : SweepAcycloid.Perm n) (i j k : Fin n) (hij : ↑i < ↑j) (hjk : ↑j < ↑k), SweepAcycloid.signVec σ { fst := i, snd := j, lt := hij } = SweepAcycloid.signVec σ { fst := j, snd := k, lt := hjk } → SweepAcycloid.signVec σ { fst := i, snd := k, lt := ⋯ } = SweepAcycloid.signVec σ { fst := i, snd := j, lt := hij }",
+      "statement_sha256": "3db12b682a237d805ff7a577fbb8d785560dfce057219b4eadd63a148d88d440",
+      "statement_typed": "∀ (n m : Nat), 4 ≤ n → 1 ≤ m → 2 * m ≤ n → (∀ (σ τ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ → SweepAcycloid.InWindow n m τ → SweepAcycloid.WalkIn (SweepAcycloid.InWindow n m) (SweepAcycloid.invDist σ τ) σ τ) ∧ (∀ (L : Nat) (σ τ : SweepAcycloid.Perm n), SweepAcycloid.WalkIn (SweepAcycloid.InWindow n m) L σ τ → SweepAcycloid.invDist σ τ ≤ L) ∧ (∀ (e : SweepAcycloid.Pair n), ∃ (σ : SweepAcycloid.Perm n), ∃ (τ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ ∧ SweepAcycloid.InWindow n m τ ∧ SweepAcycloid.IsAdjSwap σ τ ∧ SweepAcycloid.signVec σ e ≠ SweepAcycloid.signVec τ e ∧ ∀ (f : SweepAcycloid.Pair n), f ≠ e → SweepAcycloid.signVec σ f = SweepAcycloid.signVec τ f) ∧ ∀ (σ : SweepAcycloid.Perm n) (i j k : Fin n) (hij : (↑i : Nat) < (↑j : Nat)) (hjk : (↑j : Nat) < (↑k : Nat)), SweepAcycloid.signVec σ { fst := i, snd := j, lt := hij } = SweepAcycloid.signVec σ { fst := j, snd := k, lt := hjk } → SweepAcycloid.signVec σ { fst := i, snd := k, lt := ⋯ } = SweepAcycloid.signVec σ { fst := i, snd := j, lt := hij }"
+    },
+    {
+      "name": "SweepAcycloid.claim3_vc_dimension_eq",
+      "statement": "∀ (n m d : Nat), 4 ≤ n → 2 ≤ m → 2 * m ≤ n → d + 2 = n → (∃ (P : Fin d → SweepAcycloid.Pair n), Function.Injective P ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P) ∧ ∀ (P : Fin (d + 1) → SweepAcycloid.Pair n), Function.Injective P → ¬SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P",
+      "statement_sha256": "41bdd71e4b3ec1f176fae523b34179d990a0dc5678c42e9768bec653e17ab8d6"
+    },
+    {
+      "name": "SweepAcycloid.claim4_restriction_and_repaired_contraction",
+      "statement": "(∀ (E F : Type) (L : (E → SweepAcycloid.Sign) → Prop) (ι : F → E), SweepAcycloid.IsOrientedMatroid L → SweepAcycloid.IsOrientedMatroid (SweepAcycloid.RestrictOM L ι) ∧ ((∀ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T → SweepAcycloid.IsFullSupport T) → (∃ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T) → ∀ (Y : F → SweepAcycloid.Sign), SweepAcycloid.IsTope (SweepAcycloid.RestrictOM L ι) Y ↔ ∃ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T ∧ ∀ (f : F), Y f = T (ι f))) ∧ (∀ (E : Type) [inst : DecidableEq E] (L : (E → SweepAcycloid.Sign) → Prop) (e : E), SweepAcycloid.IsOrientedMatroid L → SweepAcycloid.IsOrientedMatroid (SweepAcycloid.ContractOM L e) ∧ ((∀ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T → SweepAcycloid.IsFullSupport T) → (∃ (Y0 : { f : E // f ≠ e } → SweepAcycloid.Sign), SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.pos Y0) ∧ SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.neg Y0)) → ∀ (Y : { f : E // f ≠ e } → SweepAcycloid.Sign), SweepAcycloid.IsTope (SweepAcycloid.ContractOM L e) Y ↔ SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.pos Y) ∧ SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.neg Y))) ∧ SweepAcycloid.IsOrientedMatroid SweepAcycloid.parallelOM2 ∧ (∀ (T : Fin 2 → SweepAcycloid.Sign), SweepAcycloid.IsTope SweepAcycloid.parallelOM2 T → SweepAcycloid.IsFullSupport T) ∧ (∃ (X : Fin 2 → SweepAcycloid.Sign), SweepAcycloid.parallelOM2 X ∧ X ⟨1, ⋯⟩ ≠ SweepAcycloid.Sign.zero) ∧ (¬∃ (Y : { f : Fin 2 // f ≠ ⟨1, ⋯⟩ } → SweepAcycloid.Sign), SweepAcycloid.IsTope SweepAcycloid.parallelOM2 (SweepAcycloid.extendAt ⟨1, ⋯⟩ SweepAcycloid.Sign.pos Y) ∧ SweepAcycloid.IsTope SweepAcycloid.parallelOM2 (SweepAcycloid.extendAt ⟨1, ⋯⟩ SweepAcycloid.Sign.neg Y)) ∧ SweepAcycloid.IsTope (SweepAcycloid.ContractOM SweepAcycloid.parallelOM2 ⟨1, ⋯⟩) fun (x : { f : Fin 2 // f ≠ ⟨1, ⋯⟩ }) => SweepAcycloid.Sign.zero",
+      "statement_sha256": "a8f1c923b31959b2b44d4e3180e104f47e2d45ab5fff15e57430f5a8aa04a016"
+    },
+    {
+      "name": "SweepAcycloid.claim5_not_oriented_matroid",
+      "statement": "∀ (n m : Nat), 3 ≤ m → 2 * m ≤ n → ¬∃ (L : (SweepAcycloid.Pair n → SweepAcycloid.Sign) → Prop), SweepAcycloid.IsOrientedMatroid L ∧ ∀ (T : SweepAcycloid.Pair n → SweepAcycloid.Sign), SweepAcycloid.IsTope L T ↔ SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m) T",
+      "statement_sha256": "731da108aed95e994674bafe99848cfe60a4e7051c7e225b3a7b0a82b0c201a5"
+    },
+    {
+      "name": "SweepAcycloid.claim6_dasilva_potential_not_sweep",
+      "statement": "∀ (n m : Nat), 3 ≤ m → 2 * m ≤ n → SweepAcycloid.IsPotentialSweep (SweepAcycloid.InWindow n m) SweepAcycloid.daSilvaBlock ∧ ¬SweepAcycloid.IsSweep (SweepAcycloid.InWindow n m) SweepAcycloid.daSilvaBlock",
+      "statement_sha256": "a363a7dbdea3cc3ff9a41417dd4fda8fd4119687e0e4474313c92f19636981f0"
+    },
+    {
+      "name": "SweepAcycloid.claim7_tamura_c0_band63",
+      "statement": "∀ (v : Fin 5 → SweepAcycloid.Sign), ((∃ (σ : SweepAcycloid.Perm 6), SweepAcycloid.InWindow 6 3 σ ∧ ∀ (i : Fin 5), v i = SweepAcycloid.signVec σ (SweepAcycloid.starPair6 i)) ↔ SweepAcycloid.IsFullSupport v ∧ ((SweepAcycloid.sumFin 5 fun (i : Fin 5) => if v i = SweepAcycloid.Sign.pos then 1 else 0) = 2 ∨ (SweepAcycloid.sumFin 5 fun (i : Fin 5) => if v i = SweepAcycloid.Sign.pos then 1 else 0) = 3)) ∧ ((∃ (σ : SweepAcycloid.Perm 6), SweepAcycloid.InWindow 6 3 σ ∧ ∀ (i : Fin 5), v i = SweepAcycloid.signVec σ (SweepAcycloid.starPair6 i)) ↔ SweepAcycloid.IsTamuraC0Tope (SweepAcycloid.reorientAt2 v))",
+      "statement_sha256": "4a76205418f973250eeffeb3988440db5c83dcc7223468d0e37ceb5b6221b283"
+    },
+    {
+      "name": "SweepAcycloid.claim8_realizable_m1_m2",
+      "statement": "∀ (n d1 d2 : Nat), 4 ≤ n → d1 + 1 = n → d2 + 2 = n → ∀ (R : Type) (ord : SweepAcycloid.LinearOrderedCommRing R), (∃ (P : Fin n → Fin d1 → R), ∀ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n 1 σ ↔ ∃ (u : Fin d1 → R), SweepAcycloid.IsSweepOrder ord P u σ) ∧ ∃ (P : Fin n → Fin d2 → R), ∀ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n 2 σ ↔ ∃ (u : Fin d2 → R), SweepAcycloid.IsSweepOrder ord P u σ",
+      "statement_sha256": "19217cf528caadcde00855ecd5aab9e53b4f9ec453e539c52be3776ac1d2a100"
+    },
+    {
+      "name": "SweepAcycloid.claim_exists_tope_fin",
+      "statement": "∀ (k : Nat) (L : (Fin k → SweepAcycloid.Sign) → Prop), SweepAcycloid.IsOrientedMatroid L → ∃ (T : Fin k → SweepAcycloid.Sign), SweepAcycloid.IsTope L T",
+      "statement_sha256": "2cb48c2ba23851d2ce7a47a93f6011517b416acc3e22fad12f44b9059c679e88"
+    },
+    {
+      "name": "SweepAcycloid.claim_knauer_marc_minor",
+      "statement": "∀ (n m N kp kn : Nat), 3 ≤ m → 2 * m ≤ n → kp + 3 = m → kn + 2 = m → ∀ (hN : kp + kn + N + 1 = n), 4 ≤ N ∧ ∀ (v : Fin N → SweepAcycloid.Sign), (∃ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ ∧ (∀ (j : Fin kp), SweepAcycloid.signVec σ { fst := ⟨↑j, ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ } = SweepAcycloid.Sign.pos) ∧ (∀ (j : Fin kn), SweepAcycloid.signVec σ { fst := ⟨kp + ↑j, ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ } = SweepAcycloid.Sign.neg) ∧ ∀ (i : Fin N), v i = SweepAcycloid.signVec σ { fst := ⟨kp + kn + ↑i, ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ }) ↔ SweepAcycloid.IsKnauerMarcQmm N v",
+      "statement_sha256": "0653eb945821fe7bb9eb21cede1b55724fd4af3916d859a958217962a06e2e5c",
+      "statement_typed": "∀ (n m N kp kn : Nat), 3 ≤ m → 2 * m ≤ n → kp + 3 = m → kn + 2 = m → ∀ (hN : kp + kn + N + 1 = n), 4 ≤ N ∧ ∀ (v : Fin N → SweepAcycloid.Sign), (∃ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ ∧ (∀ (j : Fin kp), SweepAcycloid.signVec σ { fst := ⟨(↑j : Nat), ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ } = SweepAcycloid.Sign.pos) ∧ (∀ (j : Fin kn), SweepAcycloid.signVec σ { fst := ⟨kp + (↑j : Nat), ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ } = SweepAcycloid.Sign.neg) ∧ ∀ (i : Fin N), v i = SweepAcycloid.signVec σ { fst := ⟨kp + kn + (↑i : Nat), ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ }) ↔ SweepAcycloid.IsKnauerMarcQmm N v"
+    },
+    {
+      "name": "SweepAcycloid.claim_q721_direct_all_ranks_ge_4",
+      "statement": "∀ (r : Nat), 4 ≤ r → SweepAcycloid.IsSimpleAllowableGraph (SweepAcycloid.InWindow (r + 2) 3) ∧ SweepAcycloid.IsSimpleAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow (r + 2) 3)) ∧ SweepAcycloid.IsSweepAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow (r + 2) 3)) ∧ (∃ (P : Fin r → SweepAcycloid.Pair (r + 2)), Function.Injective P ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow (r + 2) 3) P) ∧ (∀ (P : Fin (r + 1) → SweepAcycloid.Pair (r + 2)), Function.Injective P → ¬SweepAcycloid.IsShattered (SweepAcycloid.InWindow (r + 2) 3) P) ∧ ¬∃ (L : (SweepAcycloid.Pair (r + 2) → SweepAcycloid.Sign) → Prop), SweepAcycloid.IsOrientedMatroid L ∧ ∀ (T : SweepAcycloid.Pair (r + 2) → SweepAcycloid.Sign), SweepAcycloid.IsTope L T ↔ SweepAcycloid.TopeSet (SweepAcycloid.InWindow (r + 2) 3) T",
+      "statement_sha256": "df5cc095e8e9301d47e10dbeac22874359000a702b87d0565303992d828f60ba"
+    },
+    {
+      "name": "SweepAcycloid.claim_shattered_characterization",
+      "statement": "∀ (n m k : Nat), 1 ≤ m → 2 * m ≤ n → ∀ (x : Fin n), ↑x + 1 = n → ∀ (P : Fin k → SweepAcycloid.Pair n), SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P ↔ SweepAcycloid.IsForest P ∧ SweepAcycloid.compSize P x + m ≤ n + 1",
+      "statement_sha256": "88f2fc0be12775b8af50f11d6541137dc46369968acb89b7b719d19990cdd92f",
+      "statement_typed": "∀ (n m k : Nat), 1 ≤ m → 2 * m ≤ n → ∀ (x : Fin n), (↑x : Nat) + 1 = n → ∀ (P : Fin k → SweepAcycloid.Pair n), SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P ↔ SweepAcycloid.IsForest P ∧ SweepAcycloid.compSize P x + m ≤ n + 1"
+    },
+    {
+      "name": "SweepAcycloid.claim_shattered_not_matroid",
+      "statement": "∀ (n m a b : Nat), 3 ≤ m → 2 * m ≤ n → a + m = n → b = a + 1 → ∃ (A : Fin a → SweepAcycloid.Pair n), ∃ (B : Fin b → SweepAcycloid.Pair n), Function.Injective A ∧ Function.Injective B ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) A ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) B ∧ ∀ (j : Fin b), (∀ (i : Fin a), B j ≠ A i) → ¬SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) (SweepAcycloid.appendPair A (B j))",
+      "statement_sha256": "d5415dce1e77b23028437f03ba9852e7ad29c68e68837aa5d5261cfc571b8749"
+    },
+    {
+      "name": "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid",
+      "statement": "∀ (n m : Nat), 4 ≤ n → 1 ≤ m → 2 * m ≤ n → SweepAcycloid.IsSimpleAllowableGraph (SweepAcycloid.InWindow n m) ∧ SweepAcycloid.IsSimpleAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m)) ∧ SweepAcycloid.IsSweepAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m))",
+      "statement_sha256": "3dd7ef4245af717d31da36e4925986fa32b8bae6d16a0a3fb13f0fb7a990dba3"
+    },
+    {
+      "name": "SweepAcycloid.claim_vc_m1",
+      "statement": "∀ (n d : Nat), 2 ≤ n → d + 1 = n → (∃ (P : Fin d → SweepAcycloid.Pair n), Function.Injective P ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow n 1) P) ∧ ∀ (P : Fin (d + 1) → SweepAcycloid.Pair n), Function.Injective P → ¬SweepAcycloid.IsShattered (SweepAcycloid.InWindow n 1) P",
+      "statement_sha256": "fc545184c0228f8873ca682cdf4181a26886bed162656980bba7e05a8d4b2ed9"
+    },
+    {
+      "name": "SweepAcycloid.claim_window_cardinality",
+      "statement": "∀ (n m w k : Nat), 1 ≤ m → 2 * m ≤ n → w + 2 * m = n + 2 → k + 1 = n → Nonempty (SweepAcycloid.Bijection { σ : SweepAcycloid.Perm n // SweepAcycloid.InWindow n m σ } (Fin (w * SweepAcycloid.fact k))) ∧ ∀ (c : Nat), Nonempty (SweepAcycloid.Bijection { σ : SweepAcycloid.Perm n // SweepAcycloid.InWindow n m σ } (Fin c)) → c = w * SweepAcycloid.fact k",
+      "statement_sha256": "37312129788fd97c3c1f62d75f1d1b4964f6ab9895fb1f9fb64ea81abfde2607"
+    }
+  ]
+}

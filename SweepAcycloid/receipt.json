@@ -1,0 +1,3157 @@
+{
+  "status": "PASS",
+  "verify_file": "SweepAcycloid/Verify.lean",
+  "print_axioms_statements": 72,
+  "kernel_bound": true,
+  "spec_footguns": [],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 16,
+    "exact_lean_claims": 16,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 16,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "SweepAcycloid",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "SweepAcycloid/Sanity.lean",
+  "source_files": 14,
+  "sources_sha256": "651cd58624d92682314bdddc2fb077f10575f415764faa8cb289039bebbf6c43",
+  "per_file_sha256": {
+    "SweepAcycloid.lean": "4d08bf23f09f56015ee4ddb7cefa978d0c7d740c6b2c6b6bd59324f2be2c5e70",
+    "SweepAcycloid/DaSilva.lean": "08cc52d6550a7807558fdde6217ba23702f2cdb95cdd869b92cb3c4fa94d9f1b",
+    "SweepAcycloid/Defs.lean": "1b7c660cf2e16f1ff0cf25ed3de75a73a5cdb7785e6c221329589ef09e050083",
+    "SweepAcycloid/Draft2Upgrades.lean": "0567a1901cceee9cd1036e1ebf851ad45c599e1c36577f1fcc876fe407ccadc2",
+    "SweepAcycloid/Examples.lean": "8a255d79ab683b40352d8146e1555b4a5b2923306af1297e26eb6e9ffe598e36",
+    "SweepAcycloid/Main.lean": "0ac0dc93da036c3ce1cf8cecd8bda851b2e7e033133f29655ee99b9bc45eef6a",
+    "SweepAcycloid/OrientedMatroid.lean": "a629120dbe4cc6ff3f3bf809171efff46eeb7ba919cf984fe5ab864d3c631f81",
+    "SweepAcycloid/PermBase.lean": "87694d0ee314758ca33ae7d108fd2dcb7d0a197753bcd751af9855dd0b56b2aa",
+    "SweepAcycloid/PermWalks.lean": "e4f7cc9e9fb9cd4e8b86b327aaaddd0d33b00e3266bcd9070c58f2593ad518e3",
+    "SweepAcycloid/Realizability.lean": "370fde8983567cf7e5a412fdd6e84ffa8b57f3bbbd48de3ca45a52f822a96de2",
+    "SweepAcycloid/Sanity.lean": "f643a864306582303d4a88e44a2e2007b6487a0de647804802bfb6f04ddfd1f0",
+    "SweepAcycloid/TamuraC0.lean": "a8c9b3baa7cae534bda890d326d817f782d5ed042731992a52e72fe744702eca",
+    "SweepAcycloid/VCDim.lean": "e8270d3848cd5be7eae8cd21307acfa7407cdfa937067dd64802df7bcd86523e",
+    "SweepAcycloid/Verify.lean": "3844fbe0ef7ea6089fed00d2a2994e3f000eae8f75d539852c67fb62c5766a65"
+  },
+  "inputs_sha256": {
+    "SweepAcycloid/Verify.lean": "3844fbe0ef7ea6089fed00d2a2994e3f000eae8f75d539852c67fb62c5766a65",
+    "SweepAcycloid.lean": "4d08bf23f09f56015ee4ddb7cefa978d0c7d740c6b2c6b6bd59324f2be2c5e70",
+    "SweepAcycloid/DaSilva.lean": "08cc52d6550a7807558fdde6217ba23702f2cdb95cdd869b92cb3c4fa94d9f1b",
+    "SweepAcycloid/Defs.lean": "1b7c660cf2e16f1ff0cf25ed3de75a73a5cdb7785e6c221329589ef09e050083",
+    "SweepAcycloid/Draft2Upgrades.lean": "0567a1901cceee9cd1036e1ebf851ad45c599e1c36577f1fcc876fe407ccadc2",
+    "SweepAcycloid/Examples.lean": "8a255d79ab683b40352d8146e1555b4a5b2923306af1297e26eb6e9ffe598e36",
+    "SweepAcycloid/Main.lean": "0ac0dc93da036c3ce1cf8cecd8bda851b2e7e033133f29655ee99b9bc45eef6a",
+    "SweepAcycloid/OrientedMatroid.lean": "a629120dbe4cc6ff3f3bf809171efff46eeb7ba919cf984fe5ab864d3c631f81",
+    "SweepAcycloid/PermBase.lean": "87694d0ee314758ca33ae7d108fd2dcb7d0a197753bcd751af9855dd0b56b2aa",
+    "SweepAcycloid/PermWalks.lean": "e4f7cc9e9fb9cd4e8b86b327aaaddd0d33b00e3266bcd9070c58f2593ad518e3",
+    "SweepAcycloid/Realizability.lean": "370fde8983567cf7e5a412fdd6e84ffa8b57f3bbbd48de3ca45a52f822a96de2",
+    "SweepAcycloid/TamuraC0.lean": "a8c9b3baa7cae534bda890d326d817f782d5ed042731992a52e72fe744702eca",
+    "SweepAcycloid/VCDim.lean": "e8270d3848cd5be7eae8cd21307acfa7407cdfa937067dd64802df7bcd86523e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1efa5d95eea3bf746d955246bf9d8b7501169550468ad9769b306b7ab6459192"
+  },
+  "per_file_code_signatures": {
+    "SweepAcycloid.lean": {
+      "code_sha256": "669c591a504653f954b662ee78b6e0dfb2673ce4b2072889936a2f057182f252",
+      "code_lines": 12,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/DaSilva.lean": {
+      "code_sha256": "72c80e7f6f7338ddb0521a8f6c0f09c757ee4f26cf507ad97e17fe31ce50696a",
+      "code_lines": 299,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Defs.lean": {
+      "code_sha256": "743dff65705f604d745474298431245eed37d7f998c6366d219a10c4abc266be",
+      "code_lines": 142,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "mod_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Draft2Upgrades.lean": {
+      "code_sha256": "b8e043daa9ef1d1c1cecf66e05dcfc44b919ade417755d2343ba3eedf7d661b1",
+      "code_lines": 2326,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "mod_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          440,
+          false,
+          "mod_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          445,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          1172,
+          false,
+          "decl_doc"
+        ],
+        [
+          1493,
+          false,
+          "decl_doc"
+        ],
+        [
+          1777,
+          false,
+          "decl_doc"
+        ],
+        [
+          2123,
+          false,
+          "mod_doc"
+        ],
+        [
+          2123,
+          false,
+          "decl_doc"
+        ],
+        [
+          2127,
+          false,
+          "decl_doc"
+        ],
+        [
+          2272,
+          false,
+          "mod_doc"
+        ],
+        [
+          2272,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Examples.lean": {
+      "code_sha256": "b8dca994ab7afdc57cd75704edf8d854c6788e5aa527b811411be7d72db9befc",
+      "code_lines": 47,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Main.lean": {
+      "code_sha256": "684e9f483c96c28b3ee94d04790fe5028d55f2f69462116af3478782596a6c03",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/OrientedMatroid.lean": {
+      "code_sha256": "8c41d060fe21d92698ff0db1bf6525051766cf1b2b3531a3702ae0562dd9145c",
+      "code_lines": 944,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "mod_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/PermBase.lean": {
+      "code_sha256": "dcfce11f85ff98b821600a29fed1d1fcce003c0b644794f558e3bdf8daa80b05",
+      "code_lines": 540,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/PermWalks.lean": {
+      "code_sha256": "2ee4867433b70a4278d5a131745489d184ed2ce36162ecc54d9b5181422bb6e5",
+      "code_lines": 982,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "mod_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "mod_doc"
+        ],
+        [
+          793,
+          false,
+          "decl_doc"
+        ],
+        [
+          949,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Realizability.lean": {
+      "code_sha256": "a32aae59f284d7362b65246928ef0a8d49b9de82a59fc6b0296653e9479f64c7",
+      "code_lines": 809,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ],
+        [
+          222,
+          false,
+          "mod_doc"
+        ],
+        [
+          388,
+          false,
+          "mod_doc"
+        ],
+        [
+          439,
+          false,
+          "mod_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Sanity.lean": {
+      "code_sha256": "b94bbf6f89a96d26a0ff05e6f3754f9f2e29f32a7d1ee33bcf76e6a870180123",
+      "code_lines": 463,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          309,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/TamuraC0.lean": {
+      "code_sha256": "3a6b0bb49ea16433cc8dc20fd28fef6e24626042fb2ec6127a8b5e614eabe769",
+      "code_lines": 185,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/VCDim.lean": {
+      "code_sha256": "68e76b8353d5194fd51530653135c609afc75bb805fbc4e2f8923f4bafd1e980",
+      "code_lines": 831,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          160,
+          false,
+          "mod_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          596,
+          false,
+          "decl_doc"
+        ],
+        [
+          825,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Verify.lean": {
+      "code_sha256": "c663b5a5e11536f77eb12fe559b0044c483dc29913b5b7b0bee431482e1748aa",
+      "code_lines": 74,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1efa5d95eea3bf746d955246bf9d8b7501169550468ad9769b306b7ab6459192",
+    "lakefile.toml": "9a86799a968be86d710f8d56b4f41def904f723122d7808de854ac6b06c642a4"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous",
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous",
+      "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous",
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction_nonvacuous",
+      "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous",
+      "SweepAcycloid.claim7_tamura_c0_band63_nonvacuous",
+      "SweepAcycloid.claim8_realizable_m1_m2_nonvacuous",
+      "SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4_nonvacuous",
+      "SweepAcycloid.sanity_bijection_pos",
+      "SweepAcycloid.sanity_bijection_neg",
+      "SweepAcycloid.sanity_isReverse_pos",
+      "SweepAcycloid.sanity_isReverse_neg",
+      "SweepAcycloid.sanity_perm_pos",
+      "SweepAcycloid.sanity_perm_neg",
+      "SweepAcycloid.sanity_inWindow_pos",
+      "SweepAcycloid.sanity_inWindow_neg",
+      "SweepAcycloid.sanity_pair_pos",
+      "SweepAcycloid.sanity_pair_neg",
+      "SweepAcycloid.sanity_signVec_pos",
+      "SweepAcycloid.sanity_signVec_neg",
+      "SweepAcycloid.sanity_isAdjSwap_pos",
+      "SweepAcycloid.sanity_isAdjSwap_neg",
+      "SweepAcycloid.sanity_invDist_pos",
+      "SweepAcycloid.sanity_invDist_neg",
+      "SweepAcycloid.sanity_sign_ctorIdx_pos",
+      "SweepAcycloid.sanity_sign_ctorIdx_neg",
+      "SweepAcycloid.sanity_sumFin_pos",
+      "SweepAcycloid.sanity_sumFin_neg",
+      "SweepAcycloid.sanity_walkIn_pos",
+      "SweepAcycloid.sanity_walkIn_neg",
+      "SweepAcycloid.sanity_isShattered_pos",
+      "SweepAcycloid.sanity_isShattered_neg",
+      "SweepAcycloid.sanity_parallelOM2_pos",
+      "SweepAcycloid.sanity_parallelOM2_neg",
+      "SweepAcycloid.sanity_extendAt_pos",
+      "SweepAcycloid.sanity_extendAt_neg",
+      "SweepAcycloid.sanity_contractOM_pos",
+      "SweepAcycloid.sanity_contractOM_neg",
+      "SweepAcycloid.sanity_isFullSupport_pos",
+      "SweepAcycloid.sanity_isFullSupport_neg",
+      "SweepAcycloid.sanity_isTope_pos",
+      "SweepAcycloid.sanity_isTope_neg",
+      "SweepAcycloid.sanity_conforms_pos",
+      "SweepAcycloid.sanity_conforms_neg",
+      "SweepAcycloid.sanity_restrictOM_pos",
+      "SweepAcycloid.sanity_restrictOM_neg",
+      "SweepAcycloid.sanity_isOrientedMatroid_pos",
+      "SweepAcycloid.sanity_isOrientedMatroid_neg",
+      "SweepAcycloid.sanity_sign_comp_pos",
+      "SweepAcycloid.sanity_sign_comp_neg",
+      "SweepAcycloid.sanity_sign_negate_pos",
+      "SweepAcycloid.sanity_sign_negate_neg",
+      "SweepAcycloid.sanity_topeSet_pos",
+      "SweepAcycloid.sanity_topeSet_neg",
+      "SweepAcycloid.sanity_isSweep_pos",
+      "SweepAcycloid.sanity_isSweep_neg",
+      "SweepAcycloid.sanity_isPartitionComp_pos",
+      "SweepAcycloid.sanity_isPartitionComp_neg",
+      "SweepAcycloid.sanity_daSilvaBlock_pos",
+      "SweepAcycloid.sanity_daSilvaBlock_neg",
+      "SweepAcycloid.sanity_isPotentialSweep_pos",
+      "SweepAcycloid.sanity_isPotentialSweep_neg",
+      "SweepAcycloid.sanity_refinesPartition_pos",
+      "SweepAcycloid.sanity_refinesPartition_neg",
+      "SweepAcycloid.sanity_reorientAt2_pos",
+      "SweepAcycloid.sanity_reorientAt2_neg",
+      "SweepAcycloid.sanity_isTamuraC0Tope_pos",
+      "SweepAcycloid.sanity_isTamuraC0Tope_neg",
+      "SweepAcycloid.sanity_tamuraC0Circuit_pos",
+      "SweepAcycloid.sanity_tamuraC0Circuit_neg",
+      "SweepAcycloid.sanity_starPair6_pos",
+      "SweepAcycloid.sanity_starPair6_neg",
+      "SweepAcycloid.sanity_isSweepOrder_pos",
+      "SweepAcycloid.sanity_isSweepOrder_neg",
+      "SweepAcycloid.sanity_dotProd_pos",
+      "SweepAcycloid.sanity_dotProd_neg",
+      "SweepAcycloid.sanity_linearOrderedCommRing_pos",
+      "SweepAcycloid.sanity_linearOrderedCommRing_neg",
+      "SweepAcycloid.sanity_sumFinR_pos",
+      "SweepAcycloid.sanity_sumFinR_neg",
+      "SweepAcycloid.claim_window_cardinality_nonvacuous",
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous",
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4_nonvacuous",
+      "SweepAcycloid.claim_shattered_characterization_nonvacuous",
+      "SweepAcycloid.claim_vc_m1_nonvacuous",
+      "SweepAcycloid.claim_shattered_not_matroid_nonvacuous",
+      "SweepAcycloid.claim_knauer_marc_minor_nonvacuous",
+      "SweepAcycloid.claim_exists_tope_fin_nonvacuous",
+      "SweepAcycloid.sanity_fact_pos",
+      "SweepAcycloid.sanity_fact_neg",
+      "SweepAcycloid.sanity_parallelIn_pos",
+      "SweepAcycloid.sanity_parallelIn_neg",
+      "SweepAcycloid.sanity_isAcycloid_pos",
+      "SweepAcycloid.sanity_isAcycloid_neg",
+      "SweepAcycloid.sanity_isSimpleAcycloid_pos",
+      "SweepAcycloid.sanity_isSimpleAcycloid_neg",
+      "SweepAcycloid.sanity_orthTriplePPM_pos",
+      "SweepAcycloid.sanity_orthTriplePPM_neg",
+      "SweepAcycloid.sanity_unorderedPair_pos",
+      "SweepAcycloid.sanity_unorderedPair_neg",
+      "SweepAcycloid.sanity_isSweepAcycloid_pos",
+      "SweepAcycloid.sanity_isSweepAcycloid_neg",
+      "SweepAcycloid.sanity_adjSwapFlips_pos",
+      "SweepAcycloid.sanity_adjSwapFlips_neg",
+      "SweepAcycloid.sanity_simpleAllowableSeq_pos",
+      "SweepAcycloid.sanity_simpleAllowableSeq_neg",
+      "SweepAcycloid.sanity_isSimpleAllowableGraph_pos",
+      "SweepAcycloid.sanity_isSimpleAllowableGraph_neg",
+      "SweepAcycloid.sanity_existsFinBool_pos",
+      "SweepAcycloid.sanity_existsFinBool_neg",
+      "SweepAcycloid.sanity_graphAdjBool_pos",
+      "SweepAcycloid.sanity_graphAdjBool_neg",
+      "SweepAcycloid.sanity_graphReachSteps_pos",
+      "SweepAcycloid.sanity_graphReachSteps_neg",
+      "SweepAcycloid.sanity_compSize_pos",
+      "SweepAcycloid.sanity_compSize_neg",
+      "SweepAcycloid.sanity_graphPathAvoid_pos",
+      "SweepAcycloid.sanity_graphPathAvoid_neg",
+      "SweepAcycloid.sanity_isForest_pos",
+      "SweepAcycloid.sanity_isForest_neg",
+      "SweepAcycloid.sanity_appendPair_pos",
+      "SweepAcycloid.sanity_appendPair_neg",
+      "SweepAcycloid.sanity_isKnauerMarcQmm_pos",
+      "SweepAcycloid.sanity_isKnauerMarcQmm_neg"
+    ],
+    "nonvacuous_witnesses": 16,
+    "positive_tests": 55,
+    "negative_tests": 54,
+    "errors": []
+  },
+  "declarations_verified": 72,
+  "axioms_stdout_sha256": "ce0e8b4f068e7636f6b0d3fc82444dfc813aa074a54663184043cccdb2f3b489",
+  "axioms_out": "SweepAcycloid/axioms.out",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "SweepAcycloid.Perm.toFun_inj": "∀ {n : Nat} (σ : SweepAcycloid.Perm n) {i j : Fin n}, Eq (σ.toFun i) (σ.toFun j) → Eq i j",
+      "SweepAcycloid.Perm.inv_inj": "∀ {n : Nat} (σ : SweepAcycloid.Perm n) {i j : Fin n}, Eq (σ.inv i) (σ.inv j) → Eq i j",
+      "SweepAcycloid.sumFin_congr": "∀ {k : Nat} {f g : Fin k → Nat},   (∀ (i : Fin k), Eq (f i) (g i)) → Eq (SweepAcycloid.sumFin k f) (SweepAcycloid.sumFin k g)",
+      "SweepAcycloid.sign_negate_invol": "∀ (s : SweepAcycloid.Sign), Eq s.negate.negate s",
+      "SweepAcycloid.example_signVec_id3": "Eq   (SweepAcycloid.signVec (SweepAcycloid.Perm.id 3)     { fst := ⟨0, SweepAcycloid.example_signVec_id3._proof_1⟩, snd := ⟨1, SweepAcycloid.example_signVec_id3._proof_2⟩,       lt := SweepAcycloid.example_signVec_id3._proof_3 })   SweepAcycloid.Sign.pos",
+      "SweepAcycloid.example_tamuraC0Circuit_0_2": "Eq   (SweepAcycloid.tamuraC0Circuit ⟨0, SweepAcycloid.example_tamuraC0Circuit_0_2._proof_1⟩     ⟨2, SweepAcycloid.example_tamuraC0Circuit_0_2._proof_2⟩)   SweepAcycloid.Sign.neg",
+      "SweepAcycloid.example_reorientAt2_pos": "Eq (SweepAcycloid.reorientAt2 (fun x => SweepAcycloid.Sign.pos) ⟨2, SweepAcycloid.example_tamuraC0Circuit_0_2._proof_2⟩)   SweepAcycloid.Sign.neg",
+      "SweepAcycloid.example_daSilvaBlock_1": "Eq (SweepAcycloid.daSilvaBlock ⟨1, SweepAcycloid.example_daSilvaBlock_1._proof_1⟩) 2",
+      "SweepAcycloid.example_fact_5": "Eq (SweepAcycloid.fact 5) 120",
+      "SweepAcycloid.example_orthTriplePPM_bad": "Not (SweepAcycloid.OrthTriplePPM SweepAcycloid.Sign.pos SweepAcycloid.Sign.pos SweepAcycloid.Sign.neg)",
+      "SweepAcycloid.example_isKnauerMarcQmm_allpos_false": "Not (SweepAcycloid.IsKnauerMarcQmm 4 fun x => SweepAcycloid.Sign.pos)",
+      "SweepAcycloid.Perm.ext": "∀ {n : Nat} {σ τ : SweepAcycloid.Perm n}, (∀ (i : Fin n), Eq (σ.toFun i) (τ.toFun i)) → Eq σ τ",
+      "SweepAcycloid.Perm.ext_inv": "∀ {n : Nat} {σ τ : SweepAcycloid.Perm n}, (∀ (i : Fin n), Eq (σ.inv i) (τ.inv i)) → Eq σ τ",
+      "SweepAcycloid.swapFin_invol": "∀ {n : Nat} (a b x : Fin n), Eq (SweepAcycloid.swapFin a b (SweepAcycloid.swapFin a b x)) x",
+      "SweepAcycloid.revPerm_isReverse": "∀ {n : Nat} (σ : SweepAcycloid.Perm n), SweepAcycloid.IsReverse σ (SweepAcycloid.revPerm σ)",
+      "SweepAcycloid.isReverse_eq_revPerm": "∀ {n : Nat} {σ τ : SweepAcycloid.Perm n}, SweepAcycloid.IsReverse σ τ → Eq τ (SweepAcycloid.revPerm σ)",
+      "SweepAcycloid.revPerm_invFun_val": "∀ {n : Nat} (σ : SweepAcycloid.Perm n) (a : Fin n),   Eq (instHAdd.hAdd (instHAdd.hAdd ((SweepAcycloid.revPerm σ).inv a).val (σ.inv a).val) 1) n",
+      "SweepAcycloid.revPerm_invol": "∀ {n : Nat} (σ : SweepAcycloid.Perm n), Eq (SweepAcycloid.revPerm (SweepAcycloid.revPerm σ)) σ",
+      "SweepAcycloid.revPerm_inWindow": "∀ {n m : Nat} {σ : SweepAcycloid.Perm n},   SweepAcycloid.InWindow n m σ → SweepAcycloid.InWindow n m (SweepAcycloid.revPerm σ)",
+      "SweepAcycloid.swapAdjPerm_isAdjSwap": "∀ {n : Nat} (σ : SweepAcycloid.Perm n) (k : Nat) (hk : instLTNat.lt (instHAdd.hAdd k 1) n),   SweepAcycloid.IsAdjSwap σ (SweepAcycloid.swapAdjPerm σ k hk)",
+      "SweepAcycloid.isAdjSwap_eq_swapAdjPerm": "∀ {n : Nat} {σ τ : SweepAcycloid.Perm n} {k : Nat} {hk : instLTNat.lt (instHAdd.hAdd k 1) n},   Eq (τ.toFun ⟨k, ⋯⟩) (σ.toFun ⟨instHAdd.hAdd k 1, hk⟩) →     Eq (τ.toFun ⟨instHAdd.hAdd k 1, hk⟩) (σ.toFun ⟨k, ⋯⟩) →       (∀ (i : Fin n), Ne i.val k → Ne i.val (instHAdd.hAdd k 1) → Eq (τ.toFun i) (σ.toFun i)) →         Eq τ (SweepAcycloid.swapAdjPerm σ k hk)",
+      "SweepAcycloid.sumFin_zero": "∀ {k : Nat}, Eq (SweepAcycloid.sumFin k fun x => 0) 0",
+      "SweepAcycloid.sumFin_add": "∀ {k : Nat} (f g : Fin k → Nat),   Eq (SweepAcycloid.sumFin k fun i => instHAdd.hAdd (f i) (g i))     (instHAdd.hAdd (SweepAcycloid.sumFin k f) (SweepAcycloid.sumFin k g))",
+      "SweepAcycloid.sumFin_le": "∀ {k : Nat} {f g : Fin k → Nat},   (∀ (i : Fin k), instLENat.le (f i) (g i)) → instLENat.le (SweepAcycloid.sumFin k f) (SweepAcycloid.sumFin k g)",
+      "SweepAcycloid.sumFin_eq_zero_iff": "∀ {k : Nat} {f : Fin k → Nat}, Iff (Eq (SweepAcycloid.sumFin k f) 0) (∀ (i : Fin k), Eq (f i) 0)",
+      "SweepAcycloid.sumFin_single": "∀ {k : Nat} (a : Fin k) (c : Nat), Eq (SweepAcycloid.sumFin k fun i => ite (Eq i a) c 0) c",
+      "SweepAcycloid.sumFin_update": "∀ {k : Nat} (f : Fin k → Nat) (a : Fin k) (v : Nat),   Eq (instHAdd.hAdd (SweepAcycloid.sumFin k fun i => ite (Eq i a) v (f i)) (f a))     (instHAdd.hAdd (SweepAcycloid.sumFin k f) v)",
+      "SweepAcycloid.sumFin_const": "∀ {k : Nat} (c : Nat), Eq (SweepAcycloid.sumFin k fun x => c) (instHMul.hMul k c)",
+      "SweepAcycloid.sumFin_le_of_indicator": "∀ {k : Nat} (P : Fin k → Bool), instLENat.le (SweepAcycloid.sumFin k fun i => ite (Eq (P i) Bool.true) 1 0) k",
+      "SweepAcycloid.sumFin_lt_of_false": "∀ {k : Nat} (P : Fin k → Bool) (a : Fin k),   Eq (P a) Bool.false → instLTNat.lt (SweepAcycloid.sumFin k fun i => ite (Eq (P i) Bool.true) 1 0) k",
+      "SweepAcycloid.pigeonhole_fin": "∀ {a b : Nat} (f : Fin a → Fin b), Function.Injective f → instLENat.le a b",
+      "SweepAcycloid.strictMono_fin_eq_id": "∀ {n : Nat} (f : Fin n → Fin n),   (∀ (i : Nat) (hi : instLTNat.lt (instHAdd.hAdd i 1) n), instLTNat.lt (f ⟨i, ⋯⟩).val (f ⟨instHAdd.hAdd i 1, hi⟩).val) →     ∀ (i : Fin n), Eq (f i) i",
+      "SweepAcycloid.Perm.eq_of_inv_lt_iff": "∀ {n : Nat} {σ τ : SweepAcycloid.Perm n},   (∀ (i j : Fin n), Iff (instLTFin.lt (σ.inv i) (σ.inv j)) (instLTFin.lt (τ.inv i) (τ.inv j))) → Eq σ τ",
+      "SweepAcycloid.perm_of_inj_rank": "∀ {n : Nat} (r : Fin n → Nat),   Function.Injective r →     Exists fun σ => ∀ (i j : Fin n), Iff (instLTFin.lt (σ.inv i) (σ.inv j)) (instLTNat.lt (r i) (r j))",
+      "SweepAcycloid.sumFin_eq_succ": "∀ {n k : Nat} (hk : Eq (instHAdd.hAdd k 1) n) (f : Fin n → Nat),   Eq (SweepAcycloid.sumFin n f) (instHAdd.hAdd (f ⟨k, ⋯⟩) (SweepAcycloid.sumFin k fun i => f ⟨i.val, ⋯⟩))",
+      "SweepAcycloid.signVec_ne_zero": "∀ {n : Nat} (σ : SweepAcycloid.Perm n) (e : SweepAcycloid.Pair n),   Ne (SweepAcycloid.signVec σ e) SweepAcycloid.Sign.zero",
+      "SweepAcycloid.claim1_reversal_and_bijection": "∀ (n m w k : Nat),   instLENat.le 1 m →     instLENat.le (instHMul.hMul 2 m) n →       Eq (instHAdd.hAdd w (instHMul.hMul 2 m)) (instHAdd.hAdd n 2) →         Eq (instHAdd.hAdd k 1) n →           And             (∀ (σ : SweepAcycloid.Perm n),               SweepAcycloid.InWindow n m σ →                 Exists fun τ => And (SweepAcycloid.IsReverse σ τ) (SweepAcycloid.InWindow n m τ))             (Nonempty               (SweepAcycloid.Bijection (Subtype fun σ => SweepAcycloid.InWindow n m σ)                 (Prod (Fin w) (SweepAcycloid.Perm k))))",
+      "SweepAcycloid.signVec_neg_iff": "∀ {n : Nat} (σ : SweepAcycloid.Perm n) (e : SweepAcycloid.Pair n),   Iff (Eq (SweepAcycloid.signVec σ e) SweepAcycloid.Sign.neg) (instLTFin.lt (σ.inv e.snd) (σ.inv e.fst))",
+      "SweepAcycloid.signVec_swapAdjPerm_other": "∀ {n : Nat} (σ : SweepAcycloid.Perm n) (k : Nat) (hk : instLTNat.lt (instHAdd.hAdd k 1) n) (e : SweepAcycloid.Pair n),   Not       (Or (And (Eq e.fst (σ.toFun ⟨k, ⋯⟩)) (Eq e.snd (σ.toFun ⟨instHAdd.hAdd k 1, hk⟩)))         (And (Eq e.fst (σ.toFun ⟨instHAdd.hAdd k 1, hk⟩)) (Eq e.snd (σ.toFun ⟨k, ⋯⟩)))) →     Eq (SweepAcycloid.signVec (SweepAcycloid.swapAdjPerm σ k hk) e) (SweepAcycloid.signVec σ e)",
+      "SweepAcycloid.signVec_swapAdjPerm_swapped": "∀ {n : Nat} (σ : SweepAcycloid.Perm n) (k : Nat) (hk : instLTNat.lt (instHAdd.hAdd k 1) n) (e : SweepAcycloid.Pair n),   Or (And (Eq e.fst (σ.toFun ⟨k, ⋯⟩)) (Eq e.snd (σ.toFun ⟨instHAdd.hAdd k 1, hk⟩)))       (And (Eq e.fst (σ.toFun ⟨instHAdd.hAdd k 1, hk⟩)) (Eq e.snd (σ.toFun ⟨k, ⋯⟩))) →     Eq (SweepAcycloid.signVec (SweepAcycloid.swapAdjPerm σ k hk) e) (SweepAcycloid.signVec σ e).negate",
+      "SweepAcycloid.invDist_self": "∀ {n : Nat} (σ : SweepAcycloid.Perm n), Eq (SweepAcycloid.invDist σ σ) 0",
+      "SweepAcycloid.invDist_le_of_adjSwap": "∀ {n : Nat} {σ μ : SweepAcycloid.Perm n},   SweepAcycloid.IsAdjSwap σ μ →     ∀ (τ : SweepAcycloid.Perm n), instLENat.le (SweepAcycloid.invDist σ τ) (instHAdd.hAdd (SweepAcycloid.invDist μ τ) 1)",
+      "SweepAcycloid.walk_length_ge_invDist": "∀ {n : Nat} {S : SweepAcycloid.Perm n → Prop} {L : Nat} {σ τ : SweepAcycloid.Perm n},   SweepAcycloid.WalkIn S L σ τ → instLENat.le (SweepAcycloid.invDist σ τ) L",
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid": "∀ (n m : Nat),   instLENat.le 4 n →     instLENat.le 1 m →       instLENat.le (instHMul.hMul 2 m) n →         And           (∀ (σ τ : SweepAcycloid.Perm n),             SweepAcycloid.InWindow n m σ →               SweepAcycloid.InWindow n m τ →                 SweepAcycloid.WalkIn (SweepAcycloid.InWindow n m) (SweepAcycloid.invDist σ τ) σ τ)           (And             (∀ (L : Nat) (σ τ : SweepAcycloid.Perm n),               SweepAcycloid.WalkIn (SweepAcycloid.InWindow n m) L σ τ → instLENat.le (SweepAcycloid.invDist σ τ) L)             (And               (∀ (e : SweepAcycloid.Pair n),                 Exists fun σ =>                   Exists fun τ =>                     And (SweepAcycloid.InWindow n m σ)                       (And (SweepAcycloid.InWindow n m τ)                         (And (SweepAcycloid.IsAdjSwap σ τ)                           (And (Ne (SweepAcycloid.signVec σ e) (SweepAcycloid.signVec τ e))                             (∀ (f : SweepAcycloid.Pair n),                               Ne f e → Eq (SweepAcycloid.signVec σ f) (SweepAcycloid.signVec τ f))))))               (∀ (σ : SweepAcycloid.Perm n) (i j k : Fin n) (hij : instLTNat.lt i.val j.val)                 (hjk : instLTNat.lt j.val k.val),                 Eq (SweepAcycloid.signVec σ { fst := i, snd := j, lt := hij })                     (SweepAcycloid.signVec σ { fst := j, snd := k, lt := hjk }) →                   Eq (SweepAcycloid.signVec σ { fst := i, snd := k, lt := ⋯ })                     (SweepAcycloid.signVec σ { fst := i, snd := j, lt := hij }))))",
+      "SweepAcycloid.claim3_vc_dimension_eq": "∀ (n m d : Nat),   instLENat.le 4 n →     instLENat.le 2 m →       instLENat.le (instHMul.hMul 2 m) n →         Eq (instHAdd.hAdd d 2) n →           And (Exists fun P => And (Function.Injective P) (SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P))             (∀ (P : Fin (instHAdd.hAdd d 1) → SweepAcycloid.Pair n),               Function.Injective P → Not (SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P))",
+      "SweepAcycloid.sign_comp_full": "∀ {a b : SweepAcycloid.Sign}, Ne a SweepAcycloid.Sign.zero → Eq (a.comp b) a",
+      "SweepAcycloid.isTope_of_fullSupport": "∀ {E : Type} {L : (E → SweepAcycloid.Sign) → Prop} {T : E → SweepAcycloid.Sign},   L T → SweepAcycloid.IsFullSupport T → SweepAcycloid.IsTope L T",
+      "SweepAcycloid.restrictOM_isOM": "∀ {E F : Type} {L : (E → SweepAcycloid.Sign) → Prop} (ι : F → E),   SweepAcycloid.IsOrientedMatroid L → SweepAcycloid.IsOrientedMatroid (SweepAcycloid.RestrictOM L ι)",
+      "SweepAcycloid.restrictOM_topes": "∀ {E F : Type} {L : (E → SweepAcycloid.Sign) → Prop} (ι : F → E),   SweepAcycloid.IsOrientedMatroid L →     (∀ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T → SweepAcycloid.IsFullSupport T) →       (Exists fun T => SweepAcycloid.IsTope L T) →         ∀ (Y : F → SweepAcycloid.Sign),           Iff (SweepAcycloid.IsTope (SweepAcycloid.RestrictOM L ι) Y)             (Exists fun T => And (SweepAcycloid.IsTope L T) (∀ (f : F), Eq (Y f) (T (ι f))))",
+      "SweepAcycloid.contractOM_isOM": "∀ {E : Type} {L : (E → SweepAcycloid.Sign) → Prop} (e : E),   SweepAcycloid.IsOrientedMatroid L → SweepAcycloid.IsOrientedMatroid (SweepAcycloid.ContractOM L e)",
+      "SweepAcycloid.contractOM_topes": "∀ {E : Type} [inst : DecidableEq E] {L : (E → SweepAcycloid.Sign) → Prop} (e : E),   SweepAcycloid.IsOrientedMatroid L →     (∀ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T → SweepAcycloid.IsFullSupport T) →       (Exists fun Y0 =>           And (SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.pos Y0))             (SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.neg Y0))) →         ∀ (Y : (Subtype fun f => Ne f e) → SweepAcycloid.Sign),           Iff (SweepAcycloid.IsTope (SweepAcycloid.ContractOM L e) Y)             (And (SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.pos Y))               (SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.neg Y)))",
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction": "And   (∀ (E F : Type) (L : (E → SweepAcycloid.Sign) → Prop) (ι : F → E),     SweepAcycloid.IsOrientedMatroid L →       And (SweepAcycloid.IsOrientedMatroid (SweepAcycloid.RestrictOM L ι))         ((∀ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T → SweepAcycloid.IsFullSupport T) →           (Exists fun T => SweepAcycloid.IsTope L T) →             ∀ (Y : F → SweepAcycloid.Sign),               Iff (SweepAcycloid.IsTope (SweepAcycloid.RestrictOM L ι) Y)                 (Exists fun T => And (SweepAcycloid.IsTope L T) (∀ (f : F), Eq (Y f) (T (ι f))))))   (And     (∀ (E : Type) [inst : DecidableEq E] (L : (E → SweepAcycloid.Sign) → Prop) (e : E),       SweepAcycloid.IsOrientedMatroid L →         And (SweepAcycloid.IsOrientedMatroid (SweepAcycloid.ContractOM L e))           ((∀ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T → SweepAcycloid.IsFullSupport T) →             (Exists fun Y0 =>                 And (SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.pos Y0))                   (SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.neg Y0))) →               ∀ (Y : (Subtype fun f => Ne f e) → SweepAcycloid.Sign),                 Iff (SweepAcycloid.IsTope (SweepAcycloid.ContractOM L e) Y)                   (And (SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.pos Y))                     (SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.neg Y)))))     (And (SweepAcycloid.IsOrientedMatroid SweepAcycloid.parallelOM2)       (And         (∀ (T : Fin 2 → SweepAcycloid.Sign),           SweepAcycloid.IsTope SweepAcycloid.parallelOM2 T → SweepAcycloid.IsFullSupport T)         (And (Exists fun X => And (SweepAcycloid.parallelOM2 X) (Ne (X ⟨1, ⋯⟩) SweepAcycloid.Sign.zero))           (And             (Not               (Exists fun Y =>                 And                   (SweepAcycloid.IsTope SweepAcycloid.parallelOM2                     (SweepAcycloid.extendAt ⟨1, ⋯⟩ SweepAcycloid.Sign.pos Y))                   (SweepAcycloid.IsTope SweepAcycloid.parallelOM2                     (SweepAcycloid.extendAt ⟨1, ⋯⟩ SweepAcycloid.Sign.neg Y))))             (SweepAcycloid.IsTope (SweepAcycloid.ContractOM SweepAcycloid.parallelOM2 ⟨1, ⋯⟩) fun x =>               SweepAcycloid.Sign.zero))))))",
+      "SweepAcycloid.star_restriction_eq_band": "∀ (n m : Nat) (hm : instLENat.le 1 m) (h2m : instLENat.le (instHMul.hMul 2 m) n),   let k := instHSub.hSub n 1;   have star := fun i => { fst := ⟨i.val, ⋯⟩, snd := ⟨k, ⋯⟩, lt := ⋯ };   ∀ (Y : Fin k → SweepAcycloid.Sign),     Iff       (Exists fun σ => And (SweepAcycloid.InWindow n m σ) (∀ (i : Fin k), Eq (Y i) (SweepAcycloid.signVec σ (star i))))       (SweepAcycloid.IsBand k (instHSub.hSub m 1) (instHSub.hSub n m) Y)",
+      "SweepAcycloid.claim5_not_oriented_matroid": "∀ (n m : Nat),   instLENat.le 3 m →     instLENat.le (instHMul.hMul 2 m) n →       Not         (Exists fun L =>           And (SweepAcycloid.IsOrientedMatroid L)             (∀ (T : SweepAcycloid.Pair n → SweepAcycloid.Sign),               Iff (SweepAcycloid.IsTope L T) (SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m) T)))",
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep": "∀ (n m : Nat),   instLENat.le 3 m →     instLENat.le (instHMul.hMul 2 m) n →       And (SweepAcycloid.IsPotentialSweep (SweepAcycloid.InWindow n m) SweepAcycloid.daSilvaBlock)         (Not (SweepAcycloid.IsSweep (SweepAcycloid.InWindow n m) SweepAcycloid.daSilvaBlock))",
+      "SweepAcycloid.claim7_tamura_c0_band63": "∀ (v : Fin 5 → SweepAcycloid.Sign),   And     (Iff       (Exists fun σ =>         And (SweepAcycloid.InWindow 6 3 σ)           (∀ (i : Fin 5), Eq (v i) (SweepAcycloid.signVec σ (SweepAcycloid.starPair6 i))))       (And (SweepAcycloid.IsFullSupport v)         (Or (Eq (SweepAcycloid.sumFin 5 fun i => ite (Eq (v i) SweepAcycloid.Sign.pos) 1 0) 2)           (Eq (SweepAcycloid.sumFin 5 fun i => ite (Eq (v i) SweepAcycloid.Sign.pos) 1 0) 3))))     (Iff       (Exists fun σ =>         And (SweepAcycloid.InWindow 6 3 σ)           (∀ (i : Fin 5), Eq (v i) (SweepAcycloid.signVec σ (SweepAcycloid.starPair6 i))))       (SweepAcycloid.IsTamuraC0Tope (SweepAcycloid.reorientAt2 v)))",
+      "SweepAcycloid.claim8_realizable_m1_m2": "∀ (n d1 d2 : Nat),   instLENat.le 4 n →     Eq (instHAdd.hAdd d1 1) n →       Eq (instHAdd.hAdd d2 2) n →         ∀ (R : Type) (ord : SweepAcycloid.LinearOrderedCommRing R),           And             (Exists fun P =>               ∀ (σ : SweepAcycloid.Perm n),                 Iff (SweepAcycloid.InWindow n 1 σ) (Exists fun u => SweepAcycloid.IsSweepOrder ord P u σ))             (Exists fun P =>               ∀ (σ : SweepAcycloid.Perm n),                 Iff (SweepAcycloid.InWindow n 2 σ) (Exists fun u => SweepAcycloid.IsSweepOrder ord P u σ))",
+      "SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4": "∀ (r : Nat),   instLENat.le 4 r →     And       (∀ (σ : SweepAcycloid.Perm (instHAdd.hAdd r 2)),         SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3 σ →           Exists fun τ => And (SweepAcycloid.IsReverse σ τ) (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3 τ))       (And         (∀ (σ τ : SweepAcycloid.Perm (instHAdd.hAdd r 2)),           SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3 σ →             SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3 τ →               SweepAcycloid.WalkIn (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3) (SweepAcycloid.invDist σ τ) σ τ)         (And           (∀ (e : SweepAcycloid.Pair (instHAdd.hAdd r 2)),             Exists fun σ =>               Exists fun τ =>                 And (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3 σ)                   (And (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3 τ)                     (And (SweepAcycloid.IsAdjSwap σ τ)                       (And (Ne (SweepAcycloid.signVec σ e) (SweepAcycloid.signVec τ e))                         (∀ (f : SweepAcycloid.Pair (instHAdd.hAdd r 2)),                           Ne f e → Eq (SweepAcycloid.signVec σ f) (SweepAcycloid.signVec τ f))))))           (And             (Exists fun P =>               And (Function.Injective P) (SweepAcycloid.IsShattered (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3) P))             (And               (∀ (P : Fin (instHAdd.hAdd r 1) → SweepAcycloid.Pair (instHAdd.hAdd r 2)),                 Function.Injective P → Not (SweepAcycloid.IsShattered (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3) P))               (Not                 (Exists fun L =>                   And (SweepAcycloid.IsOrientedMatroid L)                     (∀ (T : SweepAcycloid.Pair (instHAdd.hAdd r 2) → SweepAcycloid.Sign),                       Iff (SweepAcycloid.IsTope L T)                         (SweepAcycloid.TopeSet (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3) T))))))))",
+      "SweepAcycloid.bijection_perm_fact": "∀ (k : Nat), Nonempty (SweepAcycloid.Bijection (SweepAcycloid.Perm k) (Fin (SweepAcycloid.fact k)))",
+      "SweepAcycloid.bijection_fin_eq": "∀ {a b : Nat}, Nonempty (SweepAcycloid.Bijection (Fin a) (Fin b)) → Eq a b",
+      "SweepAcycloid.claim_window_cardinality": "∀ (n m w k : Nat),   instLENat.le 1 m →     instLENat.le (instHMul.hMul 2 m) n →       Eq (instHAdd.hAdd w (instHMul.hMul 2 m)) (instHAdd.hAdd n 2) →         Eq (instHAdd.hAdd k 1) n →           And             (Nonempty               (SweepAcycloid.Bijection (Subtype fun σ => SweepAcycloid.InWindow n m σ)                 (Fin (instHMul.hMul w (SweepAcycloid.fact k)))))             (∀ (c : Nat),               Nonempty (SweepAcycloid.Bijection (Subtype fun σ => SweepAcycloid.InWindow n m σ) (Fin c)) →                 Eq c (instHMul.hMul w (SweepAcycloid.fact k)))",
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid": "∀ (n m : Nat),   instLENat.le 4 n →     instLENat.le 1 m →       instLENat.le (instHMul.hMul 2 m) n →         And (SweepAcycloid.IsSimpleAllowableGraph (SweepAcycloid.InWindow n m))           (And (SweepAcycloid.IsSimpleAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m)))             (SweepAcycloid.IsSweepAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m))))",
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4": "∀ (r : Nat),   instLENat.le 4 r →     And (SweepAcycloid.IsSimpleAllowableGraph (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3))       (And (SweepAcycloid.IsSimpleAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3)))         (And (SweepAcycloid.IsSweepAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3)))           (And             (Exists fun P =>               And (Function.Injective P) (SweepAcycloid.IsShattered (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3) P))             (And               (∀ (P : Fin (instHAdd.hAdd r 1) → SweepAcycloid.Pair (instHAdd.hAdd r 2)),                 Function.Injective P → Not (SweepAcycloid.IsShattered (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3) P))               (Not                 (Exists fun L =>                   And (SweepAcycloid.IsOrientedMatroid L)                     (∀ (T : SweepAcycloid.Pair (instHAdd.hAdd r 2) → SweepAcycloid.Sign),                       Iff (SweepAcycloid.IsTope L T)                         (SweepAcycloid.TopeSet (SweepAcycloid.InWindow (instHAdd.hAdd r 2) 3) T))))))))",
+      "SweepAcycloid.claim_shattered_characterization": "∀ (n m k : Nat),   instLENat.le 1 m →     instLENat.le (instHMul.hMul 2 m) n →       ∀ (x : Fin n),         Eq (instHAdd.hAdd x.val 1) n →           ∀ (P : Fin k → SweepAcycloid.Pair n),             Iff (SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P)               (And (SweepAcycloid.IsForest P)                 (instLENat.le (instHAdd.hAdd (SweepAcycloid.compSize P x) m) (instHAdd.hAdd n 1)))",
+      "SweepAcycloid.claim_vc_m1": "∀ (n d : Nat),   instLENat.le 2 n →     Eq (instHAdd.hAdd d 1) n →       And (Exists fun P => And (Function.Injective P) (SweepAcycloid.IsShattered (SweepAcycloid.InWindow n 1) P))         (∀ (P : Fin (instHAdd.hAdd d 1) → SweepAcycloid.Pair n),           Function.Injective P → Not (SweepAcycloid.IsShattered (SweepAcycloid.InWindow n 1) P))",
+      "SweepAcycloid.claim_shattered_not_matroid": "∀ (n m a b : Nat),   instLENat.le 3 m →     instLENat.le (instHMul.hMul 2 m) n →       Eq (instHAdd.hAdd a m) n →         Eq b (instHAdd.hAdd a 1) →           Exists fun A =>             Exists fun B =>               And (Function.Injective A)                 (And (Function.Injective B)                   (And (SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) A)                     (And (SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) B)                       (∀ (j : Fin b),                         (∀ (i : Fin a), Ne (B j) (A i)) →                           Not                             (SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m)                               (SweepAcycloid.appendPair A (B j)))))))",
+      "SweepAcycloid.claim_knauer_marc_minor": "∀ (n m N kp kn : Nat),   instLENat.le 3 m →     instLENat.le (instHMul.hMul 2 m) n →       Eq (instHAdd.hAdd kp 3) m →         Eq (instHAdd.hAdd kn 2) m →           ∀ (hN : Eq (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd kp kn) N) 1) n),             And (instLENat.le 4 N)               (∀ (v : Fin N → SweepAcycloid.Sign),                 Iff                   (Exists fun σ =>                     And (SweepAcycloid.InWindow n m σ)                       (And                         (∀ (j : Fin kp),                           Eq                             (SweepAcycloid.signVec σ                               { fst := ⟨j.val, ⋯⟩, snd := ⟨instHAdd.hAdd (instHAdd.hAdd kp kn) N, ⋯⟩, lt := ⋯ })                             SweepAcycloid.Sign.pos)                         (And                           (∀ (j : Fin kn),                             Eq                               (SweepAcycloid.signVec σ                                 { fst := ⟨instHAdd.hAdd kp j.val, ⋯⟩, snd := ⟨instHAdd.hAdd (instHAdd.hAdd kp kn) N, ⋯⟩,                                   lt := ⋯ })                               SweepAcycloid.Sign.neg)                           (∀ (i : Fin N),                             Eq (v i)                               (SweepAcycloid.signVec σ                                 { fst := ⟨instHAdd.hAdd (instHAdd.hAdd kp kn) i.val, ⋯⟩,                                   snd := ⟨instHAdd.hAdd (instHAdd.hAdd kp kn) N, ⋯⟩, lt := ⋯ })))))                   (SweepAcycloid.IsKnauerMarcQmm N v))",
+      "SweepAcycloid.claim_exists_tope_fin": "∀ (k : Nat) (L : (Fin k → SweepAcycloid.Sign) → Prop),   SweepAcycloid.IsOrientedMatroid L → Exists fun T => SweepAcycloid.IsTope L T",
+      "SweepAcycloid.example_invDist_id3": "Eq (SweepAcycloid.invDist (SweepAcycloid.Perm.id 3) (SweepAcycloid.Perm.id 3)) 0",
+      "SweepAcycloid.example_invDist_rev3": "Eq (SweepAcycloid.invDist (SweepAcycloid.Perm.id 3) (SweepAcycloid.revPerm (SweepAcycloid.Perm.id 3))) 3",
+      "SweepAcycloid.example_tamura_allpos_not_tope": "Not (SweepAcycloid.IsTamuraC0Tope fun x => SweepAcycloid.Sign.pos)",
+      "SweepAcycloid.example_isKnauerMarcQmm_balanced_true": "SweepAcycloid.IsKnauerMarcQmm 4 fun i => ite (instLTNat.lt i.val 2) SweepAcycloid.Sign.pos SweepAcycloid.Sign.neg"
+    },
+    "trusted_definition_surface": [
+      "SweepAcycloid.Bijection (SweepAcycloid.Defs)",
+      "SweepAcycloid.Conforms (SweepAcycloid.Defs)",
+      "SweepAcycloid.ContractOM (SweepAcycloid.Defs)",
+      "SweepAcycloid.GraphPathAvoid (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.InWindow (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsAcycloid (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.IsAdjSwap (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsAdjSwap._proof_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsBand (SweepAcycloid.OrientedMatroid)",
+      "SweepAcycloid.IsForest (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.IsFullSupport (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsKnauerMarcQmm (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.IsOrientedMatroid (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsPartitionComp (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsPotentialSweep (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsReverse (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsShattered (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsSimpleAcycloid (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.IsSimpleAllowableGraph (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.IsSweep (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsSweepAcycloid (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.IsSweepAcycloid._proof_1 (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.IsSweepOrder (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsTamuraC0Tope (SweepAcycloid.Defs)",
+      "SweepAcycloid.IsTope (SweepAcycloid.Defs)",
+      "SweepAcycloid.LinearOrderedCommRing (SweepAcycloid.Defs)",
+      "SweepAcycloid.LinearOrderedCommRing.add (SweepAcycloid.Defs)",
+      "SweepAcycloid.LinearOrderedCommRing.lt (SweepAcycloid.Defs)",
+      "SweepAcycloid.LinearOrderedCommRing.mul (SweepAcycloid.Defs)",
+      "SweepAcycloid.LinearOrderedCommRing.zero (SweepAcycloid.Defs)",
+      "SweepAcycloid.OrthTriplePPM (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.Pair (SweepAcycloid.Defs)",
+      "SweepAcycloid.Pair.fst (SweepAcycloid.Defs)",
+      "SweepAcycloid.Pair.mk (SweepAcycloid.Defs)",
+      "SweepAcycloid.Pair.snd (SweepAcycloid.Defs)",
+      "SweepAcycloid.ParallelIn (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.Perm (SweepAcycloid.Defs)",
+      "SweepAcycloid.Perm.comp (SweepAcycloid.PermBase)",
+      "SweepAcycloid.Perm.comp._proof_1 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.Perm.comp._proof_2 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.Perm.id (SweepAcycloid.PermBase)",
+      "SweepAcycloid.Perm.id._proof_1 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.Perm.inv (SweepAcycloid.Defs)",
+      "SweepAcycloid.Perm.mk (SweepAcycloid.Defs)",
+      "SweepAcycloid.Perm.swap (SweepAcycloid.PermBase)",
+      "SweepAcycloid.Perm.toFun (SweepAcycloid.Defs)",
+      "SweepAcycloid.RefinesPartition (SweepAcycloid.Defs)",
+      "SweepAcycloid.RestrictOM (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.casesOn (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.comp (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.comp._sparseCasesOn_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.comp.match_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.ctorIdx (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.neg (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.negate (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.negate.match_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.pos (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.rec (SweepAcycloid.Defs)",
+      "SweepAcycloid.Sign.zero (SweepAcycloid.Defs)",
+      "SweepAcycloid.SimpleAllowableSeq (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.TopeSet (SweepAcycloid.Defs)",
+      "SweepAcycloid.WalkIn (SweepAcycloid.Defs)",
+      "SweepAcycloid.appendPair (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.compSize (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.daSilvaBlock (SweepAcycloid.Defs)",
+      "SweepAcycloid.dotProd (SweepAcycloid.Defs)",
+      "SweepAcycloid.example_daSilvaBlock_1._proof_1 (SweepAcycloid.Examples)",
+      "SweepAcycloid.example_signVec_id3._proof_1 (SweepAcycloid.Examples)",
+      "SweepAcycloid.example_signVec_id3._proof_2 (SweepAcycloid.Examples)",
+      "SweepAcycloid.example_signVec_id3._proof_3 (SweepAcycloid.Examples)",
+      "SweepAcycloid.example_tamuraC0Circuit_0_2._proof_1 (SweepAcycloid.Examples)",
+      "SweepAcycloid.example_tamuraC0Circuit_0_2._proof_2 (SweepAcycloid.Examples)",
+      "SweepAcycloid.existsFinBool (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.existsFinBool._f (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.existsFinBool.match_1 (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.extendAt (SweepAcycloid.Defs)",
+      "SweepAcycloid.fact (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.fact._f (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.fact.match_1 (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.graphAdjBool (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.graphReachSteps (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.graphReachSteps._f (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.graphReachSteps.match_1 (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.instDecidableEqSign (SweepAcycloid.Defs)",
+      "SweepAcycloid.instDecidableEqSign._proof_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.instDecidableEqSign._proof_2 (SweepAcycloid.Defs)",
+      "SweepAcycloid.invDist (SweepAcycloid.Defs)",
+      "SweepAcycloid.parallelOM2 (SweepAcycloid.Defs)",
+      "SweepAcycloid.parallelOM2._proof_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.parallelOM2._proof_2 (SweepAcycloid.Defs)",
+      "SweepAcycloid.plusCount (SweepAcycloid.OrientedMatroid)",
+      "SweepAcycloid.reorientAt2 (SweepAcycloid.Defs)",
+      "SweepAcycloid.revPerm (SweepAcycloid.PermBase)",
+      "SweepAcycloid.revPerm._proof_2 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.revPerm._proof_4 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.revPerm._proof_6 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.revPerm._proof_9 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.signVec (SweepAcycloid.Defs)",
+      "SweepAcycloid.starPair6 (SweepAcycloid.Defs)",
+      "SweepAcycloid.starPair6._proof_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.starPair6._proof_2 (SweepAcycloid.Defs)",
+      "SweepAcycloid.starPair6._proof_3 (SweepAcycloid.Defs)",
+      "SweepAcycloid.star_restriction_eq_band._proof_2 (SweepAcycloid.OrientedMatroid)",
+      "SweepAcycloid.star_restriction_eq_band._proof_4 (SweepAcycloid.OrientedMatroid)",
+      "SweepAcycloid.sumFin (SweepAcycloid.Defs)",
+      "SweepAcycloid.sumFin._f (SweepAcycloid.Defs)",
+      "SweepAcycloid.sumFin.match_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.sumFinR (SweepAcycloid.Defs)",
+      "SweepAcycloid.sumFinR._f (SweepAcycloid.Defs)",
+      "SweepAcycloid.sumFinR.match_1 (SweepAcycloid.Defs)",
+      "SweepAcycloid.sumFin_eq_succ._proof_2 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.sumFin_eq_succ._proof_4 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.swapAdjPerm (SweepAcycloid.PermBase)",
+      "SweepAcycloid.swapAdjPerm._proof_1 (SweepAcycloid.PermBase)",
+      "SweepAcycloid.swapFin (SweepAcycloid.PermBase)",
+      "SweepAcycloid.tamuraC0Circuit (SweepAcycloid.Defs)",
+      "SweepAcycloid.unorderedPair (SweepAcycloid.Draft2Upgrades)",
+      "SweepAcycloid.unorderedPair._proof_1 (SweepAcycloid.Draft2Upgrades)"
+    ],
+    "custom_definition_count": 119,
+    "spec_comparator_checked": 118,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4": "∀ (r : Nat), 4 ≤ r → SweepAcycloid.IsSimpleAllowableGraph (SweepAcycloid.InWindow (r + 2) 3) ∧ SweepAcycloid.IsSimpleAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow (r + 2) 3)) ∧ SweepAcycloid.IsSweepAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow (r + 2) 3)) ∧ (∃ (P : Fin r → SweepAcycloid.Pair (r + 2)), Function.Injective P ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow (r + 2) 3) P) ∧ (∀ (P : Fin (r + 1) → SweepAcycloid.Pair (r + 2)), Function.Injective P → ¬SweepAcycloid.IsShattered (SweepAcycloid.InWindow (r + 2) 3) P) ∧ ¬∃ (L : (SweepAcycloid.Pair (r + 2) → SweepAcycloid.Sign) → Prop), SweepAcycloid.IsOrientedMatroid L ∧ ∀ (T : SweepAcycloid.Pair (r + 2) → SweepAcycloid.Sign), SweepAcycloid.IsTope L T ↔ SweepAcycloid.TopeSet (SweepAcycloid.InWindow (r + 2) 3) T",
+      "SweepAcycloid.claim1_reversal_and_bijection": "∀ (n m w k : Nat), 1 ≤ m → 2 * m ≤ n → w + 2 * m = n + 2 → k + 1 = n → (∀ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ → ∃ (τ : SweepAcycloid.Perm n), SweepAcycloid.IsReverse σ τ ∧ SweepAcycloid.InWindow n m τ) ∧ Nonempty (SweepAcycloid.Bijection { σ : SweepAcycloid.Perm n // SweepAcycloid.InWindow n m σ } (Fin w × SweepAcycloid.Perm k))",
+      "SweepAcycloid.claim_window_cardinality": "∀ (n m w k : Nat), 1 ≤ m → 2 * m ≤ n → w + 2 * m = n + 2 → k + 1 = n → Nonempty (SweepAcycloid.Bijection { σ : SweepAcycloid.Perm n // SweepAcycloid.InWindow n m σ } (Fin (w * SweepAcycloid.fact k))) ∧ ∀ (c : Nat), Nonempty (SweepAcycloid.Bijection { σ : SweepAcycloid.Perm n // SweepAcycloid.InWindow n m σ } (Fin c)) → c = w * SweepAcycloid.fact k",
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid": "∀ (n m : Nat), 4 ≤ n → 1 ≤ m → 2 * m ≤ n → (∀ (σ τ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ → SweepAcycloid.InWindow n m τ → SweepAcycloid.WalkIn (SweepAcycloid.InWindow n m) (SweepAcycloid.invDist σ τ) σ τ) ∧ (∀ (L : Nat) (σ τ : SweepAcycloid.Perm n), SweepAcycloid.WalkIn (SweepAcycloid.InWindow n m) L σ τ → SweepAcycloid.invDist σ τ ≤ L) ∧ (∀ (e : SweepAcycloid.Pair n), ∃ (σ : SweepAcycloid.Perm n), ∃ (τ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ ∧ SweepAcycloid.InWindow n m τ ∧ SweepAcycloid.IsAdjSwap σ τ ∧ SweepAcycloid.signVec σ e ≠ SweepAcycloid.signVec τ e ∧ ∀ (f : SweepAcycloid.Pair n), f ≠ e → SweepAcycloid.signVec σ f = SweepAcycloid.signVec τ f) ∧ ∀ (σ : SweepAcycloid.Perm n) (i j k : Fin n) (hij : ↑i < ↑j) (hjk : ↑j < ↑k), SweepAcycloid.signVec σ { fst := i, snd := j, lt := hij } = SweepAcycloid.signVec σ { fst := j, snd := k, lt := hjk } → SweepAcycloid.signVec σ { fst := i, snd := k, lt := ⋯ } = SweepAcycloid.signVec σ { fst := i, snd := j, lt := hij }",
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid": "∀ (n m : Nat), 4 ≤ n → 1 ≤ m → 2 * m ≤ n → SweepAcycloid.IsSimpleAllowableGraph (SweepAcycloid.InWindow n m) ∧ SweepAcycloid.IsSimpleAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m)) ∧ SweepAcycloid.IsSweepAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m))",
+      "SweepAcycloid.claim_shattered_characterization": "∀ (n m k : Nat), 1 ≤ m → 2 * m ≤ n → ∀ (x : Fin n), ↑x + 1 = n → ∀ (P : Fin k → SweepAcycloid.Pair n), SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P ↔ SweepAcycloid.IsForest P ∧ SweepAcycloid.compSize P x + m ≤ n + 1",
+      "SweepAcycloid.claim3_vc_dimension_eq": "∀ (n m d : Nat), 4 ≤ n → 2 ≤ m → 2 * m ≤ n → d + 2 = n → (∃ (P : Fin d → SweepAcycloid.Pair n), Function.Injective P ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P) ∧ ∀ (P : Fin (d + 1) → SweepAcycloid.Pair n), Function.Injective P → ¬SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) P",
+      "SweepAcycloid.claim_vc_m1": "∀ (n d : Nat), 2 ≤ n → d + 1 = n → (∃ (P : Fin d → SweepAcycloid.Pair n), Function.Injective P ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow n 1) P) ∧ ∀ (P : Fin (d + 1) → SweepAcycloid.Pair n), Function.Injective P → ¬SweepAcycloid.IsShattered (SweepAcycloid.InWindow n 1) P",
+      "SweepAcycloid.claim_shattered_not_matroid": "∀ (n m a b : Nat), 3 ≤ m → 2 * m ≤ n → a + m = n → b = a + 1 → ∃ (A : Fin a → SweepAcycloid.Pair n), ∃ (B : Fin b → SweepAcycloid.Pair n), Function.Injective A ∧ Function.Injective B ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) A ∧ SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) B ∧ ∀ (j : Fin b), (∀ (i : Fin a), B j ≠ A i) → ¬SweepAcycloid.IsShattered (SweepAcycloid.InWindow n m) (SweepAcycloid.appendPair A (B j))",
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction": "(∀ (E F : Type) (L : (E → SweepAcycloid.Sign) → Prop) (ι : F → E), SweepAcycloid.IsOrientedMatroid L → SweepAcycloid.IsOrientedMatroid (SweepAcycloid.RestrictOM L ι) ∧ ((∀ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T → SweepAcycloid.IsFullSupport T) → (∃ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T) → ∀ (Y : F → SweepAcycloid.Sign), SweepAcycloid.IsTope (SweepAcycloid.RestrictOM L ι) Y ↔ ∃ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T ∧ ∀ (f : F), Y f = T (ι f))) ∧ (∀ (E : Type) [inst : DecidableEq E] (L : (E → SweepAcycloid.Sign) → Prop) (e : E), SweepAcycloid.IsOrientedMatroid L → SweepAcycloid.IsOrientedMatroid (SweepAcycloid.ContractOM L e) ∧ ((∀ (T : E → SweepAcycloid.Sign), SweepAcycloid.IsTope L T → SweepAcycloid.IsFullSupport T) → (∃ (Y0 : { f : E // f ≠ e } → SweepAcycloid.Sign), SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.pos Y0) ∧ SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.neg Y0)) → ∀ (Y : { f : E // f ≠ e } → SweepAcycloid.Sign), SweepAcycloid.IsTope (SweepAcycloid.ContractOM L e) Y ↔ SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.pos Y) ∧ SweepAcycloid.IsTope L (SweepAcycloid.extendAt e SweepAcycloid.Sign.neg Y))) ∧ SweepAcycloid.IsOrientedMatroid SweepAcycloid.parallelOM2 ∧ (∀ (T : Fin 2 → SweepAcycloid.Sign), SweepAcycloid.IsTope SweepAcycloid.parallelOM2 T → SweepAcycloid.IsFullSupport T) ∧ (∃ (X : Fin 2 → SweepAcycloid.Sign), SweepAcycloid.parallelOM2 X ∧ X ⟨1, ⋯⟩ ≠ SweepAcycloid.Sign.zero) ∧ (¬∃ (Y : { f : Fin 2 // f ≠ ⟨1, ⋯⟩ } → SweepAcycloid.Sign), SweepAcycloid.IsTope SweepAcycloid.parallelOM2 (SweepAcycloid.extendAt ⟨1, ⋯⟩ SweepAcycloid.Sign.pos Y) ∧ SweepAcycloid.IsTope SweepAcycloid.parallelOM2 (SweepAcycloid.extendAt ⟨1, ⋯⟩ SweepAcycloid.Sign.neg Y)) ∧ SweepAcycloid.IsTope (SweepAcycloid.ContractOM SweepAcycloid.parallelOM2 ⟨1, ⋯⟩) fun (x : { f : Fin 2 // f ≠ ⟨1, ⋯⟩ }) => SweepAcycloid.Sign.zero",
+      "SweepAcycloid.claim_exists_tope_fin": "∀ (k : Nat) (L : (Fin k → SweepAcycloid.Sign) → Prop), SweepAcycloid.IsOrientedMatroid L → ∃ (T : Fin k → SweepAcycloid.Sign), SweepAcycloid.IsTope L T",
+      "SweepAcycloid.claim5_not_oriented_matroid": "∀ (n m : Nat), 3 ≤ m → 2 * m ≤ n → ¬∃ (L : (SweepAcycloid.Pair n → SweepAcycloid.Sign) → Prop), SweepAcycloid.IsOrientedMatroid L ∧ ∀ (T : SweepAcycloid.Pair n → SweepAcycloid.Sign), SweepAcycloid.IsTope L T ↔ SweepAcycloid.TopeSet (SweepAcycloid.InWindow n m) T",
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep": "∀ (n m : Nat), 3 ≤ m → 2 * m ≤ n → SweepAcycloid.IsPotentialSweep (SweepAcycloid.InWindow n m) SweepAcycloid.daSilvaBlock ∧ ¬SweepAcycloid.IsSweep (SweepAcycloid.InWindow n m) SweepAcycloid.daSilvaBlock",
+      "SweepAcycloid.claim_knauer_marc_minor": "∀ (n m N kp kn : Nat), 3 ≤ m → 2 * m ≤ n → kp + 3 = m → kn + 2 = m → ∀ (hN : kp + kn + N + 1 = n), 4 ≤ N ∧ ∀ (v : Fin N → SweepAcycloid.Sign), (∃ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n m σ ∧ (∀ (j : Fin kp), SweepAcycloid.signVec σ { fst := ⟨↑j, ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ } = SweepAcycloid.Sign.pos) ∧ (∀ (j : Fin kn), SweepAcycloid.signVec σ { fst := ⟨kp + ↑j, ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ } = SweepAcycloid.Sign.neg) ∧ ∀ (i : Fin N), v i = SweepAcycloid.signVec σ { fst := ⟨kp + kn + ↑i, ⋯⟩, snd := ⟨kp + kn + N, ⋯⟩, lt := ⋯ }) ↔ SweepAcycloid.IsKnauerMarcQmm N v",
+      "SweepAcycloid.claim7_tamura_c0_band63": "∀ (v : Fin 5 → SweepAcycloid.Sign), ((∃ (σ : SweepAcycloid.Perm 6), SweepAcycloid.InWindow 6 3 σ ∧ ∀ (i : Fin 5), v i = SweepAcycloid.signVec σ (SweepAcycloid.starPair6 i)) ↔ SweepAcycloid.IsFullSupport v ∧ ((SweepAcycloid.sumFin 5 fun (i : Fin 5) => if v i = SweepAcycloid.Sign.pos then 1 else 0) = 2 ∨ (SweepAcycloid.sumFin 5 fun (i : Fin 5) => if v i = SweepAcycloid.Sign.pos then 1 else 0) = 3)) ∧ ((∃ (σ : SweepAcycloid.Perm 6), SweepAcycloid.InWindow 6 3 σ ∧ ∀ (i : Fin 5), v i = SweepAcycloid.signVec σ (SweepAcycloid.starPair6 i)) ↔ SweepAcycloid.IsTamuraC0Tope (SweepAcycloid.reorientAt2 v))",
+      "SweepAcycloid.claim8_realizable_m1_m2": "∀ (n d1 d2 : Nat), 4 ≤ n → d1 + 1 = n → d2 + 2 = n → ∀ (R : Type) (ord : SweepAcycloid.LinearOrderedCommRing R), (∃ (P : Fin n → Fin d1 → R), ∀ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n 1 σ ↔ ∃ (u : Fin d1 → R), SweepAcycloid.IsSweepOrder ord P u σ) ∧ ∃ (P : Fin n → Fin d2 → R), ∀ (σ : SweepAcycloid.Perm n), SweepAcycloid.InWindow n 2 σ ↔ ∃ (u : Fin d2 → R), SweepAcycloid.IsSweepOrder ord P u σ"
+    },
+    "statement_sha256": {
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4": "df5cc095e8e9301d47e10dbeac22874359000a702b87d0565303992d828f60ba",
+      "SweepAcycloid.claim1_reversal_and_bijection": "19f055ffbe98cd10f1284fb65b5ae4b8ecd0aeb0e82de1cad6191e1fc8bded80",
+      "SweepAcycloid.claim_window_cardinality": "37312129788fd97c3c1f62d75f1d1b4964f6ab9895fb1f9fb64ea81abfde2607",
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid": "3db12b682a237d805ff7a577fbb8d785560dfce057219b4eadd63a148d88d440",
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid": "3dd7ef4245af717d31da36e4925986fa32b8bae6d16a0a3fb13f0fb7a990dba3",
+      "SweepAcycloid.claim_shattered_characterization": "88f2fc0be12775b8af50f11d6541137dc46369968acb89b7b719d19990cdd92f",
+      "SweepAcycloid.claim3_vc_dimension_eq": "41bdd71e4b3ec1f176fae523b34179d990a0dc5678c42e9768bec653e17ab8d6",
+      "SweepAcycloid.claim_vc_m1": "fc545184c0228f8873ca682cdf4181a26886bed162656980bba7e05a8d4b2ed9",
+      "SweepAcycloid.claim_shattered_not_matroid": "d5415dce1e77b23028437f03ba9852e7ad29c68e68837aa5d5261cfc571b8749",
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction": "a8f1c923b31959b2b44d4e3180e104f47e2d45ab5fff15e57430f5a8aa04a016",
+      "SweepAcycloid.claim_exists_tope_fin": "2cb48c2ba23851d2ce7a47a93f6011517b416acc3e22fad12f44b9059c679e88",
+      "SweepAcycloid.claim5_not_oriented_matroid": "731da108aed95e994674bafe99848cfe60a4e7051c7e225b3a7b0a82b0c201a5",
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep": "a363a7dbdea3cc3ff9a41417dd4fda8fd4119687e0e4474313c92f19636981f0",
+      "SweepAcycloid.claim_knauer_marc_minor": "0653eb945821fe7bb9eb21cede1b55724fd4af3916d859a958217962a06e2e5c",
+      "SweepAcycloid.claim7_tamura_c0_band63": "4a76205418f973250eeffeb3988440db5c83dcc7223468d0e37ceb5b6221b283",
+      "SweepAcycloid.claim8_realizable_m1_m2": "19217cf528caadcde00855ecd5aab9e53b4f9ec453e539c52be3776ac1d2a100"
+    },
+    "binders": {
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4": 2,
+      "SweepAcycloid.claim1_reversal_and_bijection": 8,
+      "SweepAcycloid.claim_window_cardinality": 8,
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid": 5,
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid": 5,
+      "SweepAcycloid.claim_shattered_characterization": 8,
+      "SweepAcycloid.claim3_vc_dimension_eq": 7,
+      "SweepAcycloid.claim_vc_m1": 4,
+      "SweepAcycloid.claim_shattered_not_matroid": 8,
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction": 0,
+      "SweepAcycloid.claim_exists_tope_fin": 3,
+      "SweepAcycloid.claim5_not_oriented_matroid": 4,
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep": 4,
+      "SweepAcycloid.claim_knauer_marc_minor": 10,
+      "SweepAcycloid.claim7_tamura_c0_band63": 1,
+      "SweepAcycloid.claim8_realizable_m1_m2": 8
+    },
+    "nonvacuity": {
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4": "∃ (r : Nat), ∃ (hr : 4 ≤ r), True",
+      "SweepAcycloid.claim1_reversal_and_bijection": "∃ (n : Nat), ∃ (m : Nat), ∃ (w : Nat), ∃ (k : Nat), ∃ (hm : 1 ≤ m), ∃ (h2m : 2 * m ≤ n), ∃ (hw : w + 2 * m = n + 2), ∃ (hk : k + 1 = n), True",
+      "SweepAcycloid.claim_window_cardinality": "∃ (n : Nat), ∃ (m : Nat), ∃ (w : Nat), ∃ (k : Nat), ∃ (hm : 1 ≤ m), ∃ (h2m : 2 * m ≤ n), ∃ (hw : w + 2 * m = n + 2), ∃ (hk : k + 1 = n), True",
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid": "∃ (n : Nat), ∃ (m : Nat), ∃ (hn : 4 ≤ n), ∃ (hm : 1 ≤ m), ∃ (h2m : 2 * m ≤ n), True",
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid": "∃ (n : Nat), ∃ (m : Nat), ∃ (hn : 4 ≤ n), ∃ (hm : 1 ≤ m), ∃ (h2m : 2 * m ≤ n), True",
+      "SweepAcycloid.claim_shattered_characterization": "∃ (n : Nat), ∃ (m : Nat), ∃ (k : Nat), ∃ (hm : 1 ≤ m), ∃ (h2m : 2 * m ≤ n), ∃ (x : Fin n), ∃ (hx : ↑x + 1 = n), ∃ (P : Fin k → SweepAcycloid.Pair n), True",
+      "SweepAcycloid.claim3_vc_dimension_eq": "∃ (n : Nat), ∃ (m : Nat), ∃ (d : Nat), ∃ (hn : 4 ≤ n), ∃ (hm : 2 ≤ m), ∃ (h2m : 2 * m ≤ n), ∃ (hd : d + 2 = n), True",
+      "SweepAcycloid.claim_vc_m1": "∃ (n : Nat), ∃ (d : Nat), ∃ (hn : 2 ≤ n), ∃ (hd : d + 1 = n), True",
+      "SweepAcycloid.claim_shattered_not_matroid": "∃ (n : Nat), ∃ (m : Nat), ∃ (a : Nat), ∃ (b : Nat), ∃ (hm : 3 ≤ m), ∃ (h2m : 2 * m ≤ n), ∃ (ha : a + m = n), ∃ (hb : b = a + 1), True",
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction": "True",
+      "SweepAcycloid.claim_exists_tope_fin": "∃ (k : Nat), ∃ (L : (Fin k → SweepAcycloid.Sign) → Prop), ∃ (hL : SweepAcycloid.IsOrientedMatroid L), True",
+      "SweepAcycloid.claim5_not_oriented_matroid": "∃ (n : Nat), ∃ (m : Nat), ∃ (hm : 3 ≤ m), ∃ (h2m : 2 * m ≤ n), True",
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep": "∃ (n : Nat), ∃ (m : Nat), ∃ (hm : 3 ≤ m), ∃ (h2m : 2 * m ≤ n), True",
+      "SweepAcycloid.claim_knauer_marc_minor": "∃ (n : Nat), ∃ (m : Nat), ∃ (N : Nat), ∃ (kp : Nat), ∃ (kn : Nat), ∃ (hm : 3 ≤ m), ∃ (h2m : 2 * m ≤ n), ∃ (hkp : kp + 3 = m), ∃ (hkn : kn + 2 = m), ∃ (hN : kp + kn + N + 1 = n), True",
+      "SweepAcycloid.claim7_tamura_c0_band63": "∃ (v : Fin 5 → SweepAcycloid.Sign), True",
+      "SweepAcycloid.claim8_realizable_m1_m2": "∃ (n : Nat), ∃ (d1 : Nat), ∃ (d2 : Nat), ∃ (hn : 4 ≤ n), ∃ (hd1 : d1 + 1 = n), ∃ (hd2 : d2 + 2 = n), ∃ (R : Type), ∃ (ord : SweepAcycloid.LinearOrderedCommRing R), True"
+    },
+    "witnesses": {
+      "SweepAcycloid.claim1_reversal_and_bijection": [
+        "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous",
+        "SweepAcycloid.claim_window_cardinality_nonvacuous"
+      ],
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid": [
+        "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous",
+        "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous"
+      ],
+      "SweepAcycloid.claim3_vc_dimension_eq": [
+        "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous"
+      ],
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction": [
+        "SweepAcycloid.claim4_restriction_and_repaired_contraction_nonvacuous"
+      ],
+      "SweepAcycloid.claim5_not_oriented_matroid": [
+        "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
+        "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous"
+      ],
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep": [
+        "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
+        "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous"
+      ],
+      "SweepAcycloid.claim7_tamura_c0_band63": [
+        "SweepAcycloid.claim7_tamura_c0_band63_nonvacuous"
+      ],
+      "SweepAcycloid.claim8_realizable_m1_m2": [
+        "SweepAcycloid.claim8_realizable_m1_m2_nonvacuous"
+      ],
+      "SweepAcycloid.claim_exists_tope_fin": [
+        "SweepAcycloid.claim_exists_tope_fin_nonvacuous"
+      ],
+      "SweepAcycloid.claim_knauer_marc_minor": [
+        "SweepAcycloid.claim_knauer_marc_minor_nonvacuous"
+      ],
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4": [
+        "SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4_nonvacuous",
+        "SweepAcycloid.claim_q721_direct_all_ranks_ge_4_nonvacuous"
+      ],
+      "SweepAcycloid.claim_shattered_characterization": [
+        "SweepAcycloid.claim_shattered_characterization_nonvacuous"
+      ],
+      "SweepAcycloid.claim_shattered_not_matroid": [
+        "SweepAcycloid.claim_shattered_not_matroid_nonvacuous"
+      ],
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid": [
+        "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous",
+        "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous"
+      ],
+      "SweepAcycloid.claim_vc_m1": [
+        "SweepAcycloid.claim_vc_m1_nonvacuous"
+      ],
+      "SweepAcycloid.claim_window_cardinality": [
+        "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous",
+        "SweepAcycloid.claim_window_cardinality_nonvacuous"
+      ]
+    },
+    "surface": [
+      "SweepAcycloid.IsTope",
+      "SweepAcycloid.Conforms",
+      "SweepAcycloid.Sign.zero",
+      "SweepAcycloid.Sign",
+      "SweepAcycloid.Sign.pos",
+      "SweepAcycloid.Sign.neg",
+      "SweepAcycloid.IsOrientedMatroid",
+      "SweepAcycloid.Sign.comp",
+      "SweepAcycloid.Sign.rec",
+      "SweepAcycloid.Sign.negate",
+      "SweepAcycloid.IsShattered",
+      "SweepAcycloid.signVec",
+      "SweepAcycloid.Pair",
+      "SweepAcycloid.Pair.mk",
+      "SweepAcycloid.Perm",
+      "SweepAcycloid.Perm.mk",
+      "SweepAcycloid.IsSweepAcycloid",
+      "SweepAcycloid.unorderedPair",
+      "SweepAcycloid.ParallelIn",
+      "SweepAcycloid.OrthTriplePPM",
+      "SweepAcycloid.IsAcycloid",
+      "SweepAcycloid.TopeSet",
+      "SweepAcycloid.IsSimpleAcycloid",
+      "SweepAcycloid.IsFullSupport",
+      "SweepAcycloid.InWindow",
+      "SweepAcycloid.IsSimpleAllowableGraph",
+      "SweepAcycloid.SimpleAllowableSeq",
+      "SweepAcycloid.SimpleAllowableSeq.cons",
+      "SweepAcycloid.AdjSwapFlips",
+      "SweepAcycloid.IsAdjSwap",
+      "SweepAcycloid.SimpleAllowableSeq.nil",
+      "SweepAcycloid.IsReverse",
+      "SweepAcycloid.Bijection",
+      "SweepAcycloid.Bijection.mk",
+      "SweepAcycloid.fact",
+      "SweepAcycloid.invDist",
+      "SweepAcycloid.instDecidableEqSign",
+      "SweepAcycloid.sumFin",
+      "SweepAcycloid.WalkIn",
+      "SweepAcycloid.WalkIn.cons",
+      "SweepAcycloid.WalkIn.nil",
+      "SweepAcycloid.compSize",
+      "SweepAcycloid.graphReachSteps",
+      "SweepAcycloid.graphAdjBool",
+      "SweepAcycloid.existsFinBool",
+      "SweepAcycloid.IsForest",
+      "SweepAcycloid.GraphPathAvoid",
+      "SweepAcycloid.GraphPathAvoid.step",
+      "SweepAcycloid.GraphPathAvoid.refl",
+      "SweepAcycloid.appendPair",
+      "SweepAcycloid.parallelOM2",
+      "SweepAcycloid.extendAt",
+      "SweepAcycloid.ContractOM",
+      "SweepAcycloid.RestrictOM",
+      "SweepAcycloid.IsSweep",
+      "SweepAcycloid.IsPartitionComp",
+      "SweepAcycloid.daSilvaBlock",
+      "SweepAcycloid.IsPotentialSweep",
+      "SweepAcycloid.RefinesPartition",
+      "SweepAcycloid.IsKnauerMarcQmm",
+      "SweepAcycloid.reorientAt2",
+      "SweepAcycloid.IsTamuraC0Tope",
+      "SweepAcycloid.tamuraC0Circuit",
+      "SweepAcycloid.starPair6",
+      "SweepAcycloid.IsSweepOrder",
+      "SweepAcycloid.dotProd",
+      "SweepAcycloid.LinearOrderedCommRing",
+      "SweepAcycloid.LinearOrderedCommRing.mk",
+      "SweepAcycloid.sumFinR"
+    ],
+    "footguns": [],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsSweepAcycloid",
+          "SweepAcycloid.TopeSet",
+          "SweepAcycloid.InWindow"
+        ],
+        "name": "SweepAcycloid.sanity_isSweepAcycloid_pos",
+        "statement": "SweepAcycloid.IsSweepAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow 4 1))"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.TopeSet",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.Sign.zero"
+        ],
+        "name": "SweepAcycloid.sanity_topeSet_neg",
+        "statement": "¬SweepAcycloid.TopeSet (SweepAcycloid.InWindow 4 1) fun (x : SweepAcycloid.Pair 4) => SweepAcycloid.Sign.zero"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim_q721_direct_all_ranks_ge_4_nonvacuous",
+        "statement": "∃ (r : Nat), ∃ (_hr : 4 ≤ r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4_nonvacuous",
+        "statement": "∃ (r : Nat), ∃ (_hr : 4 ≤ r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (_hm : 3 ≤ m), ∃ (_h2m : 2 * m ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.appendPair",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.sanity_pair_neg._proof_4",
+          "SweepAcycloid.sanity_appendPair_pos._proof_1",
+          "SweepAcycloid.sanity_appendPair_pos._proof_2"
+        ],
+        "name": "SweepAcycloid.sanity_appendPair_pos",
+        "statement": "SweepAcycloid.appendPair (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) { fst := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, snd := ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩, lt := SweepAcycloid.sanity_appendPair_pos._proof_1 } ⟨1, SweepAcycloid.sanity_appendPair_pos._proof_2⟩ = { fst := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, snd := ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩, lt := SweepAcycloid.sanity_appendPair_pos._proof_1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsOrientedMatroid",
+          "SweepAcycloid.parallelOM2"
+        ],
+        "name": "SweepAcycloid.sanity_isOrientedMatroid_pos",
+        "statement": "SweepAcycloid.IsOrientedMatroid SweepAcycloid.parallelOM2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsSimpleAcycloid",
+          "SweepAcycloid.Sign"
+        ],
+        "name": "SweepAcycloid.sanity_isSimpleAcycloid_neg",
+        "statement": "¬SweepAcycloid.IsSimpleAcycloid fun (x : Fin 1 → SweepAcycloid.Sign) => False"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.reorientAt2",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.sanity_reorientAt2_pos._proof_1",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_reorientAt2_pos",
+        "statement": "SweepAcycloid.reorientAt2 (fun (x : Fin 5) => SweepAcycloid.Sign.pos) ⟨2, SweepAcycloid.sanity_reorientAt2_pos._proof_1⟩ = SweepAcycloid.Sign.neg"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (w : Nat), ∃ (k : Nat), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n), ∃ (_hw : w + 2 * m = n + 2), ∃ (_hk : k + 1 = n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_inWindow_neg",
+        "statement": "¬SweepAcycloid.InWindow 6 3 (SweepAcycloid.Perm.id 6)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.WalkIn",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_walkIn_neg",
+        "statement": "¬SweepAcycloid.WalkIn (SweepAcycloid.InWindow 4 2) 0 (SweepAcycloid.Perm.id 4) (SweepAcycloid.Perm.id 4)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.graphReachSteps",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_graphReachSteps_pos",
+        "statement": "SweepAcycloid.graphReachSteps (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) 1 ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩ = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.fact"
+        ],
+        "name": "SweepAcycloid.sanity_fact_neg",
+        "statement": "SweepAcycloid.fact 5 ≠ 100"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (_hn : 4 ≤ n), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsKnauerMarcQmm",
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_isKnauerMarcQmm_pos",
+        "statement": "SweepAcycloid.IsKnauerMarcQmm 4 fun (i : Fin 4) => if ↑i < 2 then SweepAcycloid.Sign.pos else SweepAcycloid.Sign.neg"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Bijection"
+        ],
+        "name": "SweepAcycloid.sanity_bijection_pos",
+        "statement": "Nonempty (SweepAcycloid.Bijection (Fin 2) (Fin 2))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Pair.snd",
+          "SweepAcycloid.starPair6",
+          "SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1",
+          "SweepAcycloid.sanity_inWindow_pos._proof_2"
+        ],
+        "name": "SweepAcycloid.sanity_starPair6_pos",
+        "statement": "(SweepAcycloid.starPair6 ⟨0, SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1⟩).snd = ⟨5, SweepAcycloid.sanity_inWindow_pos._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.sumFinR",
+          "SweepAcycloid.intRing"
+        ],
+        "name": "SweepAcycloid.sanity_sumFinR_neg",
+        "statement": "(SweepAcycloid.sumFinR SweepAcycloid.intRing 2 fun (x : Fin 2) => 3) ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Perm",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.revPerm"
+        ],
+        "name": "SweepAcycloid.sanity_perm_neg",
+        "statement": "SweepAcycloid.Perm.id 2 ≠ SweepAcycloid.revPerm (SweepAcycloid.Perm.id 2)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsSimpleAllowableGraph",
+          "SweepAcycloid.Perm"
+        ],
+        "name": "SweepAcycloid.sanity_isSimpleAllowableGraph_neg",
+        "statement": "¬SweepAcycloid.IsSimpleAllowableGraph fun (x : SweepAcycloid.Perm 3) => False"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.existsFinBool"
+        ],
+        "name": "SweepAcycloid.sanity_existsFinBool_pos",
+        "statement": "(SweepAcycloid.existsFinBool 2 fun (i : Fin 2) => ↑i == 1) = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.LinearOrderedCommRing"
+        ],
+        "name": "SweepAcycloid.claim8_realizable_m1_m2_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (d1 : Nat), ∃ (d2 : Nat), ∃ (_hn : 4 ≤ n), ∃ (_hd1 : d1 + 1 = n), ∃ (_hd2 : d2 + 2 = n), ∃ (R : Type), ∃ (_ord : SweepAcycloid.LinearOrderedCommRing R), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Sign.ctorIdx",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_sign_ctorIdx_neg",
+        "statement": "SweepAcycloid.Sign.neg.ctorIdx ≠ 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.ContractOM",
+          "SweepAcycloid.parallelOM2",
+          "SweepAcycloid.sanity_extendAt_neg._proof_1",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_contractOM_neg",
+        "statement": "¬SweepAcycloid.ContractOM SweepAcycloid.parallelOM2 ⟨1, SweepAcycloid.sanity_extendAt_neg._proof_1⟩ fun (x : { f : Fin 2 // f ≠ ⟨1, SweepAcycloid.sanity_extendAt_neg._proof_1⟩ }) => SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsAdjSwap",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.swapAdjPerm",
+          "SweepAcycloid.sanity_isAdjSwap_pos._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_isAdjSwap_pos",
+        "statement": "SweepAcycloid.IsAdjSwap (SweepAcycloid.Perm.id 3) (SweepAcycloid.swapAdjPerm (SweepAcycloid.Perm.id 3) 0 SweepAcycloid.sanity_isAdjSwap_pos._proof_1)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.extendAt",
+          "SweepAcycloid.sanity_perm_pos._proof_1",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg",
+          "SweepAcycloid.sanity_extendAt_neg._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_extendAt_neg",
+        "statement": "SweepAcycloid.extendAt ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩ SweepAcycloid.Sign.pos (fun (x : { f : Fin 2 // f ≠ ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩ }) => SweepAcycloid.Sign.neg) ⟨1, SweepAcycloid.sanity_extendAt_neg._proof_1⟩ ≠ SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.AdjSwapFlips",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_adjSwapFlips_neg",
+        "statement": "¬SweepAcycloid.AdjSwapFlips (SweepAcycloid.Perm.id 3) (SweepAcycloid.Perm.id 3) { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.extendAt",
+          "SweepAcycloid.sanity_perm_pos._proof_1",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_extendAt_pos",
+        "statement": "SweepAcycloid.extendAt ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩ SweepAcycloid.Sign.pos (fun (x : { f : Fin 2 // f ≠ ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩ }) => SweepAcycloid.Sign.neg) ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩ = SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.fact"
+        ],
+        "name": "SweepAcycloid.sanity_fact_pos",
+        "statement": "SweepAcycloid.fact 5 = 120"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.GraphPathAvoid",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.sanity_graphPathAvoid_pos._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_graphPathAvoid_pos",
+        "statement": "SweepAcycloid.GraphPathAvoid (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) ⟨0, SweepAcycloid.sanity_graphPathAvoid_pos._proof_1⟩ ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsFullSupport",
+          "SweepAcycloid.Sign.zero"
+        ],
+        "name": "SweepAcycloid.sanity_isFullSupport_neg",
+        "statement": "¬SweepAcycloid.IsFullSupport fun (x : Fin 2) => SweepAcycloid.Sign.zero"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.sumFin"
+        ],
+        "name": "SweepAcycloid.sanity_sumFin_pos",
+        "statement": "(SweepAcycloid.sumFin 3 fun (x : Fin 3) => 2) = 6"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.Sign.comp",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_sign_comp_neg",
+        "statement": "SweepAcycloid.Sign.pos.comp SweepAcycloid.Sign.neg ≠ SweepAcycloid.Sign.neg"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.parallelOM2",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_parallelOM2_pos",
+        "statement": "SweepAcycloid.parallelOM2 fun (x : Fin 2) => SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.compSize",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_compSize_pos",
+        "statement": "SweepAcycloid.compSize (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.ParallelIn",
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.TopeSet",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_isShattered_pos._proof_1",
+          "SweepAcycloid.sanity_isShattered_pos._proof_2",
+          "SweepAcycloid.sanity_isShattered_pos._proof_3",
+          "SweepAcycloid.sanity_parallelIn_neg._proof_1",
+          "SweepAcycloid.sanity_parallelIn_neg._proof_2"
+        ],
+        "name": "SweepAcycloid.sanity_parallelIn_neg",
+        "statement": "¬SweepAcycloid.ParallelIn (SweepAcycloid.TopeSet (SweepAcycloid.InWindow 4 1)) { fst := ⟨0, SweepAcycloid.sanity_isShattered_pos._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_isShattered_pos._proof_2⟩, lt := SweepAcycloid.sanity_isShattered_pos._proof_3 } { fst := ⟨0, SweepAcycloid.sanity_isShattered_pos._proof_1⟩, snd := ⟨2, SweepAcycloid.sanity_parallelIn_neg._proof_1⟩, lt := SweepAcycloid.sanity_parallelIn_neg._proof_2 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (_hm : 3 ≤ m), ∃ (_h2m : 2 * m ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.ContractOM",
+          "SweepAcycloid.parallelOM2",
+          "SweepAcycloid.sanity_extendAt_neg._proof_1",
+          "SweepAcycloid.Sign.zero"
+        ],
+        "name": "SweepAcycloid.sanity_contractOM_pos",
+        "statement": "SweepAcycloid.ContractOM SweepAcycloid.parallelOM2 ⟨1, SweepAcycloid.sanity_extendAt_neg._proof_1⟩ fun (x : { f : Fin 2 // f ≠ ⟨1, SweepAcycloid.sanity_extendAt_neg._proof_1⟩ }) => SweepAcycloid.Sign.zero"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsPartitionComp",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.revPerm"
+        ],
+        "name": "SweepAcycloid.sanity_isPartitionComp_neg",
+        "statement": "¬SweepAcycloid.IsPartitionComp (fun (x : Fin 3) => 0) (SweepAcycloid.Perm.id 3) (SweepAcycloid.revPerm (SweepAcycloid.Perm.id 3))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.RefinesPartition",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_refinesPartition_pos",
+        "statement": "SweepAcycloid.RefinesPartition (SweepAcycloid.Perm.id 3) fun (i : Fin 3) => ↑i"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.WalkIn",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_walkIn_pos",
+        "statement": "SweepAcycloid.WalkIn (SweepAcycloid.InWindow 4 1) 0 (SweepAcycloid.Perm.id 4) (SweepAcycloid.Perm.id 4)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsTamuraC0Tope",
+          "SweepAcycloid.Sign.zero"
+        ],
+        "name": "SweepAcycloid.sanity_isTamuraC0Tope_neg",
+        "statement": "¬SweepAcycloid.IsTamuraC0Tope fun (x : Fin 5) => SweepAcycloid.Sign.zero"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.RefinesPartition",
+          "SweepAcycloid.revPerm",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_refinesPartition_neg",
+        "statement": "¬SweepAcycloid.RefinesPartition (SweepAcycloid.revPerm (SweepAcycloid.Perm.id 3)) fun (i : Fin 3) => ↑i"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.LinearOrderedCommRing",
+          "SweepAcycloid.LinearOrderedCommRing.zero",
+          "SweepAcycloid.LinearOrderedCommRing.one"
+        ],
+        "name": "SweepAcycloid.sanity_linearOrderedCommRing_neg",
+        "statement": "¬∃ (ord : SweepAcycloid.LinearOrderedCommRing Int), ord.zero = ord.one"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsOrientedMatroid",
+          "SweepAcycloid.Sign"
+        ],
+        "name": "SweepAcycloid.sanity_isOrientedMatroid_neg",
+        "statement": "¬SweepAcycloid.IsOrientedMatroid fun (x : Fin 1 → SweepAcycloid.Sign) => False"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim_knauer_marc_minor_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (N : Nat), ∃ (kp : Nat), ∃ (kn : Nat), ∃ (_hm : 3 ≤ m), ∃ (_h2m : 2 * m ≤ n), ∃ (_hkp : kp + 3 = m), ∃ (_hkn : kn + 2 = m), ∃ (_hN : kp + kn + N + 1 = n), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.dotProd",
+          "SweepAcycloid.intRing"
+        ],
+        "name": "SweepAcycloid.sanity_dotProd_pos",
+        "statement": "(SweepAcycloid.dotProd SweepAcycloid.intRing (fun (x : Fin 2) => 1) fun (x : Fin 2) => 2) = 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.existsFinBool"
+        ],
+        "name": "SweepAcycloid.sanity_existsFinBool_neg",
+        "statement": "(SweepAcycloid.existsFinBool 2 fun (x : Fin 2) => false) ≠ true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.signVec",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_signVec_pos",
+        "statement": "SweepAcycloid.signVec (SweepAcycloid.Perm.id 3) { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 } = SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "trivial",
+        "constants": [],
+        "name": "SweepAcycloid.claim4_restriction_and_repaired_contraction_nonvacuous",
+        "statement": "(fun (x : SweepAcycloid.Sign) => True) SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Conforms",
+          "SweepAcycloid.Sign.zero",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_conforms_pos",
+        "statement": "SweepAcycloid.Conforms (fun (x : Fin 2) => SweepAcycloid.Sign.zero) fun (x : Fin 2) => SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.Pair.fst",
+          "SweepAcycloid.Pair.snd"
+        ],
+        "name": "SweepAcycloid.sanity_pair_pos",
+        "statement": "∃ (e : SweepAcycloid.Pair 3), ↑e.fst = 0 ∧ ↑e.snd = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsFullSupport",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_isFullSupport_pos",
+        "statement": "SweepAcycloid.IsFullSupport fun (x : Fin 2) => SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.OrthTriplePPM",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_orthTriplePPM_pos",
+        "statement": "SweepAcycloid.OrthTriplePPM SweepAcycloid.Sign.pos SweepAcycloid.Sign.pos SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.appendPair",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.sanity_pair_neg._proof_4",
+          "SweepAcycloid.sanity_appendPair_pos._proof_1",
+          "SweepAcycloid.sanity_appendPair_neg._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_appendPair_neg",
+        "statement": "SweepAcycloid.appendPair (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) { fst := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, snd := ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩, lt := SweepAcycloid.sanity_appendPair_pos._proof_1 } ⟨0, SweepAcycloid.sanity_appendPair_neg._proof_1⟩ ≠ { fst := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, snd := ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩, lt := SweepAcycloid.sanity_appendPair_pos._proof_1 }"
+      },
+      {
+        "axioms": [
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsTope",
+          "SweepAcycloid.parallelOM2",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_isTope_pos",
+        "statement": "SweepAcycloid.IsTope SweepAcycloid.parallelOM2 fun (x : Fin 2) => SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.Sign.negate",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_sign_negate_pos",
+        "statement": "SweepAcycloid.Sign.pos.negate = SweepAcycloid.Sign.neg"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.signVec",
+          "SweepAcycloid.revPerm",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_signVec_neg",
+        "statement": "SweepAcycloid.signVec (SweepAcycloid.revPerm (SweepAcycloid.Perm.id 3)) { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 } ≠ SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim_vc_m1_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (d : Nat), ∃ (_hn : 2 ≤ n), ∃ (_hd : d + 1 = n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.invDist",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.revPerm"
+        ],
+        "name": "SweepAcycloid.sanity_invDist_neg",
+        "statement": "SweepAcycloid.invDist (SweepAcycloid.Perm.id 3) (SweepAcycloid.revPerm (SweepAcycloid.Perm.id 3)) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsPartitionComp",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_isPartitionComp_pos",
+        "statement": "SweepAcycloid.IsPartitionComp (fun (x : Fin 3) => 0) (SweepAcycloid.Perm.id 3) (SweepAcycloid.Perm.id 3)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.invDist",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_invDist_pos",
+        "statement": "SweepAcycloid.invDist (SweepAcycloid.Perm.id 3) (SweepAcycloid.Perm.id 3) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsReverse",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_isReverse_neg",
+        "statement": "¬SweepAcycloid.IsReverse (SweepAcycloid.Perm.id 2) (SweepAcycloid.Perm.id 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim_window_cardinality_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (w : Nat), ∃ (k : Nat), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n), ∃ (_hw : w + 2 * m = n + 2), ∃ (_hk : k + 1 = n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.SimpleAllowableSeq",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_simpleAllowableSeq_pos",
+        "statement": "SweepAcycloid.SimpleAllowableSeq (SweepAcycloid.InWindow 4 1) (fun (x : SweepAcycloid.Pair 4) => False) (SweepAcycloid.Perm.id 4) (SweepAcycloid.Perm.id 4)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Pair.fst",
+          "SweepAcycloid.unorderedPair",
+          "SweepAcycloid.sanity_pair_neg._proof_4",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_unorderedPair_pos._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_unorderedPair_neg",
+        "statement": "(SweepAcycloid.unorderedPair ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩ ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ SweepAcycloid.sanity_unorderedPair_pos._proof_1).fst ≠ ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.compSize",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.sanity_pair_neg._proof_4"
+        ],
+        "name": "SweepAcycloid.sanity_compSize_neg",
+        "statement": "SweepAcycloid.compSize (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩ ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.sumFinR",
+          "SweepAcycloid.intRing"
+        ],
+        "name": "SweepAcycloid.sanity_sumFinR_pos",
+        "statement": "(SweepAcycloid.sumFinR SweepAcycloid.intRing 2 fun (x : Fin 2) => 3) = 6"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.daSilvaBlock",
+          "SweepAcycloid.sanity_isShattered_pos._proof_2"
+        ],
+        "name": "SweepAcycloid.sanity_daSilvaBlock_pos",
+        "statement": "SweepAcycloid.daSilvaBlock ⟨1, SweepAcycloid.sanity_isShattered_pos._proof_2⟩ = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsSweep",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.daSilvaBlock"
+        ],
+        "name": "SweepAcycloid.sanity_isSweep_neg",
+        "statement": "¬SweepAcycloid.IsSweep (SweepAcycloid.InWindow 6 3) SweepAcycloid.daSilvaBlock"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.sumFin"
+        ],
+        "name": "SweepAcycloid.sanity_sumFin_neg",
+        "statement": "(SweepAcycloid.sumFin 3 fun (x : Fin 3) => 2) ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Pair"
+        ],
+        "name": "SweepAcycloid.claim_shattered_characterization_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (k : Nat), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n), ∃ (x : Fin n), ∃ (_hx : ↑x + 1 = n), ∃ (_P : Fin k → SweepAcycloid.Pair n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.tamuraC0Circuit",
+          "SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1",
+          "SweepAcycloid.sanity_reorientAt2_pos._proof_1",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_tamuraC0Circuit_pos",
+        "statement": "SweepAcycloid.tamuraC0Circuit ⟨0, SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1⟩ ⟨2, SweepAcycloid.sanity_reorientAt2_pos._proof_1⟩ = SweepAcycloid.Sign.neg"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsSweepAcycloid",
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.Sign"
+        ],
+        "name": "SweepAcycloid.sanity_isSweepAcycloid_neg",
+        "statement": "¬SweepAcycloid.IsSweepAcycloid fun (x : SweepAcycloid.Pair 4 → SweepAcycloid.Sign) => False"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (d : Nat), ∃ (_hn : 4 ≤ n), ∃ (_hm : 2 ≤ m), ∃ (_h2m : 2 * m ≤ n), ∃ (_hd : d + 2 = n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.sanity_pair_neg._proof_4",
+          "SweepAcycloid.sanity_pair_neg._proof_5"
+        ],
+        "name": "SweepAcycloid.sanity_pair_neg",
+        "statement": "{ fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 } ≠ { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩, lt := SweepAcycloid.sanity_pair_neg._proof_5 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.graphReachSteps",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.sanity_pair_neg._proof_4"
+        ],
+        "name": "SweepAcycloid.sanity_graphReachSteps_neg",
+        "statement": "SweepAcycloid.graphReachSteps (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) 1 ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩ ≠ true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.LinearOrderedCommRing",
+          "SweepAcycloid.LinearOrderedCommRing.zero",
+          "SweepAcycloid.LinearOrderedCommRing.one"
+        ],
+        "name": "SweepAcycloid.sanity_linearOrderedCommRing_pos",
+        "statement": "∃ (ord : SweepAcycloid.LinearOrderedCommRing Int), ord.zero = 0 ∧ ord.one = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsSimpleAcycloid",
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.TopeSet",
+          "SweepAcycloid.InWindow"
+        ],
+        "name": "SweepAcycloid.sanity_isSimpleAcycloid_pos",
+        "statement": "SweepAcycloid.IsSimpleAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow 4 1))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsAcycloid",
+          "SweepAcycloid.Sign"
+        ],
+        "name": "SweepAcycloid.sanity_isAcycloid_neg",
+        "statement": "¬SweepAcycloid.IsAcycloid fun (x : Fin 1 → SweepAcycloid.Sign) => False"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsShattered",
+          "SweepAcycloid.Perm",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_isShattered_neg",
+        "statement": "¬SweepAcycloid.IsShattered (fun (σ : SweepAcycloid.Perm 3) => σ = SweepAcycloid.Perm.id 3) fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Perm.swap",
+          "SweepAcycloid.sanity_inWindow_pos._proof_1",
+          "SweepAcycloid.sanity_inWindow_pos._proof_2"
+        ],
+        "name": "SweepAcycloid.sanity_inWindow_pos",
+        "statement": "SweepAcycloid.InWindow 6 3 (SweepAcycloid.Perm.swap ⟨2, SweepAcycloid.sanity_inWindow_pos._proof_1⟩ ⟨5, SweepAcycloid.sanity_inWindow_pos._proof_2⟩)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsReverse",
+          "SweepAcycloid.Perm.id",
+          "SweepAcycloid.revPerm"
+        ],
+        "name": "SweepAcycloid.sanity_isReverse_pos",
+        "statement": "SweepAcycloid.IsReverse (SweepAcycloid.Perm.id 2) (SweepAcycloid.revPerm (SweepAcycloid.Perm.id 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsPotentialSweep",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.daSilvaBlock"
+        ],
+        "name": "SweepAcycloid.sanity_isPotentialSweep_pos",
+        "statement": "SweepAcycloid.IsPotentialSweep (SweepAcycloid.InWindow 6 3) SweepAcycloid.daSilvaBlock"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.graphAdjBool",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.sanity_pair_neg._proof_4"
+        ],
+        "name": "SweepAcycloid.sanity_graphAdjBool_neg",
+        "statement": "SweepAcycloid.graphAdjBool (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩ ≠ true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsTope",
+          "SweepAcycloid.parallelOM2",
+          "SweepAcycloid.Sign.zero"
+        ],
+        "name": "SweepAcycloid.sanity_isTope_neg",
+        "statement": "¬SweepAcycloid.IsTope SweepAcycloid.parallelOM2 fun (x : Fin 2) => SweepAcycloid.Sign.zero"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.GraphPathAvoid",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3",
+          "SweepAcycloid.sanity_graphPathAvoid_pos._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_graphPathAvoid_neg",
+        "statement": "¬SweepAcycloid.GraphPathAvoid (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) ⟨0, SweepAcycloid.sanity_graphPathAvoid_pos._proof_1⟩ ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsSweepOrder",
+          "SweepAcycloid.intRing",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_isSweepOrder_pos",
+        "statement": "SweepAcycloid.IsSweepOrder SweepAcycloid.intRing (fun (i : Fin 2) (x : Fin 1) => ↑↑i) (fun (x : Fin 1) => 1) (SweepAcycloid.Perm.id 2)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.daSilvaBlock",
+          "SweepAcycloid.sanity_isShattered_pos._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_daSilvaBlock_neg",
+        "statement": "SweepAcycloid.daSilvaBlock ⟨0, SweepAcycloid.sanity_isShattered_pos._proof_1⟩ ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.graphAdjBool",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_graphAdjBool_pos",
+        "statement": "SweepAcycloid.graphAdjBool (fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }) ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩ = true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign"
+        ],
+        "name": "SweepAcycloid.claim7_tamura_c0_band63_nonvacuous",
+        "statement": "∃ (_v : Fin 5 → SweepAcycloid.Sign), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.RestrictOM",
+          "SweepAcycloid.parallelOM2",
+          "SweepAcycloid.sanity_perm_pos._proof_1",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_restrictOM_pos",
+        "statement": "SweepAcycloid.RestrictOM SweepAcycloid.parallelOM2 (fun (x : Fin 1) => ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩) fun (x : Fin 1) => SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsSweep",
+          "SweepAcycloid.InWindow"
+        ],
+        "name": "SweepAcycloid.sanity_isSweep_pos",
+        "statement": "SweepAcycloid.IsSweep (SweepAcycloid.InWindow 4 1) fun (x : Fin 4) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (_hn : 4 ≤ n), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsForest",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_isForest_neg",
+        "statement": "¬SweepAcycloid.IsForest fun (x : Fin 2) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsPotentialSweep",
+          "SweepAcycloid.Perm",
+          "SweepAcycloid.daSilvaBlock"
+        ],
+        "name": "SweepAcycloid.sanity_isPotentialSweep_neg",
+        "statement": "¬SweepAcycloid.IsPotentialSweep (fun (x : SweepAcycloid.Perm 3) => False) SweepAcycloid.daSilvaBlock"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Pair.fst",
+          "SweepAcycloid.unorderedPair",
+          "SweepAcycloid.sanity_pair_neg._proof_4",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_unorderedPair_pos._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_unorderedPair_pos",
+        "statement": "(SweepAcycloid.unorderedPair ⟨2, SweepAcycloid.sanity_pair_neg._proof_4⟩ ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩ SweepAcycloid.sanity_unorderedPair_pos._proof_1).fst = ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Pair.fst",
+          "SweepAcycloid.starPair6",
+          "SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1",
+          "SweepAcycloid.sanity_inWindow_pos._proof_2"
+        ],
+        "name": "SweepAcycloid.sanity_starPair6_neg",
+        "statement": "(SweepAcycloid.starPair6 ⟨0, SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1⟩).fst ≠ ⟨5, SweepAcycloid.sanity_inWindow_pos._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsAdjSwap",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_isAdjSwap_neg",
+        "statement": "¬SweepAcycloid.IsAdjSwap (SweepAcycloid.Perm.id 3) (SweepAcycloid.Perm.id 3)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.OrthTriplePPM",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_orthTriplePPM_neg",
+        "statement": "¬SweepAcycloid.OrthTriplePPM SweepAcycloid.Sign.pos SweepAcycloid.Sign.pos SweepAcycloid.Sign.neg"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.TopeSet",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.signVec",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_topeSet_pos",
+        "statement": "SweepAcycloid.TopeSet (SweepAcycloid.InWindow 4 1) (SweepAcycloid.signVec (SweepAcycloid.Perm.id 4))"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.dotProd",
+          "SweepAcycloid.intRing"
+        ],
+        "name": "SweepAcycloid.sanity_dotProd_neg",
+        "statement": "(SweepAcycloid.dotProd SweepAcycloid.intRing (fun (x : Fin 2) => 1) fun (x : Fin 2) => 2) ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsSweepOrder",
+          "SweepAcycloid.intRing",
+          "SweepAcycloid.revPerm",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_isSweepOrder_neg",
+        "statement": "¬SweepAcycloid.IsSweepOrder SweepAcycloid.intRing (fun (i : Fin 2) (x : Fin 1) => ↑↑i) (fun (x : Fin 1) => 1) (SweepAcycloid.revPerm (SweepAcycloid.Perm.id 2))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.SimpleAllowableSeq",
+          "SweepAcycloid.Perm",
+          "SweepAcycloid.Perm.id"
+        ],
+        "name": "SweepAcycloid.sanity_simpleAllowableSeq_neg",
+        "statement": "¬∃ (used : SweepAcycloid.Pair 3 → Prop), SweepAcycloid.SimpleAllowableSeq (fun (x : SweepAcycloid.Perm 3) => False) used (SweepAcycloid.Perm.id 3) (SweepAcycloid.Perm.id 3)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.RestrictOM",
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.Sign.zero",
+          "SweepAcycloid.sanity_perm_pos._proof_1",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_restrictOM_neg",
+        "statement": "¬SweepAcycloid.RestrictOM (fun (X : Fin 2 → SweepAcycloid.Sign) => X = fun (x : Fin 2) => SweepAcycloid.Sign.zero) (fun (x : Fin 1) => ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩) fun (x : Fin 1) => SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsShattered",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_isShattered_pos._proof_1",
+          "SweepAcycloid.sanity_isShattered_pos._proof_2",
+          "SweepAcycloid.sanity_isShattered_pos._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_isShattered_pos",
+        "statement": "SweepAcycloid.IsShattered (SweepAcycloid.InWindow 4 1) fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_isShattered_pos._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_isShattered_pos._proof_2⟩, lt := SweepAcycloid.sanity_isShattered_pos._proof_3 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsTamuraC0Tope",
+          "SweepAcycloid.reorientAt2",
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_isTamuraC0Tope_pos",
+        "statement": "SweepAcycloid.IsTamuraC0Tope (SweepAcycloid.reorientAt2 fun (i : Fin 5) => if ↑i < 2 then SweepAcycloid.Sign.pos else SweepAcycloid.Sign.neg)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.parallelOM2",
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_parallelOM2_neg",
+        "statement": "¬SweepAcycloid.parallelOM2 fun (i : Fin 2) => if ↑i = 0 then SweepAcycloid.Sign.pos else SweepAcycloid.Sign.neg"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsAcycloid",
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.TopeSet",
+          "SweepAcycloid.InWindow"
+        ],
+        "name": "SweepAcycloid.sanity_isAcycloid_pos",
+        "statement": "SweepAcycloid.IsAcycloid (SweepAcycloid.TopeSet (SweepAcycloid.InWindow 4 1))"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.Sign.comp",
+          "SweepAcycloid.Sign.zero",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_sign_comp_pos",
+        "statement": "SweepAcycloid.Sign.zero.comp SweepAcycloid.Sign.pos = SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Perm",
+          "SweepAcycloid.AdjSwapFlips",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_isShattered_pos._proof_1",
+          "SweepAcycloid.sanity_isShattered_pos._proof_2",
+          "SweepAcycloid.sanity_isShattered_pos._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_adjSwapFlips_pos",
+        "statement": "∃ (σ : SweepAcycloid.Perm 4), ∃ (μ : SweepAcycloid.Perm 4), SweepAcycloid.AdjSwapFlips σ μ { fst := ⟨0, SweepAcycloid.sanity_isShattered_pos._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_isShattered_pos._proof_2⟩, lt := SweepAcycloid.sanity_isShattered_pos._proof_3 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.ParallelIn",
+          "SweepAcycloid.Pair",
+          "SweepAcycloid.TopeSet",
+          "SweepAcycloid.InWindow",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_isShattered_pos._proof_1",
+          "SweepAcycloid.sanity_isShattered_pos._proof_2",
+          "SweepAcycloid.sanity_isShattered_pos._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_parallelIn_pos",
+        "statement": "SweepAcycloid.ParallelIn (SweepAcycloid.TopeSet (SweepAcycloid.InWindow 4 1)) { fst := ⟨0, SweepAcycloid.sanity_isShattered_pos._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_isShattered_pos._proof_2⟩, lt := SweepAcycloid.sanity_isShattered_pos._proof_3 } { fst := ⟨0, SweepAcycloid.sanity_isShattered_pos._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_isShattered_pos._proof_2⟩, lt := SweepAcycloid.sanity_isShattered_pos._proof_3 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.tamuraC0Circuit",
+          "SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_tamuraC0Circuit_neg",
+        "statement": "SweepAcycloid.tamuraC0Circuit ⟨0, SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1⟩ ⟨0, SweepAcycloid.sanity_tamuraC0Circuit_pos._proof_1⟩ ≠ SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Conforms",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.Sign.neg"
+        ],
+        "name": "SweepAcycloid.sanity_conforms_neg",
+        "statement": "¬SweepAcycloid.Conforms (fun (x : Fin 2) => SweepAcycloid.Sign.pos) fun (x : Fin 2) => SweepAcycloid.Sign.neg"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.IsOrientedMatroid"
+        ],
+        "name": "SweepAcycloid.claim_exists_tope_fin_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (L : (Fin k → SweepAcycloid.Sign) → Prop), ∃ (_hL : SweepAcycloid.IsOrientedMatroid L), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Sign.ctorIdx",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_sign_ctorIdx_pos",
+        "statement": "SweepAcycloid.Sign.pos.ctorIdx = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.Sign.negate",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_sign_negate_neg",
+        "statement": "SweepAcycloid.Sign.pos.negate ≠ SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Bijection"
+        ],
+        "name": "SweepAcycloid.sanity_bijection_neg",
+        "statement": "¬Nonempty (SweepAcycloid.Bijection (Fin 2) (Fin 1))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.IsKnauerMarcQmm",
+          "SweepAcycloid.Sign.pos"
+        ],
+        "name": "SweepAcycloid.sanity_isKnauerMarcQmm_neg",
+        "statement": "¬SweepAcycloid.IsKnauerMarcQmm 4 fun (x : Fin 4) => SweepAcycloid.Sign.pos"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsForest",
+          "SweepAcycloid.Pair.mk",
+          "SweepAcycloid.sanity_pair_neg._proof_1",
+          "SweepAcycloid.sanity_pair_neg._proof_2",
+          "SweepAcycloid.sanity_pair_neg._proof_3"
+        ],
+        "name": "SweepAcycloid.sanity_isForest_pos",
+        "statement": "SweepAcycloid.IsForest fun (x : Fin 1) => { fst := ⟨0, SweepAcycloid.sanity_pair_neg._proof_1⟩, snd := ⟨1, SweepAcycloid.sanity_pair_neg._proof_2⟩, lt := SweepAcycloid.sanity_pair_neg._proof_3 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.Perm",
+          "SweepAcycloid.Perm.toFun",
+          "SweepAcycloid.sanity_perm_pos._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_perm_pos",
+        "statement": "∃ (σ : SweepAcycloid.Perm 2), σ.toFun ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩ = ⟨0, SweepAcycloid.sanity_perm_pos._proof_1⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SweepAcycloid.claim_shattered_not_matroid_nonvacuous",
+        "statement": "∃ (n : Nat), ∃ (m : Nat), ∃ (a : Nat), ∃ (b : Nat), ∃ (_hm : 3 ≤ m), ∃ (_h2m : 2 * m ≤ n), ∃ (_ha : a + m = n), ∃ (_hb : b = a + 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SweepAcycloid.IsSimpleAllowableGraph",
+          "SweepAcycloid.InWindow"
+        ],
+        "name": "SweepAcycloid.sanity_isSimpleAllowableGraph_pos",
+        "statement": "SweepAcycloid.IsSimpleAllowableGraph (SweepAcycloid.InWindow 4 1)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SweepAcycloid.Sign",
+          "SweepAcycloid.reorientAt2",
+          "SweepAcycloid.Sign.pos",
+          "SweepAcycloid.sanity_reorientAt2_pos._proof_1"
+        ],
+        "name": "SweepAcycloid.sanity_reorientAt2_neg",
+        "statement": "SweepAcycloid.reorientAt2 (fun (x : Fin 5) => SweepAcycloid.Sign.pos) ⟨2, SweepAcycloid.sanity_reorientAt2_pos._proof_1⟩ ≠ SweepAcycloid.Sign.pos"
+      }
+    ]
+  }
+}

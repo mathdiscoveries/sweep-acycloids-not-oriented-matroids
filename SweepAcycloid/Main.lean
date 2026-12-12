@@ -39,11 +39,11 @@ theorem claim9_padrol_philippe_q721_all_ranks_ge_4 (r : Nat) (hr : 4 ≤ r) :
     (¬ ∃ L : (Pair (r + 2) → Sign) → Prop,
       IsOrientedMatroid L ∧
       ∀ T : Pair (r + 2) → Sign, IsTope L T ↔ TopeSet (InWindow (r + 2) 3) T) := by
-  have h1 := claim1_reversal_and_bijection_impl (r + 2) 3 (r - 2) (r + 1)
+  have h1 := claim1_reversal_and_bijection (r + 2) 3 (r - 2) (r + 1)
     (by omega) (by omega) (by omega) rfl
-  have h2 := claim2_isometric_simple_sweep_acycloid_impl (r + 2) 3 (by omega) (by omega) (by omega)
-  have h3 := claim3_vc_dimension_eq_impl (r + 2) 3 r (by omega) (by omega) (by omega) rfl
-  have h5 := claim5_not_oriented_matroid_impl (r + 2) 3 (by omega) (by omega)
+  have h2 := claim2_isometric_simple_sweep_acycloid (r + 2) 3 (by omega) (by omega) (by omega)
+  have h3 := claim3_vc_dimension_eq (r + 2) 3 r (by omega) (by omega) (by omega) rfl
+  have h5 := claim5_not_oriented_matroid (r + 2) 3 (by omega) (by omega)
   exact ⟨h1.1, h2.1, h2.2.2.1, h3.1, h3.2, h5⟩
 
 end SweepAcycloid

@@ -13,27 +13,27 @@ Eliminates every remaining written-only corollary from Draft 1 into pure core Le
 (zero Mathlib, zero `sorry`, zero `native_decide`, standard axioms only) and adds
 three new structural theorems:
 
-1. **Exact Factorial Cardinality (`claim_window_cardinality_impl`):**
+1. **Exact Factorial Cardinality (`claim_window_cardinality`):**
    Constructs an explicit `Bijection {σ : Perm n // InWindow n m σ} (Fin (w * fact k))`
    and proves cardinality uniqueness `c = w * fact k` (eliminating Draft 1 Corollary 5).
 2. **Direct Formalization of Padrol–Philippe Definitions 7.5, 7.10, and 7.13
-   (`claim_simple_allowable_graph_and_sweep_acycloid_impl`, `claim_q721_direct_all_ranks_ge_4_impl`):**
+   (`claim_simple_allowable_graph_and_sweep_acycloid`, `claim_q721_direct_all_ranks_ge_4`):**
    Proves directly in Lean 4 that `W(n, m)` is a simple allowable graph of permutations,
    that `T_{W(n, m)}` is a simple sweep acycloid, and that `W(r + 2, 3)` answers
    Padrol–Philippe Question 7.21 in the negative for every rank `r ≥ 4`
    (eliminating Draft 1 Corollaries 2 and 7).
 3. **Exact Shattered-Set Characterization, `VC(W(n, 1)) = n - 1`, and Failure of
-   Matroid Augmentation (`claim_shattered_characterization_impl`, `claim_vc_m1_impl`,
-   `claim_shattered_not_matroid_impl`):**
+   Matroid Augmentation (`claim_shattered_characterization`, `claim_vc_m1`,
+   `claim_shattered_not_matroid`):**
    Proves that an injective family `P : Fin k → Pair n` is shattered by `T_{W(n, m)}`
    if and only if `P` is a forest whose connected component containing letter `n - 1`
    has size at most `n - m + 1`, deduces `VC(T_{W(n, 1)}) = n - 1`, and proves that
    the shattered complex violates the matroid augmentation axiom for all `3 ≤ m`, `2m ≤ n`.
-4. **Knauer–Marc Excluded Partial-Cube Minor `Q_N^{--}(N)` (`claim_knauer_marc_minor_impl`):**
+4. **Knauer–Marc Excluded Partial-Cube Minor `Q_N^{--}(N)` (`claim_knauer_marc_minor`):**
    Proves that restricting `T_{W(n, m)}` (`3 ≤ m`, `2m ≤ n`) to star pairs and fixing
    `m - 3` coordinates to `+` and `m - 2` coordinates to `-` yields identically the
    Knauer–Marc minimal excluded partial-cube minor `Q_N^{--}(N)` with `N = n - 2m + 4 ≥ 4`.
-5. **Finite-Ground-Set Tope Existence (`claim_exists_tope_fin_impl`):**
+5. **Finite-Ground-Set Tope Existence (`claim_exists_tope_fin`):**
    Proves that every oriented matroid on a finite ground set `Fin k` has at least one tope.
 -/
 
@@ -118,7 +118,7 @@ theorem bijection_perm_fact (k : Nat) : Nonempty (Bijection (Perm k) (Fin (fact 
       have hm : 1 ≤ (1 : Nat) := Nat.le_refl 1
       have h2m : 2 * 1 ≤ k' + 2 := by omega
       have hw : (k' + 2) + 2 * 1 = (k' + 2) + 2 := by omega
-      rcases (claim1_reversal_and_bijection_impl (k' + 2) 1 (k' + 2) (k' + 1) hm h2m hw rfl).2 with ⟨b1⟩
+      rcases (claim1_reversal_and_bijection (k' + 2) 1 (k' + 2) (k' + 1) hm h2m hw rfl).2 with ⟨b1⟩
       rcases ih with ⟨bk⟩
       have hall : ∀ σ : Perm (k' + 2), InWindow (k' + 2) 1 σ := by
         intro σ x _
@@ -148,11 +148,11 @@ theorem bijection_fin_eq {a b : Nat} (h : Nonempty (Bijection (Fin a) (Fin b))) 
 For `1 ≤ m`, `2 * m ≤ n`, `w + 2 * m = n + 2`, `k + 1 = n`, the window set `W(n, m)`
 admits an explicit bijection with `Fin (w * fact k)`, and every bijection of `W(n, m)`
 with `Fin c` satisfies `c = w * fact k`. -/
-theorem claim_window_cardinality_impl (n m w k : Nat)
+theorem claim_window_cardinality (n m w k : Nat)
     (hm : 1 ≤ m) (h2m : 2 * m ≤ n) (hw : w + 2 * m = n + 2) (hk : k + 1 = n) :
     Nonempty (Bijection {σ : Perm n // InWindow n m σ} (Fin (w * fact k))) ∧
     ∀ c : Nat, Nonempty (Bijection {σ : Perm n // InWindow n m σ} (Fin c)) → c = w * fact k := by
-  rcases (claim1_reversal_and_bijection_impl n m w k hm h2m hw hk).2 with ⟨b1⟩
+  rcases (claim1_reversal_and_bijection n m w k hm h2m hw hk).2 with ⟨b1⟩
   rcases bijection_perm_fact k with ⟨bk⟩
   let bId : Bijection (Fin w) (Fin w) := ⟨id, id, fun _ => rfl, fun _ => rfl⟩
   let bMain : Bijection {σ : Perm n // InWindow n m σ} (Fin (w * fact k)) :=
@@ -397,13 +397,13 @@ private theorem walk_to_simpleAllowableSeq {n : Nat} {S : Perm n → Prop}
 For `4 ≤ n`, `1 ≤ m`, `2 * m ≤ n`, `W(n, m)` is a simple allowable graph of permutations
 (Padrol–Philippe Definition 7.5) and `T_{W(n, m)}` is a simple sweep acycloid
 (Padrol–Philippe Definitions 7.10 and 7.13). -/
-theorem claim_simple_allowable_graph_and_sweep_acycloid_impl (n m : Nat)
+theorem claim_simple_allowable_graph_and_sweep_acycloid (n m : Nat)
     (hn : 4 ≤ n) (hm : 1 ≤ m) (h2m : 2 * m ≤ n) :
     IsSimpleAllowableGraph (InWindow n m) ∧
     IsSimpleAcycloid (TopeSet (InWindow n m)) ∧
     IsSweepAcycloid (TopeSet (InWindow n m)) := by
-  have h1 := claim1_reversal_and_bijection_impl n m (n + 2 - 2 * m) (n - 1) hm h2m (by omega) (by omega)
-  have h2 := claim2_isometric_simple_sweep_acycloid_impl n m hn hm h2m
+  have h1 := claim1_reversal_and_bijection n m (n + 2 - 2 * m) (n - 1) hm h2m (by omega) (by omega)
+  have h2 := claim2_isometric_simple_sweep_acycloid n m hn hm h2m
   -- Nonemptiness of InWindow n m
   have hne_win : ∃ σ : Perm n, InWindow n m σ := by
     let e0 : Pair n := ⟨⟨0, by omega⟩, ⟨1, by omega⟩, Nat.zero_lt_one⟩
@@ -531,7 +531,7 @@ theorem claim_simple_allowable_graph_and_sweep_acycloid_impl (n m : Nat)
 For every rank `r ≥ 4`, `W(r + 2, 3)` is a simple allowable graph of permutations (Def. 7.5),
 `T_{W(r + 2, 3)}` is a simple sweep acycloid (Defs. 7.10 & 7.13) of VC dimension exactly `r`,
 and `T_{W(r + 2, 3)}` is not the tope set of any oriented matroid on `Pair (r + 2)`. -/
-theorem claim_q721_direct_all_ranks_ge_4_impl (r : Nat) (hr : 4 ≤ r) :
+theorem claim_q721_direct_all_ranks_ge_4 (r : Nat) (hr : 4 ≤ r) :
     IsSimpleAllowableGraph (InWindow (r + 2) 3) ∧
     IsSimpleAcycloid (TopeSet (InWindow (r + 2) 3)) ∧
     IsSweepAcycloid (TopeSet (InWindow (r + 2) 3)) ∧
@@ -541,7 +541,7 @@ theorem claim_q721_direct_all_ranks_ge_4_impl (r : Nat) (hr : 4 ≤ r) :
     (¬ ∃ L : (Pair (r + 2) → Sign) → Prop,
       IsOrientedMatroid L ∧
       ∀ T : Pair (r + 2) → Sign, IsTope L T ↔ TopeSet (InWindow (r + 2) 3) T) := by
-  have hs := claim_simple_allowable_graph_and_sweep_acycloid_impl (r + 2) 3 (by omega) (by omega) (by omega)
+  have hs := claim_simple_allowable_graph_and_sweep_acycloid (r + 2) 3 (by omega) (by omega) (by omega)
   have h9 := claim9_padrol_philippe_q721_all_ranks_ge_4 r hr
   exact ⟨hs.1, hs.2.1, hs.2.2, h9.2.2.2.1, h9.2.2.2.2.1, h9.2.2.2.2.2⟩
 
@@ -1342,7 +1342,7 @@ private theorem shattered_isForest {n m k : Nat} {P : Fin k → Pair n}
 For `1 ≤ m`, `2 * m ≤ n`, distinguished letter `x : Fin n` with `x.val + 1 = n`,
 and any family `P : Fin k → Pair n`, `P` is shattered by `T_{W(n, m)}` if and only if
 `P` is a forest whose connected component containing `x` satisfies `|C_P(x)| + m ≤ n + 1`. -/
-theorem claim_shattered_characterization_impl (n m k : Nat)
+theorem claim_shattered_characterization (n m k : Nat)
     (hm : 1 ≤ m) (h2m : 2 * m ≤ n) (x : Fin n) (hx : x.val + 1 = n)
     (P : Fin k → Pair n) :
     IsShattered (InWindow n m) P ↔
@@ -1670,7 +1670,7 @@ theorem claim_shattered_characterization_impl (n m k : Nat)
 
 /-- **VC Dimension for `m = 1` (`W(n, 1) = S_n`):**
 For `2 ≤ n` and `d + 1 = n`, the VC dimension of `T_{W(n, 1)}` is exactly `n - 1`. -/
-theorem claim_vc_m1_impl (n d : Nat) (hn : 2 ≤ n) (hd : d + 1 = n) :
+theorem claim_vc_m1 (n d : Nat) (hn : 2 ≤ n) (hd : d + 1 = n) :
     (∃ P : Fin d → Pair n, Function.Injective P ∧ IsShattered (InWindow n 1) P) ∧
     (∀ P : Fin (d + 1) → Pair n, Function.Injective P → ¬ IsShattered (InWindow n 1) P) := by
   constructor
@@ -1679,7 +1679,7 @@ theorem claim_vc_m1_impl (n d : Nat) (hn : 2 ≤ n) (hd : d + 1 = n) :
       ⟨⟨r.val, by have := r.isLt; omega⟩, ⟨r.val + 1, by have := r.isLt; omega⟩, Nat.lt_succ_self r.val⟩
     have hPinj : Function.Injective P := fun r1 r2 hr =>
       Fin.ext (by simpa [P] using congrArg (fun p : Pair n => p.fst.val) hr)
-    refine ⟨P, hPinj, (claim_shattered_characterization_impl n 1 d (Nat.le_refl 1) (by omega) ⟨n - 1, by omega⟩ (by dsimp; omega) P).mpr ?_⟩
+    refine ⟨P, hPinj, (claim_shattered_characterization n 1 d (Nat.le_refl 1) (by omega) ⟨n - 1, by omega⟩ (by dsimp; omega) P).mpr ?_⟩
     refine ⟨?_, ?_⟩
     · -- Path has no avoiding path from r to r + 1: vertices ≤ r cannot reach > r without edge r
       intro r hpath
@@ -1702,7 +1702,7 @@ theorem claim_vc_m1_impl (n d : Nat) (hn : 2 ≤ n) (hd : d + 1 = n) :
   · -- Any d + 1 = n edges on n vertices cannot be a forest (by component count!)
     intro P hPinj hshat
     have hfor : IsForest P :=
-      ((claim_shattered_characterization_impl n 1 (d + 1) (Nat.le_refl 1) (by omega) ⟨n - 1, by omega⟩ (by dsimp; omega) P).mp hshat).1
+      ((claim_shattered_characterization n 1 (d + 1) (Nat.le_refl 1) (by omega) ⟨n - 1, by omega⟩ (by dsimp; omega) P).mp hshat).1
     -- Every forest on n vertices with k edges has at most n - 1 edges: prove via induction on k!
     -- Specifically, adding each forest edge strictly decreases the number of connected components.
     have forest_edges_lt_n : ∀ {k : Nat} (Q : Fin k → Pair n), IsForest Q → k < n := by
@@ -1965,7 +1965,7 @@ theorem claim_vc_m1_impl (n d : Nat) (hn : 2 ≤ n) (hd : d + 1 = n) :
 For every `3 ≤ m` and `2 * m ≤ n`, with `a = n - m` and `b = a + 1`, there exist shattered
 injective families `A : Fin a → Pair n` and `B : Fin b → Pair n` such that appending any pair
 of `B` outside `A` to `A` yields a family that is not shattered by `T_{W(n, m)}`. -/
-theorem claim_shattered_not_matroid_impl (n m a b : Nat)
+theorem claim_shattered_not_matroid (n m a b : Nat)
     (hm : 3 ≤ m) (h2m : 2 * m ≤ n) (ha : a + m = n) (hb : b = a + 1) :
     ∃ (A : Fin a → Pair n) (B : Fin b → Pair n),
       Function.Injective A ∧ Function.Injective B ∧
@@ -2013,7 +2013,7 @@ theorem claim_shattered_not_matroid_impl (n m a b : Nat)
       · have := j1.isLt; have := j2.isLt; exact Fin.ext (by omega)
   -- A is shattered (forest + compSize P x = a + 1)
   have hAshat : IsShattered (InWindow n m) A := by
-    apply (claim_shattered_characterization_impl n m a (by omega) h2m x (by dsimp [x]; omega) A).mpr
+    apply (claim_shattered_characterization n m a (by omega) h2m x (by dsimp [x]; omega) A).mpr
     refine ⟨?_, ?_⟩
     · intro r hpath
       have hiso : ∀ {u v : Fin n}, GraphPathAvoid A r u v → u = (A r).fst → v = (A r).fst := by
@@ -2090,7 +2090,7 @@ theorem claim_shattered_not_matroid_impl (n m a b : Nat)
       omega
   -- B is shattered (tree on {0..a+1}, completely disjoint from x = n - 1 since a + 1 < n - 1)
   have hBshat : IsShattered (InWindow n m) B := by
-    apply (claim_shattered_characterization_impl n m b (by omega) h2m x (by dsimp [x]; omega) B).mpr
+    apply (claim_shattered_characterization n m b (by omega) h2m x (by dsimp [x]; omega) B).mpr
     refine ⟨?_, ?_⟩
     · intro r hpath
       by_cases h1 : r.val + 1 < a
@@ -2228,7 +2228,7 @@ theorem claim_shattered_not_matroid_impl (n m a b : Nat)
     · exact absurd heq.symm (hnotA ⟨i1.val, h1⟩)
     · exact absurd heq (hnotA ⟨i2.val, h2⟩)
     · have := i1.isLt; have := i2.isLt; exact Fin.ext (by omega)
-  have hchar := (claim_shattered_characterization_impl n m (a + 1) (by omega) h2m x (by dsimp [x]; omega) P').mp hshat'
+  have hchar := (claim_shattered_characterization n m (a + 1) (by omega) h2m x (by dsimp [x]; omega) P').mp hshat'
   by_cases hj1 : j.val + 1 < a
   · -- B j = (j, j + 1) forms a triangle with (j, x) and (j + 1, x) in A -> not a forest!
     apply hchar.1 ⟨a, Nat.lt_succ_self a⟩
@@ -2332,15 +2332,15 @@ For every `3 ≤ m` and `2 * m ≤ n`, letting `kp = m - 3`, `kn = m - 2`, and `
 restricting `T_{W(n, m)}` to the star pairs `(i, kp + kn + N)` and taking the `2m - 5` halfspace
 restrictions fixing the first `kp` coordinates to `+` and the next `kn` coordinates to `-`
 produces identically the Knauer–Marc minimal excluded partial-cube minor `Q_N^{--}(N)`. -/
-theorem claim_knauer_marc_minor_impl (n m N kp kn : Nat)
+theorem claim_knauer_marc_minor (n m N kp kn : Nat)
     (hm : 3 ≤ m) (h2m : 2 * m ≤ n) (hkp : kp + 3 = m) (hkn : kn + 2 = m)
     (hN : kp + kn + N + 1 = n) :
     4 ≤ N ∧
     ∀ v : Fin N → Sign,
       (∃ σ : Perm n, InWindow n m σ ∧
-        (∀ j : Fin kp, signVec σ ⟨⟨j.val, by have := j.isLt; omega⟩, ⟨kp + kn + N, by omega⟩, by have := j.isLt; dsimp; omega⟩ = Sign.pos) ∧
-        (∀ j : Fin kn, signVec σ ⟨⟨kp + j.val, by have := j.isLt; omega⟩, ⟨kp + kn + N, by omega⟩, by have := j.isLt; dsimp; omega⟩ = Sign.neg) ∧
-        (∀ i : Fin N, v i = signVec σ ⟨⟨kp + kn + i.val, by have := i.isLt; omega⟩, ⟨kp + kn + N, by omega⟩, by have := i.isLt; dsimp; omega⟩)) ↔
+        (∀ j : Fin kp, signVec σ ⟨⟨j.val, Nat.lt_trans (Nat.lt_of_lt_of_le j.isLt (Nat.le_trans (Nat.le_add_right kp kn) (Nat.le_add_right (kp + kn) N))) (Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN)⟩, ⟨kp + kn + N, Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN⟩, Nat.lt_of_lt_of_le j.isLt (Nat.le_trans (Nat.le_add_right kp kn) (Nat.le_add_right (kp + kn) N))⟩ = Sign.pos) ∧
+        (∀ j : Fin kn, signVec σ ⟨⟨kp + j.val, Nat.lt_trans (Nat.lt_of_lt_of_le (Nat.add_lt_add_left j.isLt kp) (Nat.le_add_right (kp + kn) N)) (Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN)⟩, ⟨kp + kn + N, Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN⟩, Nat.lt_of_lt_of_le (Nat.add_lt_add_left j.isLt kp) (Nat.le_add_right (kp + kn) N)⟩ = Sign.neg) ∧
+        (∀ i : Fin N, v i = signVec σ ⟨⟨kp + kn + i.val, Nat.lt_trans (Nat.add_lt_add_left i.isLt (kp + kn)) (Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN)⟩, ⟨kp + kn + N, Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) hN⟩, Nat.add_lt_add_left i.isLt (kp + kn)⟩)) ↔
       IsKnauerMarcQmm N v := by
   refine ⟨by omega, ?_⟩
   intro v
@@ -2484,7 +2484,7 @@ theorem claim_knauer_marc_minor_impl (n m N kp kn : Nat)
 
 /-- **Finite-Ground-Set Tope Existence:**
 Every oriented matroid `L` on a finite ground set `Fin k` possesses at least one tope. -/
-theorem claim_exists_tope_fin_impl (k : Nat) (L : (Fin k → Sign) → Prop)
+theorem claim_exists_tope_fin (k : Nat) (L : (Fin k → Sign) → Prop)
     (hL : IsOrientedMatroid L) :
     ∃ T : Fin k → Sign, IsTope L T := by
   let suppSize : (Fin k → Sign) → Nat := fun X =>

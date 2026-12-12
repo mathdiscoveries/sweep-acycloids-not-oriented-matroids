@@ -9,7 +9,7 @@ public import SweepAcycloid.PermBase
 /-!
 # Independent da Silva Witness for `W(n, m)` (Claim 6)
 
-Proves `claim6_dasilva_potential_not_sweep_impl`: for all `n, m` with `3 ≤ m` and `2 * m ≤ n`,
+Proves `claim6_dasilva_potential_not_sweep`: for all `n, m` with `3 ≤ m` and `2 * m ≤ n`,
 `I_0 = ({0}, {2, ..., n - 1}, {1})` is a potential sweep of `W(n, m)` that is not a sweep.
 -/
 
@@ -19,7 +19,7 @@ namespace SweepAcycloid
 
 /-- **Claim 6:** For every `n, m` with `3 ≤ m` and `2 * m ≤ n`, `I_0 = ({0}, {2..n-1}, {1})`
 is a potential sweep of `W(n, m)` that is not a sweep of `W(n, m)`. -/
-theorem claim6_dasilva_potential_not_sweep_impl (n m : Nat) (hm : 3 ≤ m) (h2m : 2 * m ≤ n) :
+theorem claim6_dasilva_potential_not_sweep (n m : Nat) (hm : 3 ≤ m) (h2m : 2 * m ≤ n) :
     IsPotentialSweep (InWindow n m) (@daSilvaBlock n) ∧
     ¬ IsSweep (InWindow n m) (@daSilvaBlock n) := by
   have hn : 6 ≤ n := by omega

@@ -9,7 +9,7 @@ public import SweepAcycloid.PermBase
 /-!
 # VC-Dimension Rank of `T_{W(n, m)}` Equals `n - 2` (Claim 3)
 
-Proves `claim3_vc_dimension_eq_impl` in pure core Lean 4:
+Proves `claim3_vc_dimension_eq` in pure core Lean 4:
 - Lower bound: the path `{(r, r + 1) : r < d}` (`d = n - 2`) is shattered by `W(n, m)`.
 - Upper bound: any injective family `P : Fin (d + 1) → Pair n` either contains a cycle
   (unorientable by any permutation) or forms a spanning tree (2-colorable, hence every
@@ -918,7 +918,7 @@ private theorem vc_upper_bound (n m d : Nat)
 
 /-- **Claim 3:** For `n ≥ 4`, `2 ≤ m`, `2 * m ≤ n`, the VC dimension of `T_{W(n, m)}`
 is exactly `d = n - 2`: some `d` pairs are shattered, and no `d + 1` distinct pairs are. -/
-theorem claim3_vc_dimension_eq_impl (n m d : Nat)
+theorem claim3_vc_dimension_eq (n m d : Nat)
     (hn : 4 ≤ n) (hm : 2 ≤ m) (h2m : 2 * m ≤ n) (hd : d + 2 = n) :
     (∃ P : Fin d → Pair n, Function.Injective P ∧ IsShattered (InWindow n m) P) ∧
     (∀ P : Fin (d + 1) → Pair n, Function.Injective P → ¬ IsShattered (InWindow n m) P) :=

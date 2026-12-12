@@ -9,7 +9,7 @@ public import SweepAcycloid.PermBase
 /-!
 # Permutations, Window Bijection, Isometric Walks, and Simplicity (Claims 1 and 2)
 
-Proves `claim1_reversal_and_bijection_impl` and `claim2_isometric_simple_sweep_acycloid_impl`
+Proves `claim1_reversal_and_bijection` and `claim2_isometric_simple_sweep_acycloid`
 in pure core Lean 4.
 -/
 
@@ -64,7 +64,7 @@ private theorem deletePos_contractPos {k : Nat} (p q : Fin (k + 1)) (hne : q ≠
 
 /-- **Claim 1:** `W(n, m)` is closed under reversal (P1) and admits an explicit bijection
 with `Fin w × Perm k` where `w = n - 2m + 2` and `k = n - 1`. -/
-theorem claim1_reversal_and_bijection_impl (n m w k : Nat)
+theorem claim1_reversal_and_bijection (n m w k : Nat)
     (hm : 1 ≤ m) (h2m : 2 * m ≤ n) (hw : w + 2 * m = n + 2) (hk : k + 1 = n) :
     (∀ σ : Perm n, InWindow n m σ → ∃ τ : Perm n, IsReverse σ τ ∧ InWindow n m τ) ∧
     Nonempty (Bijection {σ : Perm n // InWindow n m σ} (Fin w × Perm k)) := by
@@ -1008,7 +1008,7 @@ private theorem exists_edge_flipping_pair {n m : Nat}
 /-- **Claim 2:** For `n ≥ 4`, `1 ≤ m`, `2 * m ≤ n`, `W(n, m)` has isometric simple-swap walks
 (exact distance `invDist`), every pair is flipped by an edge inside `W(n, m)` (no loops,
 no parallel or antiparallel pairs), and `signVec` satisfies transitivity. -/
-theorem claim2_isometric_simple_sweep_acycloid_impl (n m : Nat)
+theorem claim2_isometric_simple_sweep_acycloid (n m : Nat)
     (hn : 4 ≤ n) (hm : 1 ≤ m) (h2m : 2 * m ≤ n) :
     (∀ σ τ : Perm n, InWindow n m σ → InWindow n m τ →
       WalkIn (InWindow n m) (invDist σ τ) σ τ) ∧

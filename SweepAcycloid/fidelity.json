@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "target": "SweepAcycloid",
+  "spec_module": "Challenge",
+  "sources_sha256": "651cd58624d92682314bdddc2fb077f10575f415764faa8cb289039bebbf6c43",
+  "external_hypotheses": [],
+  "footgun_signoffs": [],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": true,
+      "informal_statement": "Theorem 1: For every rank r >= 4, W(r + 2, 3) is a simple allowable graph of permutations, T_{W(r + 2, 3)} is a simple acycloid and a sweep acycloid (tope reading of Padrol–Philippe Def. 7.13(i)) of VC dimension exactly r, and no oriented matroid has T_{W(r + 2, 3)} as its tope set, answering Padrol–Philippe Question 7.21 in the negative for every rank r >= 4.",
+      "lean_theorem": "SweepAcycloid.claim_q721_direct_all_ranks_ge_4",
+      "lean_statement_sha256": "df5cc095e8e9301d47e10dbeac22874359000a702b87d0565303992d828f60ba",
+      "nonvacuous_witness": "SweepAcycloid.claim_q721_direct_all_ranks_ge_4_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C02",
+      "is_main": true,
+      "informal_statement": "Proposition 6: For all n, m >= 1 with 2m <= n, W(n, m) is closed under word reversal and admits an explicit bijection with Fin (n - 2m + 2) x Perm (n - 1).",
+      "lean_theorem": "SweepAcycloid.claim1_reversal_and_bijection",
+      "lean_statement_sha256": "19f055ffbe98cd10f1284fb65b5ae4b8ecd0aeb0e82de1cad6191e1fc8bded80",
+      "nonvacuous_witness": "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C03",
+      "is_main": true,
+      "informal_statement": "Corollary 7: For all n, m >= 1 with 2m <= n, W(n, m) bijects explicitly with Fin ((n - 2m + 2)(n - 1)!) and every bijection with Fin c satisfies c = (n - 2m + 2)(n - 1)!.",
+      "lean_theorem": "SweepAcycloid.claim_window_cardinality",
+      "lean_statement_sha256": "37312129788fd97c3c1f62d75f1d1b4964f6ab9895fb1f9fb64ea81abfde2607",
+      "nonvacuous_witness": "SweepAcycloid.claim_window_cardinality_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C04",
+      "is_main": true,
+      "informal_statement": "Theorem 8: For all n >= 4 and 1 <= m <= n/2, W(n, m) has isometric adjacent-transposition walks matching inversion distance, no shorter walks, every pair in E_n is flipped by an isolated adjacent swap in W(n, m), and permutation sign vectors satisfy transitivity.",
+      "lean_theorem": "SweepAcycloid.claim2_isometric_simple_sweep_acycloid",
+      "lean_statement_sha256": "3db12b682a237d805ff7a577fbb8d785560dfce057219b4eadd63a148d88d440",
+      "nonvacuous_witness": "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C05",
+      "is_main": true,
+      "informal_statement": "Theorem 9: For all n >= 4 and 1 <= m <= n/2, W(n, m) is a simple allowable graph of permutations (Padrol–Philippe Def. 7.5) and T_{W(n, m)} is a simple acycloid (Def. 7.10) and a sweep acycloid (tope reading of Def. 7.13(i)).",
+      "lean_theorem": "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid",
+      "lean_statement_sha256": "3dd7ef4245af717d31da36e4925986fa32b8bae6d16a0a3fb13f0fb7a990dba3",
+      "nonvacuous_witness": "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C06",
+      "is_main": true,
+      "informal_statement": "Theorem 10: For all m >= 1 and 2m <= n, a family P of pairs is shattered by T_{W(n, m)} if and only if P is a forest whose connected component containing letter n has size at most n - m + 1.",
+      "lean_theorem": "SweepAcycloid.claim_shattered_characterization",
+      "lean_statement_sha256": "88f2fc0be12775b8af50f11d6541137dc46369968acb89b7b719d19990cdd92f",
+      "nonvacuous_witness": "SweepAcycloid.claim_shattered_characterization_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C07",
+      "is_main": true,
+      "informal_statement": "Theorem 11: For all n >= 4 and 2 <= m <= n/2, the VC dimension of T_{W(n, m)} equals n - 2: some injective family of n - 2 pairs is shattered, and no injective family of n - 1 pairs is shattered.",
+      "lean_theorem": "SweepAcycloid.claim3_vc_dimension_eq",
+      "lean_statement_sha256": "41bdd71e4b3ec1f176fae523b34179d990a0dc5678c42e9768bec653e17ab8d6",
+      "nonvacuous_witness": "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C08",
+      "is_main": true,
+      "informal_statement": "Proposition 12: For all n >= 2, the VC dimension of T_{W(n, 1)} = T_{S_n} equals n - 1.",
+      "lean_theorem": "SweepAcycloid.claim_vc_m1",
+      "lean_statement_sha256": "fc545184c0228f8873ca682cdf4181a26886bed162656980bba7e05a8d4b2ed9",
+      "nonvacuous_witness": "SweepAcycloid.claim_vc_m1_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C09",
+      "is_main": true,
+      "informal_statement": "Theorem 13: For all 3 <= m and 2m <= n, the shattered complex of T_{W(n, m)} fails matroid augmentation (I3) via explicit shattered star A of size n - m and shattered tree B of size n - m + 1.",
+      "lean_theorem": "SweepAcycloid.claim_shattered_not_matroid",
+      "lean_statement_sha256": "d5415dce1e77b23028437f03ba9852e7ad29c68e68837aa5d5261cfc571b8749",
+      "nonvacuous_witness": "SweepAcycloid.claim_shattered_not_matroid_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "Lemma 15: Unconditional oriented-matroid covector minor closure under restriction and contraction; under full-support topes (together with tope existence for restriction, and a common vector admitting both signed extensions as topes for contraction), the corresponding restriction and repaired contraction tope equivalences; together with the 2-element parallel oriented matroid {00, ++, --} showing the unrepaired non-loop hypothesis fails.",
+      "lean_theorem": "SweepAcycloid.claim4_restriction_and_repaired_contraction",
+      "lean_statement_sha256": "a8f1c923b31959b2b44d4e3180e104f47e2d45ab5fff15e57430f5a8aa04a016",
+      "nonvacuous_witness": "SweepAcycloid.claim4_restriction_and_repaired_contraction_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "Lemma 16: Every oriented matroid on a finite ground set Fin k possesses at least one tope.",
+      "lean_theorem": "SweepAcycloid.claim_exists_tope_fin",
+      "lean_statement_sha256": "2cb48c2ba23851d2ce7a47a93f6011517b416acc3e22fad12f44b9059c679e88",
+      "nonvacuous_witness": "SweepAcycloid.claim_exists_tope_fin_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C12",
+      "is_main": true,
+      "informal_statement": "Theorem 17: For all n, m with 3 <= m and 2m <= n, T_{W(n, m)} is not the tope set of any oriented matroid on the pairs of [n].",
+      "lean_theorem": "SweepAcycloid.claim5_not_oriented_matroid",
+      "lean_statement_sha256": "731da108aed95e994674bafe99848cfe60a4e7051c7e225b3a7b0a82b0c201a5",
+      "nonvacuous_witness": "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C13",
+      "is_main": true,
+      "informal_statement": "For all integers n and m with 3 <= m and 2 * m <= n, the three-block ordered partition I_0 = ({0}, {2, ..., n - 1}, {1}) is a potential sweep of W(n, m) (there exists sigma in W(n, m) refining I_0, and for every sigma in W(n, m) refining I_0 the composition I_0 o rev(sigma) belongs to W(n, m)) that is not a sweep of W(n, m) (there exists tau in W(n, m) such that I_0 o tau does not belong to W(n, m)).",
+      "lean_theorem": "SweepAcycloid.claim6_dasilva_potential_not_sweep",
+      "lean_statement_sha256": "a363a7dbdea3cc3ff9a41417dd4fda8fd4119687e0e4474313c92f19636981f0",
+      "nonvacuous_witness": "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C14",
+      "is_main": true,
+      "informal_statement": "Theorem 19: For all 3 <= m and 2m <= n, restricting T_{W(n, m)} to the star pairs and applying 2m - 5 halfspace restrictions produces identically the Knauer–Marc excluded partial-cube minor Q_{n-2m+4}^{--}(n-2m+4) with n - 2m + 4 >= 4.",
+      "lean_theorem": "SweepAcycloid.claim_knauer_marc_minor",
+      "lean_statement_sha256": "0653eb945821fe7bb9eb21cede1b55724fd4af3916d859a958217962a06e2e5c",
+      "nonvacuous_witness": "SweepAcycloid.claim_knauer_marc_minor_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "informal_statement": "Proposition 21: For (n, m) = (6, 3), restricting T_{W(6, 3)} to the five star pairs (i, 5) gives all full sign vectors on Fin 5 with 2 or 3 pluses, matching Tamura's non-matroidal acycloid C_0 (Handa 1993, Prop. 7.7) after reorienting coordinate 2 (1-based element 3).",
+      "lean_theorem": "SweepAcycloid.claim7_tamura_c0_band63",
+      "lean_statement_sha256": "4a76205418f973250eeffeb3988440db5c83dcc7223468d0e37ceb5b6221b283",
+      "nonvacuous_witness": "SweepAcycloid.claim7_tamura_c0_band63_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C16",
+      "is_main": true,
+      "informal_statement": "Theorem 22: For all n >= 4 and every linearly ordered commutative ring R with 0 < 1, W(n, 1) is realizable as the exact sweep permutation set of a point configuration in R^(n-1) and W(n, 2) is realizable in R^(n-2).",
+      "lean_theorem": "SweepAcycloid.claim8_realizable_m1_m2",
+      "lean_statement_sha256": "19217cf528caadcde00855ecd5aab9e53b4f9ec453e539c52be3776ac1d2a100",
+      "nonvacuous_witness": "SweepAcycloid.claim8_realizable_m1_m2_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "shipped_source_files": 14
+}

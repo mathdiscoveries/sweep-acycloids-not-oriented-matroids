@@ -9,7 +9,7 @@ public import SweepAcycloid.PermBase
 /-!
 # Oriented Matroid Minors and Non-Matroidality of `W(n, m)` (Claims 4 and 5)
 
-Proves `claim4_restriction_and_repaired_contraction_impl` and `claim5_not_oriented_matroid_impl`
+Proves `claim4_restriction_and_repaired_contraction` and `claim5_not_oriented_matroid`
 in pure core Lean 4 via the repaired restriction-contraction chain down to the constant-weight
 band `B(2k, k, k)` (`k = m - 1 ≥ 2`) and a direct `(V3)` contradiction.
 -/
@@ -327,7 +327,7 @@ private theorem parallelOM2_counterexample :
 
 /-- **Claim 4:** Oriented-matroid restriction and repaired contraction tope rules,
 together with the 2-element parallel counterexample to the unrepaired contraction rule. -/
-theorem claim4_restriction_and_repaired_contraction_impl :
+theorem claim4_restriction_and_repaired_contraction :
     (∀ (E F : Type) (L : (E → Sign) → Prop) (ι : F → E),
       IsOrientedMatroid L →
       IsOrientedMatroid (RestrictOM L ι) ∧
@@ -978,7 +978,7 @@ theorem star_restriction_eq_band (n m : Nat) (hm : 1 ≤ m) (h2m : 2 * m ≤ n) 
 
 /-- **Claim 5:** For every `n, m` with `3 ≤ m` and `2 * m ≤ n`, `T_{W(n, m)}` is not
 the tope set of any oriented matroid on `Pair n`. -/
-theorem claim5_not_oriented_matroid_impl (n m : Nat) (hm : 3 ≤ m) (h2m : 2 * m ≤ n) :
+theorem claim5_not_oriented_matroid (n m : Nat) (hm : 3 ≤ m) (h2m : 2 * m ≤ n) :
     ¬ ∃ L : (Pair n → Sign) → Prop,
       IsOrientedMatroid L ∧ ∀ T : Pair n → Sign, IsTope L T ↔ TopeSet (InWindow n m) T := by
   rintro ⟨L, hL, htopes⟩

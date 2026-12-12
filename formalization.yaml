@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Window Sweep Acycloids W(n, m) Answer Padrol–Philippe Question 7.21 in Every Rank r >= 4"
-  description: "Pure core Lean 4 (zero Mathlib imports) formalization answering Padrol–Philippe (Combinatorica 44, 2024) Question 7.21 in the negative in every VC-dimension rank r >= 4 via window sweep acycloids W(n, m). Alongside the counterexample family (for 3 <= m <= n/2, starting at W(6, 3) with 240 permutations and rank 4), the compared theorems establish exact cardinality and simple allowable/sweep-acycloid structure, the full shattered-forest characterization and VC dimension, failure of matroid augmentation, three independent non-matroidal obstructions (oriented-matroid minor contraction, a da Silva potential-sweep witness, and the Knauer–Marc excluded partial-cube minor Q_{n - 2m + 4}^{--}(n - 2m + 4) together with Tamura's C_0 match at W(6, 3)), and exact realizability for m <= 2 over every linearly ordered commutative ring with 0 < 1. Main results: 14 of 14 in Lean (100%) · Abstract claims: 14 of 14 in Lean (100%) · 2 supporting lemmas (16 of 16 numbered claims compared in Challenge.lean, 72 of 72 verified declarations in Verify.lean; zero sorry, zero native_decide, standard axioms only). Uses the tope reading of Padrol–Philippe Definition 7.13(i) (extension to all covectors cited from Section 7.4 and Lemma 7.17). Rank 3 remains open. Companion page: https://mathdiscoveries.org/results/sweep-acycloids-not-oriented-matroids."
+  description: "Pure core Lean 4 (zero Mathlib imports; zero sorry, zero native_decide, and standard axioms only in the proved implementation library, while the Palomar specification interface holds 16 Comparator placeholders) formalization answering Padrol–Philippe (Combinatorica 44, 2024) Question 7.21 in the negative in every VC-dimension rank r >= 4 via window sweep acycloids W(n, m) for 3 <= m <= n/2 (starting at W(6, 3) with 240 permutations and rank 4). Across 16 compared theorems (14 of 14 main results, 14 of 14 abstract claims, and 2 supporting lemmas), the package proves exact cardinality, simple allowable/sweep-acycloid structure, shattered-forest characterization and VC dimension, failure of matroid augmentation, non-matroidality directly via oriented-matroid minor contraction, a da Silva potential-sweep witness and explicit Knauer–Marc Q_{n - 2m + 4}^{--}(n - 2m + 4) and Tamura C_0 sign-vector restrictions (additional obstructions under cited theorems of Padrol–Philippe, da Silva, Knauer–Marc, and Handa), and realizability for m <= 2 over every linearly ordered commutative ring with 0 < 1. Uses the tope reading of Definition 7.13(i); rank 3 remains open. https://mathdiscoveries.org/results/sweep-acycloids-not-oriented-matroids"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/sweep-acycloids-not-oriented-matroids"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint (Draft 3) stating and proving all 16 compared claims in writing. Main results: 14 of 14 in Lean (100%) · Abstract claims: 14 of 14 in Lean (100%) · 2 supporting lemmas = 16 of 16 numbered claims (100%) in pure core Lean 4 (zero Mathlib imports). Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+    note: "Companion preprint (version 3) stating and proving all 16 compared claims in writing. Main results: 14 of 14 in Lean (100%) · Abstract claims: 14 of 14 in Lean (100%) · 2 supporting lemmas = 16 of 16 numbered claims (100%) in pure core Lean 4 (zero Mathlib imports). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Sweeps, polytopes, oriented matroids, and allowable graphs of permutations"
     authors:
       - "Arnau Padrol"
@@ -38,7 +38,7 @@ sources:
       - "Folklore"
     type: folklore
     relationship: independently-proves
-    note: "Lemma 15(a)-(b) (claim4_restriction_and_repaired_contraction, closure of the covector axioms (V0)-(V3) under restriction and contraction), Lemma 16 (claim_exists_tope_fin, existence of a tope on a finite ground set), and Proposition 12 (claim_vc_m1, VC dimension n - 1 of T_{S_n}, the tope set of the braid / graphic K_n oriented matroid) independently prove standard textbook facts of oriented-matroid theory. The standard monograph reference (Björner et al., 1999) has not yet been read in full [to check] and is therefore not listed as a formalizes or independently-proves source."
+    note: "Lemma 15(a)-(b) (claim4_restriction_and_repaired_contraction, closure of the covector axioms (V0)-(V3) under restriction and contraction), Lemma 16 (claim_exists_tope_fin, existence of a tope on a finite ground set), and Proposition 12 (claim_vc_m1, VC dimension n - 1 of T_{S_n}, the tope set of the braid / graphic K_n oriented matroid) independently prove standard textbook facts of oriented-matroid theory."
   - title: "Geometric realizations using regular subdivisions: construction of many polytopes, sweep polytopes, s-permutahedra"
     authors:
       - "Eva Philippe"
@@ -64,19 +64,58 @@ sources:
     location: "https://doi.org/10.1007/s00454-019-00111-z"
     relationship: background
     note: "Discrete Comput. Geom. 63 (2020), 377-417 (arXiv:1701.05525v3). Defines the minimal excluded partial-cube minor family Q^- = {Q_n^{-*}, Q_n^{--}(m)} in Section 5 (p. 21), matching the explicit minor Q_N^{--}(N) proved inside T_{W(n, m)}. Read in full from arXiv v3."
+  - title: "A characterization of simplicial oriented geometries as groupoids with root systems"
+    authors:
+      - "Matthew Dyer"
+      - "Weijia Wang"
+    id: "https://arxiv.org/abs/1910.06665"
+    type: paper
+    location: "arXiv:1910.06665 (2019)"
+    relationship: background
+    note: "Abstract read only; full text not read. Translates Handa's characterization of oriented matroids among acycloids into groupoids with root systems; does not treat sweep acycloids."
+  - title: "Sweeping and shelling sequences of point sets"
+    authors:
+      - "Jan Kynčl"
+      - "Jan Soukup"
+    id: "https://arxiv.org/abs/2612.07909"
+    type: paper
+    location: "arXiv:2612.07909 (2026)"
+    relationship: background
+    note: "Full text searched in prior-work log. Studies sweeping and shelling sequences of planar point sets; does not treat acycloids or Padrol-Philippe Question 7.21."
   - title: "Axioms for maximal vectors of an oriented matroid: a combinatorial characterization of the regions determined by an arrangement of pseudohyperplanes"
     authors:
-      - "Ilda P. F. da Silva"
-    id: "doi:10.1016/0195-6698(95)90052-7"
+      - "I. P. F. da Silva"
+    id: "https://doi.org/10.1016/0195-6698(95)90052-7"
     type: paper
-    location: "https://doi.org/10.1016/0195-6698(95)90052-7"
+    location: "European Journal of Combinatorics 16 (1995), 125-145"
     relationship: background
-    note: "European J. Combin. 16 (1995), 125-145 (zbMATH 0824.52018). Background reference for the potential-sweep characterization of oriented-matroid tope sets motivating claim6_dasilva_potential_not_sweep, used only as collected in Padrol and Philippe (2024, Corollary 7.20) [unread; to check]."
+    note: "Full text not read (zbMATH Zbl 0824.52018). Source of the potential-sweep characterization of oriented-matroid tope sets used via Padrol and Philippe (2024), Corollary 7.20."
+  - title: "Antipodal graphs and oriented matroids"
+    authors:
+      - "K. Fukuda"
+      - "K. Handa"
+    id: "https://doi.org/10.1016/0012-365X(93)90159-Q"
+    type: paper
+    location: "Discrete Mathematics 111 (1993), 245-256"
+    relationship: background
+    note: "Full text not read (zbMATH Zbl 0782.05069). Characterizes rank-<=3 oriented-matroid tope graphs as antipodal planar partial cubes; cited as attributed in Handa (1993, Theorem 3.7, p. 245) for context on the open rank-3 case."
+  - title: "Oriented Matroids"
+    authors:
+      - "A. Björner"
+      - "M. Las Vergnas"
+      - "B. Sturmfels"
+      - "N. White"
+      - "G. M. Ziegler"
+    id: "https://doi.org/10.1017/CBO9780511586507"
+    type: book
+    location: "2nd ed., Encyclopedia of Mathematics and its Applications 46, Cambridge University Press (1999)"
+    relationship: background
+    note: "Full text not read (print monograph; bibliographic record checked only). Standard reference monograph for oriented-matroid theory; the standard oriented-matroid facts in Lemmas 15-16 and Proposition 12 are proved self-contained in pure core Lean 4."
 
 related_formalizations: []
 
 status:
-  scope: "Main results: 14 of 14 in Lean (100%) · Abstract claims: 14 of 14 in Lean (100%) · 2 supporting lemmas (Lemmas 15 and 16) = 16 of 16 numbered claims of the companion paper compared in Challenge.lean (72 of 72 verified declarations in Verify.lean, zero Mathlib imports, zero sorry, zero native_decide, standard axioms only). Answers Padrol–Philippe Question 7.21 in the negative in every VC-dimension rank r >= 4 via W(n, m) for 3 <= m <= n/2, characterizes all shattered sets, constructs an explicit Knauer–Marc minor Q_N^{--}(N), identifies W(6, 3) star restriction with Tamura's C_0, and proves realizability for m <= 2 over every linearly ordered commutative ring with 0 < 1. IsSweepAcycloid formalizes the tope reading of Padrol–Philippe Definition 7.13(i) (with extension to all covectors cited from Section 7.4 and Lemma 7.17). The rank-3 case remains open."
+  scope: "Main results: 14 of 14 in Lean (100%) · Abstract claims: 14 of 14 in Lean (100%) · 2 supporting lemmas (Lemmas 15 and 16) = 16 of 16 numbered claims of the companion paper compared in Challenge.lean (which intentionally holds 16 Palomar Comparator sorry placeholders). Separately, SweepAcycloid/Verify.lean explicitly queries 72 named implementation theorems, lemmas, and examples via #print axioms; Solution.lean and the audited implementation library have zero Mathlib imports, zero sorry, zero native_decide, and standard axioms only. Answers Padrol–Philippe Question 7.21 in the negative in every VC-dimension rank r >= 4 via W(n, m) for 3 <= m <= n/2, characterizes all shattered sets, constructs an explicit Knauer–Marc minor Q_N^{--}(N), identifies W(6, 3) star restriction with Tamura's C_0, and proves realizability for m <= 2 over every linearly ordered commutative ring with 0 < 1. IsSweepAcycloid formalizes the tope reading of Padrol–Philippe Definition 7.13(i) (with extension to all covectors cited from Section 7.4 and Lemma 7.17). The rank-3 case remains open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -84,31 +123,24 @@ status:
 automation:
   methods:
     - method: agent
-      models:
-        - "gemini-3.1-pro"
-        - "gpt-6.2-astra"
-        - "claude-fable-5-2"
-        - "gemini-4-neon"
-        - "claude-opus-5-5"
-        - "gemini-4-carbon"
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems built and directed by Tyler B. Hughes (statement-first pure-kernel Lean 4 formalization, blind cross-model back-translation and statement-fidelity audit, governed preprint and multi-draft cross-family blind refereeing)."
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel Lean 4 formalization with zero Mathlib dependencies, blind cross-model back-translation, blind statement-fidelity verification across all 16 claims, and multi-draft cross-family refereeing."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "None on the 16 compared Lean theorems (14 of 14 main results, 14 of 14 abstract claims, and 2 supporting lemmas): blind cross-family statement-fidelity review confirmed all 16 Lean theorems exact (8 Stage 3 theorems audited by the OpenAI blind Lean auditor and 8 Draft2Upgrades theorems audited by the Anthropic Draft 2 blind referee). Note on scope: IsSweepAcycloid formalizes the tope reading of Padrol–Philippe Definition 7.13(i) (the reading used in Padrol–Philippe's proof of Theorem 7.15), while extension of clause (i) from topes to all covectors (faces) is cited from Padrol–Philippe Section 7.4 and Lemma 7.17 rather than formalized. The rank-3 case of Question 7.21 remains open."
+  divergences: "None on the 16 compared Lean theorems (14 of 14 main results, 14 of 14 abstract claims, and 2 supporting lemmas): an automated statement-fidelity assessment recorded in SweepAcycloid/fidelity.json confirmed all 16 compared Lean theorems exact. Note on scope: IsSweepAcycloid formalizes the tope reading of Padrol–Philippe Definition 7.13(i) (the reading used in Padrol–Philippe's proof of Theorem 7.15), while extension of clause (i) from topes to all covectors (faces) is cited from Padrol–Philippe Section 7.4 and Lemma 7.17 rather than formalized. The rank-3 case of Question 7.21 remains open."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
-  notes: "All 72 public declarations in SweepAcycloid are checked via SweepAcycloid/Verify.lean (zero sorry, zero native_decide, standard axioms propext, Classical.choice, Quot.sound only), all 16 compared theorems match Challenge.lean via Lean 4.35 Comparator, and SweepAcycloid/Sanity.lean verifies 17 non-vacuity witnesses plus positive/negative definition tests. Mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+    - "AI review systems"
+  notes: "Beyond local Lean 4 kernel checking (all 72 public theorems, lemmas, and examples explicitly listed in SweepAcycloid/Verify.lean checked with zero sorry, zero native_decide, and standard axioms propext, Classical.choice, Quot.sound only in Solution.lean and the audited library, while Challenge.lean intentionally holds 16 Palomar Comparator sorry placeholders; local signature/statement checks recorded zero mismatches across all 16 compared theorems, and independent Palomar Comparator verification and automated editorial review are pending submission), an automated statement-fidelity assessment (documented in SweepAcycloid/fidelity.json) examined all 16 compared theorem statements, all 55 definitions, all hypothesis-satisfiability witnesses and positive/negative definition tests in SweepAcycloid/Sanity.lean (noting that claim4_restriction_and_repaired_contraction_nonvacuous is an outer-binder placeholder only because Lemma 15 has zero leading outer binders, so it does not witness the inner universally quantified hypotheses inside the conjunction), and all domain guards and indexing conventions by mapping and comparing each formal Lean statement against its verbatim informal mathematical source statement. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SweepAcycloid"
@@ -132,7 +164,7 @@ alignment:
     - name: "claim_shattered_not_matroid"
       informal: "Theorem 13: For all 3 <= m and 2m <= n, the shattered complex of T_{W(n, m)} fails matroid augmentation (I3) via explicit shattered star A of size n - m and shattered tree B of size n - m + 1."
     - name: "claim4_restriction_and_repaired_contraction"
-      informal: "Lemma 15: Oriented-matroid restriction and repaired contraction tope rules (requiring nonempty two-extension set S), together with the 2-element parallel oriented matroid {00, ++, --} showing the unrepaired non-loop hypothesis fails."
+      informal: "Lemma 15: Unconditional oriented-matroid covector minor closure under restriction and contraction; under full-support topes (together with tope existence for restriction, and a common vector admitting both signed extensions as topes for contraction), the corresponding restriction and repaired contraction tope equivalences; together with the 2-element parallel oriented matroid {00, ++, --} showing the unrepaired non-loop hypothesis fails."
     - name: "claim_exists_tope_fin"
       informal: "Lemma 16: Every oriented matroid on a finite ground set Fin k possesses at least one tope."
     - name: "claim5_not_oriented_matroid"
@@ -146,4 +178,4 @@ alignment:
     - name: "claim8_realizable_m1_m2"
       informal: "Theorem 22: For all n >= 4 and every linearly ordered commutative ring R with 0 < 1, W(n, 1) is realizable as the exact sweep permutation set of a point configuration in R^(n-1) and W(n, 2) is realizable in R^(n-2)."
 
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Arnau Padrol, Folklore, Eva Philippe, and Keiichi Handa and cited authors in sources."
+acknowledgements: "Built on Lean 4 (zero Mathlib imports); mathematical background and prior work credited in sources."

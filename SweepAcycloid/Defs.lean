@@ -7,7 +7,7 @@ module
 /-!
 # Core Definitions for `SweepAcycloid`
 
-Byte-for-byte identical definitions to `SweepAcycloid.Spec` so the Lean 4 kernel `Expr`
+Byte-for-byte identical definitions to `Challenge.lean` so the Lean 4 kernel `Expr`
 Comparator verifies exact definitional identity across every transitive constant.
 -/
 

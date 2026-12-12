@@ -4,7 +4,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Solution
+public import SweepAcycloid
 
 /-!
 # Axiom Verification for `SweepAcycloid`

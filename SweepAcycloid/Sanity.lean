@@ -7,12 +7,12 @@ module
 public import Solution
 
 /-!
-# Non-Vacuity Witnesses and Definition Sanity Tests for `SweepAcycloid`
+# Hypothesis-Satisfiability Witnesses and Definition Sanity Tests for `SweepAcycloid`
 
-1. Kernel-checked non-vacuity witnesses matching the exact non-vacuity proposition of every
-   quantified theorem in `SweepAcycloid.Spec`.
+1. Kernel-checked hypothesis-satisfiability witnesses matching the exact hypothesis-satisfiability proposition of every
+   quantified theorem in `Challenge` (with an outer-binder placeholder for the zero-leading-binder conjunction Lemma 15).
 2. Concrete affirmative and negative definition tests covering every definition, structure,
-   and inductive on the Trusted Definition Surface of `SweepAcycloid.Spec`.
+   and inductive on the Trusted Definition Surface of `Challenge`.
 -/
 
 @[expose] public section
@@ -43,7 +43,7 @@ def intRing : LinearOrderedCommRing Int where
   add_lt_add_left := fun _ _ c h => Int.add_lt_add_left h c
   mul_pos := fun _ _ ha hb => Int.mul_pos ha hb
 
-/-! ### Part 1: Non-Vacuity Witnesses for All Quantified Spec Theorems -/
+/-! ### Part 1: Hypothesis-Satisfiability Witnesses for Quantified Spec Theorems -/
 
 theorem claim1_reversal_and_bijection_nonvacuous :
     ∃ (n : Nat), ∃ (m : Nat), ∃ (w : Nat), ∃ (k : Nat),
@@ -59,6 +59,9 @@ theorem claim3_vc_dimension_eq_nonvacuous :
       ∃ (_hn : 4 ≤ n), ∃ (_hm : 2 ≤ m), ∃ (_h2m : 2 * m ≤ n), ∃ (_hd : d + 2 = n), True :=
   ⟨6, 3, 4, by omega, by omega, by omega, by omega, trivial⟩
 
+-- Outer-binder placeholder only: `claim4_restriction_and_repaired_contraction` has zero leading
+-- outer binders, so this `True` check does not witness the inner universally quantified hypotheses
+-- (full-support topes, tope existence, or common two-extension vector) inside the conjunction.
 theorem claim4_restriction_and_repaired_contraction_nonvacuous :
     (fun _ : Sign => True) Sign.pos :=
   trivial
@@ -448,7 +451,7 @@ theorem sanity_sumFinR_pos : sumFinR intRing 2 (fun _ => (3 : Int)) = 6 := rfl
 
 theorem sanity_sumFinR_neg : sumFinR intRing 2 (fun _ => (3 : Int)) ≠ 5 := by decide
 
-/-! ### Part 3: Draft 2 Upgrade Non-Vacuity Witnesses and Definition Sanity Tests -/
+/-! ### Part 3: Draft 2 Upgrade Hypothesis-Satisfiability Witnesses and Definition Sanity Tests -/
 
 theorem claim_window_cardinality_nonvacuous :
     ∃ (n m w k : Nat), ∃ (_hm : 1 ≤ m), ∃ (_h2m : 2 * m ≤ n),
@@ -486,5 +489,183 @@ theorem claim_knauer_marc_minor_nonvacuous :
 theorem claim_exists_tope_fin_nonvacuous :
     ∃ (k : Nat), ∃ (L : (Fin k → Sign) → Prop), ∃ (_hL : IsOrientedMatroid L), True :=
   ⟨2, parallelOM2, claim4_restriction_and_repaired_contraction.2.2.1, trivial⟩
+
+-- 37. fact
+theorem sanity_fact_pos : fact 5 = 120 := rfl
+
+theorem sanity_fact_neg : fact 5 ≠ 100 := by decide
+
+-- 38. ParallelIn
+theorem sanity_parallelIn_pos :
+    ParallelIn (TopeSet (InWindow 4 1))
+      ⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩
+      ⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ :=
+  Or.inl fun _ _ => rfl
+
+theorem sanity_parallelIn_neg :
+    ¬ ParallelIn (TopeSet (InWindow 4 1))
+      ⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩
+      ⟨⟨0, by decide⟩, ⟨2, by decide⟩, by decide⟩ := by
+  intro h
+  have heq := (claim_simple_allowable_graph_and_sweep_acycloid 4 1 (by omega) (by omega) (by omega)).2.1.2.2 _ _ h
+  have hv := congrArg (fun p : Pair 4 => p.snd.val) heq
+  dsimp at hv
+  omega
+
+-- 39. IsAcycloid
+theorem sanity_isAcycloid_pos : IsAcycloid (TopeSet (InWindow 4 1)) :=
+  (claim_simple_allowable_graph_and_sweep_acycloid 4 1 (by omega) (by omega) (by omega)).2.1.1
+
+theorem sanity_isAcycloid_neg : ¬ IsAcycloid (fun _ : Fin 1 → Sign => False) :=
+  fun h => h.1.elim fun _ hx => hx
+
+-- 40. IsSimpleAcycloid
+theorem sanity_isSimpleAcycloid_pos : IsSimpleAcycloid (TopeSet (InWindow 4 1)) :=
+  (claim_simple_allowable_graph_and_sweep_acycloid 4 1 (by omega) (by omega) (by omega)).2.1
+
+theorem sanity_isSimpleAcycloid_neg : ¬ IsSimpleAcycloid (fun _ : Fin 1 → Sign => False) :=
+  fun h => h.1.1.elim fun _ hx => hx
+
+-- 41. OrthTriplePPM
+theorem sanity_orthTriplePPM_pos : OrthTriplePPM Sign.pos Sign.pos Sign.pos :=
+  Or.inr ⟨Or.inl rfl, Or.inr (Or.inr rfl)⟩
+
+theorem sanity_orthTriplePPM_neg : ¬ OrthTriplePPM Sign.pos Sign.pos Sign.neg := by
+  rintro (⟨h, _, _⟩ | ⟨_, h | h | h⟩) <;> cases h
+
+-- 42. unorderedPair
+theorem sanity_unorderedPair_pos :
+    (unorderedPair (⟨2, by decide⟩ : Fin 3) ⟨0, by decide⟩ (by decide)).fst = ⟨0, by decide⟩ := rfl
+
+theorem sanity_unorderedPair_neg :
+    (unorderedPair (⟨2, by decide⟩ : Fin 3) ⟨0, by decide⟩ (by decide)).fst ≠ ⟨2, by decide⟩ := by
+  decide
+
+-- 43. IsSweepAcycloid
+theorem sanity_isSweepAcycloid_pos : IsSweepAcycloid (TopeSet (InWindow 4 1)) :=
+  (claim_simple_allowable_graph_and_sweep_acycloid 4 1 (by omega) (by omega) (by omega)).2.2
+
+theorem sanity_isSweepAcycloid_neg : ¬ IsSweepAcycloid (fun _ : Pair 4 → Sign => False) :=
+  fun h => h.1.1.elim fun _ hx => hx
+
+-- 44. AdjSwapFlips
+theorem sanity_adjSwapFlips_pos :
+    ∃ σ μ : Perm 4, AdjSwapFlips σ μ ⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ := by
+  rcases (claim2_isometric_simple_sweep_acycloid 4 1 (by omega) (by omega) (by omega)).2.2.1
+      ⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ with ⟨σ, μ, _, _, hadj, hdiff, hsame⟩
+  exact ⟨σ, μ, hadj, hdiff, hsame⟩
+
+theorem sanity_adjSwapFlips_neg :
+    ¬ AdjSwapFlips (Perm.id 3) (Perm.id 3) ⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ :=
+  fun h => h.2.1 rfl
+
+-- 45. SimpleAllowableSeq
+theorem sanity_simpleAllowableSeq_pos :
+    SimpleAllowableSeq (InWindow 4 1) (fun _ => False) (Perm.id 4) (Perm.id 4) := by
+  apply SimpleAllowableSeq.nil
+  intro x hx
+  have hx3 : x = ⟨3, by decide⟩ := Fin.ext (by dsimp; omega)
+  subst hx3; dsimp [Perm.id]; omega
+
+theorem sanity_simpleAllowableSeq_neg :
+    ¬ ∃ used : Pair 3 → Prop,
+      SimpleAllowableSeq (fun _ : Perm 3 => False) used (Perm.id 3) (Perm.id 3) := by
+  rintro ⟨used, h⟩
+  cases h with
+  | nil hs => exact hs
+  | cons hs _ _ _ => exact hs
+
+-- 46. IsSimpleAllowableGraph
+theorem sanity_isSimpleAllowableGraph_pos : IsSimpleAllowableGraph (InWindow 4 1) :=
+  (claim_simple_allowable_graph_and_sweep_acycloid 4 1 (by omega) (by omega) (by omega)).1
+
+theorem sanity_isSimpleAllowableGraph_neg : ¬ IsSimpleAllowableGraph (fun _ : Perm 3 => False) :=
+  fun h => h.1.elim fun _ hs => hs
+
+-- 47. existsFinBool
+theorem sanity_existsFinBool_pos : existsFinBool 2 (fun i => i.val == 1) = true := rfl
+
+theorem sanity_existsFinBool_neg : existsFinBool 2 (fun _ => false) ≠ true := by decide
+
+-- 48. graphAdjBool
+theorem sanity_graphAdjBool_pos :
+    graphAdjBool (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      ⟨0, by decide⟩ ⟨1, by decide⟩ = true := rfl
+
+theorem sanity_graphAdjBool_neg :
+    graphAdjBool (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      ⟨0, by decide⟩ ⟨2, by decide⟩ ≠ true := by decide
+
+-- 49. graphReachSteps
+theorem sanity_graphReachSteps_pos :
+    graphReachSteps (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      1 ⟨0, by decide⟩ ⟨1, by decide⟩ = true := rfl
+
+theorem sanity_graphReachSteps_neg :
+    graphReachSteps (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      1 ⟨0, by decide⟩ ⟨2, by decide⟩ ≠ true := by decide
+
+-- 50. compSize
+theorem sanity_compSize_pos :
+    compSize (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      ⟨0, by decide⟩ = 2 := rfl
+
+theorem sanity_compSize_neg :
+    compSize (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      ⟨2, by decide⟩ ≠ 2 := by decide
+
+-- 51. GraphPathAvoid
+theorem sanity_graphPathAvoid_pos :
+    GraphPathAvoid (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨0, by decide⟩ :=
+  GraphPathAvoid.refl _
+
+theorem sanity_graphPathAvoid_neg :
+    ¬ GraphPathAvoid (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ := by
+  intro h
+  cases h with
+  | step r hne _ _ =>
+    exact hne (Fin.ext (by have := r.isLt; dsimp; omega))
+
+-- 52. IsForest
+theorem sanity_isForest_pos :
+    IsForest (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3)) := by
+  intro r h
+  have hr : r = ⟨0, by decide⟩ := Fin.ext (by have := r.isLt; dsimp; omega)
+  subst hr
+  cases h with
+  | step r' hne _ _ =>
+    exact hne (Fin.ext (by have := r'.isLt; dsimp; omega))
+
+theorem sanity_isForest_neg :
+    ¬ IsForest (fun _ : Fin 2 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3)) :=
+  fun hf =>
+    hf ⟨0, by decide⟩
+      (GraphPathAvoid.step ⟨1, by decide⟩ (by decide) (Or.inl ⟨rfl, rfl⟩) (GraphPathAvoid.refl _))
+
+-- 53. appendPair
+theorem sanity_appendPair_pos :
+    appendPair (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      ⟨⟨1, by decide⟩, ⟨2, by decide⟩, by decide⟩ ⟨1, by decide⟩ =
+      ⟨⟨1, by decide⟩, ⟨2, by decide⟩, by decide⟩ := rfl
+
+theorem sanity_appendPair_neg :
+    appendPair (fun _ : Fin 1 => (⟨⟨0, by decide⟩, ⟨1, by decide⟩, by decide⟩ : Pair 3))
+      ⟨⟨1, by decide⟩, ⟨2, by decide⟩, by decide⟩ ⟨0, by decide⟩ ≠
+      ⟨⟨1, by decide⟩, ⟨2, by decide⟩, by decide⟩ := by
+  intro h
+  have hv := congrArg (fun p : Pair 3 => p.fst.val) h
+  dsimp [appendPair] at hv
+  omega
+
+-- 54. IsKnauerMarcQmm
+theorem sanity_isKnauerMarcQmm_pos :
+    IsKnauerMarcQmm 4 (fun i : Fin 4 => if i.val < 2 then Sign.pos else Sign.neg) := by
+  refine ⟨fun i => by by_cases h : i.val < 2 <;> simp [h], by decide, by decide⟩
+
+theorem sanity_isKnauerMarcQmm_neg :
+    ¬ IsKnauerMarcQmm 4 (fun _ : Fin 4 => Sign.pos) :=
+  fun ⟨_, _, hle⟩ => by revert hle; decide
 
 end SweepAcycloid

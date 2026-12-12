@@ -9,7 +9,7 @@ public import SweepAcycloid.PermBase
 /-!
 # Point-Configuration Realizability for `m = 1` and `m = 2` (Claim 8)
 
-Proves `claim8_realizable_m1_m2_impl` in pure core Lean 4 over every linearly ordered
+Proves `claim8_realizable_m1_m2` in pure core Lean 4 over every linearly ordered
 commutative ring `R` with `0 < 1` (encompassing `ℤ`, `ℚ`, and `ℝ`):
 - `m = 1`: standard simplex vertices `0, e_1, ..., e_{n-1}` in `R^(n-1)`.
 - `m = 2`: scaled simplex `0, (n - 1) e_1, ..., (n - 1) e_{n-2}` together with the
@@ -890,7 +890,7 @@ private theorem realizable_m2 (n d2 : Nat) (hn : 4 ≤ n) (hd2 : d2 + 2 = n)
 /-- **Claim 8:** For every `n ≥ 4` and every linearly ordered commutative ring `R` with `0 < 1`,
 both `W(n, 1)` (in `R^(n-1)`) and `W(n, 2)` (in `R^(n-2)`) are realizable as exact sweep
 permutation sets of point configurations. -/
-theorem claim8_realizable_m1_m2_impl (n d1 d2 : Nat)
+theorem claim8_realizable_m1_m2 (n d1 d2 : Nat)
     (hn : 4 ≤ n) (hd1 : d1 + 1 = n) (hd2 : d2 + 2 = n)
     (R : Type) (ord : LinearOrderedCommRing R) :
     (∃ P : Fin n → Fin d1 → R,
