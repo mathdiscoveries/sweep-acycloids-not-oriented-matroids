@@ -162,7 +162,7 @@ alignment:
     - name: "claim_vc_m1"
       informal: "Proposition 12: For all n >= 2, the VC dimension of T_{W(n, 1)} = T_{S_n} equals n - 1."
     - name: "claim_shattered_not_matroid"
-      informal: "Theorem 13: For all 3 <= m and 2m <= n, the shattered complex of T_{W(n, m)} fails matroid augmentation (I3) via explicit shattered star A of size n - m and shattered tree B of size n - m + 1."
+      informal: "Theorem 13: For all 3 <= m and 2m <= n, with a = n - m and b = a + 1, there exist injective shattered families A of size a and B of size b such that A u {e} is not shattered for every e in B \\ A, so the shattered complex of T_{W(n, m)} fails matroid augmentation (I3) (proved internally via a shattered star A and shattered tree B)."
     - name: "claim4_restriction_and_repaired_contraction"
       informal: "Lemma 15: Unconditional oriented-matroid covector minor closure under restriction and contraction; under full-support topes (together with tope existence for restriction, and a common vector admitting both signed extensions as topes for contraction), the corresponding restriction and repaired contraction tope equivalences; together with the 2-element parallel oriented matroid {00, ++, --} showing the unrepaired non-loop hypothesis fails."
     - name: "claim_exists_tope_fin"

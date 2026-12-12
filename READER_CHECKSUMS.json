@@ -34,7 +34,7 @@
       "path": "SweepAcycloid/fidelity.json",
       "source_sha256": "5c8f2ed2af7e994b21c36c139c537a8a230faff38ff03a1f9480572ddd547e2f",
       "source_lines": 208,
-      "reader_sha256": "af9ba178661ee7b7419099c5d1bc2fee380cf09cc586a9e81abdd146a689a04c",
+      "reader_sha256": "3a7d54ac917b3d7384eac8a94e89065b3b09b7f334e02de5cc45869c289b7980",
       "reader_lines": 171,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
@@ -48,9 +48,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "cff28f6359cbae1dbe301dd1b39c32a0823234ac2e33413420ed74f504cce9ec",
+      "source_sha256": "e1394a8a95014cd0a098dfcc25c55ec75b223372cb115befd0e8a87eeae4eef0",
       "source_lines": 184,
-      "reader_sha256": "9add6f35efe3b4da268f2a64fba972ba4c2825cb8796ba6349c50e9d34ce831e",
+      "reader_sha256": "c4ab2a61651fb696956492624da8618be93490a485d3bba549f6529ed5817d04",
       "reader_lines": 181,
       "summary": "standalone reader metadata export"
     }

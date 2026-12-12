@@ -89,7 +89,7 @@
     {
       "claim_id": "C09",
       "is_main": true,
-      "informal_statement": "Theorem 13: For all 3 <= m and 2m <= n, the shattered complex of T_{W(n, m)} fails matroid augmentation (I3) via explicit shattered star A of size n - m and shattered tree B of size n - m + 1.",
+      "informal_statement": "Theorem 13: For all 3 <= m and 2m <= n, with a = n - m and b = a + 1, there exist injective shattered families A of size a and B of size b such that A u {e} is not shattered for every e in B \\ A, so the shattered complex of T_{W(n, m)} fails matroid augmentation (I3) (proved internally via a shattered star A and shattered tree B).",
       "lean_theorem": "SweepAcycloid.claim_shattered_not_matroid",
       "lean_statement_sha256": "d5415dce1e77b23028437f03ba9852e7ad29c68e68837aa5d5261cfc571b8749",
       "nonvacuous_witness": "SweepAcycloid.claim_shattered_not_matroid_nonvacuous",
