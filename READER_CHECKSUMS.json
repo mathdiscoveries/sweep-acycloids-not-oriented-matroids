@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "c92ec7db397c144ea00ab55274a39192dd0be15ea06eb4e93a634092ff73b6dd",
+      "source_sha256": "e97e25f9770af48165504178bcb2ad76f09e48e7eac0cd3a113751ac96e7bcf5",
       "source_lines": 60,
-      "reader_sha256": "e391d46f297b4ed35bd55807a60f2f15901e53261b4c14d6caa56572da4222bc",
+      "reader_sha256": "88cb5ea37d05c2a8d37bbc8e9a8fce3e67beb2d433d2efa46eb84ef7b039a1c1",
       "reader_lines": 62,
       "summary": "reader checksum note added"
     },
@@ -287,9 +287,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "b73216a6f87ec7f74d1d8bf69ef6e33ee16eedd046f930e7eb73b72aaf00b7b7",
+      "source_sha256": "2bd9d5b1c5f6ad50fb5b65c10b2ac85ff3625a6dc4cfb0e3774adf4781af7b4b",
       "source_lines": 185,
-      "reader_sha256": "73f64193a1bbe892efe3cb9b9fa159ef0d8fe7f3ee49b29dadd5244331d28434",
+      "reader_sha256": "a13690a5bbf421c06c69b044dbc8597b115d81f3f35a9c426f7c4a6effcd84ce",
       "reader_lines": 181,
       "summary": "standalone reader metadata export"
     }
