@@ -10,16 +10,36 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 16,
+    "total_claims": 19,
     "exact_lean_claims": 16,
-    "lean_coverage_pct": 100.0,
+    "lean_coverage_pct": 84.2,
     "counts_by_fidelity": {
       "exact": 16,
       "weaker": 0,
       "different": 0,
-      "unformalized": 0
+      "unformalized": 3
     },
-    "errors": []
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "covector_extension",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "IsSweepAcycloid checks OrthTriplePPM only for members of the given tope family. Extending this to every face requires a construction of the acycloid covectors from those topes and a proof that orthogonality passes to every such covector. Challenge.lean cites Padrol–Philippe Section 7.4 and Lemma 7.17 for this step. The supplied core Lean specification contains neither that construction nor the transfer theorem."
+      },
+      {
+        "claim_id": "vc_profiles",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "The shattered-family theorem tests one indexed family at a time. The profiles for n = 6 and 7 require counting each unordered subset of the 15 or 21 pairs exactly once at each size. The packet has no verified subset count or certificate summing the forest and component test over those subsets. In particular the dimension bound alone does not give the 455 shattered four-sets among 1365 for W(6,3)."
+      },
+      {
+        "claim_id": "sweep_counts",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "IsSweep and IsPotentialSweep test individual block labelings. Counting distinct ordered partitions requires identifying equivalent labelings, proving complete coverage and counting the qualifying partitions by shape for all three windows. The packet supplies no such count and no certified tally of the 273,960 failures of V3 among 7,011,560 triples. The single da Silva witness and the general non-matroidality theorem do not determine those totals."
+      }
+    ]
   },
   "target": "SweepAcycloid",
   "spec_file": "Challenge.lean",
@@ -1018,7 +1038,6 @@
   },
   "declarations_verified": 72,
   "axioms_stdout_sha256": "ce0e8b4f068e7636f6b0d3fc82444dfc813aa074a54663184043cccdb2f3b489",
-  "axioms_out": "SweepAcycloid/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3153,5 +3172,6 @@
         "statement": "SweepAcycloid.reorientAt2 (fun (x : Fin 5) => SweepAcycloid.Sign.pos) ⟨2, SweepAcycloid.sanity_reorientAt2_pos._proof_1⟩ ≠ SweepAcycloid.Sign.pos"
       }
     ]
-  }
+  },
+  "axioms_out": "SweepAcycloid/axioms.out"
 }
