@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "w63_minor_and_cut",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w73_contraction_and_qmm5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "window_cardinality_and_reversal_n4_to_n8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bfs_geodesic_all_words_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sweeps_potential_sweeps_and_dasilva_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shattered_cayley_n6_n7_and_i3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tamura_c0_reorientation_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "realizability_n4_to_n7_m1_m2",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "qmm63_count": {
+      "auxiliary": false,
+      "key": "qmm63_count",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "star63_count": {
+      "auxiliary": false,
+      "key": "star63_count",
+      "note": "",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "star73_count": {
+      "auxiliary": false,
+      "key": "star73_count",
+      "note": "",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "w63_words": {
+      "auxiliary": false,
+      "key": "w63_words",
+      "note": "",
+      "ratio": null,
+      "raw": "240",
+      "tex": "240",
+      "word": "two hundred forty"
+    }
+  }
+}
