@@ -54,6 +54,8 @@ lake comparator --config comparator.json
 - **I. P. F. da Silva**, *"Axioms for maximal vectors of an oriented matroid: a combinatorial characterization of the regions determined by an arrangement of pseudohyperplanes"* (`https://doi.org/10.1016/0195-6698(95)90052-7`, *European J. Combin.* 16, 1995, 125–145) — Full text not read (zbMATH Zbl 0824.52018). Source of the potential-sweep characterization of oriented-matroid tope sets used via Padrol and Philippe (2024), Corollary 7.20.
 - **K. Fukuda and K. Handa**, *"Antipodal graphs and oriented matroids"* (`https://doi.org/10.1016/0012-365X(93)90159-Q`, *Discrete Math.* 111, 1993, 245–256) — Full text not read (zbMATH Zbl 0782.05069). Characterizes rank-$\le 3$ oriented-matroid tope graphs as antipodal planar partial cubes; cited as attributed in Handa (1993, Theorem 3.7, p. 245) for context on the open rank-3 case.
 - **A. Björner, M. Las Vergnas, B. Sturmfels, N. White, and G. M. Ziegler**, *"Oriented Matroids"* (`https://doi.org/10.1017/CBO9780511586507`, 2nd ed., Cambridge University Press, 1999) — Full text not read (print monograph; bibliographic record checked only). Standard reference monograph for oriented-matroid theory; the standard oriented-matroid facts in Lemmas 15–16 and Proposition 12 are proved self-contained in pure core Lean 4.
+- Tilen Marc, "Fibers of oriented matroids, gated amalgams, and Coxeter groups" ([arXiv:2612.26393](https://arxiv.org/abs/2612.26393)).
+- **Eva Philippe**, *"Geometric realizations using regular subdivisions: construction of many polytopes, sweep polytopes, s-permutahedra"* ([doi:10.70675/a351859az0723z49a4zab6az34bdcb3accc9](https://doi.org/10.70675/a351859az0723z49a4zab6az34bdcb3accc9))
 
 ## Provenance and Review Status
 

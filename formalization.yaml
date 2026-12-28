@@ -111,6 +111,24 @@ sources:
     location: "2nd ed., Encyclopedia of Mathematics and its Applications 46, Cambridge University Press (1999)"
     relationship: background
     note: "Full text not read (print monograph; bibliographic record checked only). Standard reference monograph for oriented-matroid theory; the standard oriented-matroid facts in Lemmas 15-16 and Proposition 12 are proved self-contained in pure core Lean 4."
+  - title: "Fibers of oriented matroids, gated amalgams, and Coxeter groups"
+    authors:
+      - "Tilen Marc"
+    id: "arXiv:2612.26393"
+    type: paper
+    location: "https://arxiv.org/abs/2612.26393"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Geometric realizations using regular subdivisions: construction of many polytopes, sweep polytopes, s-permutahedra"
+    authors:
+      - "Eva Philippe"
+    id: "http://hdl.handle.net/2445/217199"
+    type: other
+    location: "http://hdl.handle.net/2445/217199"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "PhD thesis, Universitat de Barcelona and Sorbonne Université (2024). Records the same open problem as Question 3.7.21 (Section 3.7.4, pp. 125-127). Read in full from Universitat de Barcelona CC-BY-4.0 PDF. Published/alternate record: doi:10.70675/a351859az0723z49a4zab6az34bdcb3accc9."
 
 related_formalizations: []
 
