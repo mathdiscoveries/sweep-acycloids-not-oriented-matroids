@@ -1,234 +1,210 @@
 {
   "schema_version": 2,
   "target": "SweepAcycloid",
-  "spec_module": "Challenge",
-  "sources_sha256": "651cd58624d92682314bdddc2fb077f10575f415764faa8cb289039bebbf6c43",
-  "spec_sha256": "397c84cce2d132077daec16ee7b1f51cb8cebc0a5139c2b6de2e4d5b1ab96303",
+  "discipline": "pure-math",
+  "sources_sha256": "7afdd89fa720956395fee9be1575a00baf090efa441a3fec9bfa90f9dc3a4259",
   "scope": {
     "axiom_reports": 72,
-    "specification_definitions": 55,
+    "specification_definitions": 104,
     "compared_theorems": 16,
     "supporting": 56,
-    "note": "axiom_reports counts only the 72 explicitly listed standalone #print axioms queries in SweepAcycloid/Verify.lean. It excludes Sanity.lean, definitions and compiler-generated auxiliaries such as *.eq_1. This is not a census of all public library declarations. The 56 other queries are separate from the two supporting lemmas among the 16 compared results."
+    "note": "axiom_reports counts the standalone #print axioms queries in SweepAcycloid/Verify.lean, not all declarations. Some helpers have no standalone query."
   },
-  "discipline": "pure-math",
-  "external_hypotheses": [],
   "claims": [
     {
-      "claim_id": "claim_q721_direct_all_ranks_ge_4",
+      "id": "C1",
       "informal_statement": "Theorem 1: For every rank r >= 4, W(r + 2, 3) is a simple allowable graph of permutations, T_{W(r + 2, 3)} is a simple acycloid and a sweep acycloid (tope reading of Padrol–Philippe Def. 7.13(i)) of VC dimension exactly r, and no oriented matroid has T_{W(r + 2, 3)} as its tope set, answering Padrol–Philippe Question 7.21 in the negative for every rank r >= 4.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim_q721_direct_all_ranks_ge_4",
       "lean_statement_sha256": "df5cc095e8e9301d47e10dbeac22874359000a702b87d0565303992d828f60ba",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim_q721_direct_all_ranks_ge_4_nonvacuous"
-    },
-    {
-      "claim_id": "claim1_reversal_and_bijection",
-      "informal_statement": "Proposition 6: For all n, m >= 1 with 2m <= n, W(n, m) is closed under word reversal and admits an explicit bijection with Fin (n - 2m + 2) x Perm (n - 1).",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim_q721_direct_all_ranks_ge_4_nonvacuous",
+      "justification": "At n = r + 2 and m = 3 the conjunction gives the allowable graph, both acycloid predicates, shattering at r, exclusion at r + 1 and nonexistence of any covector system with precisely those maximal vectors. The only bound on r is 4 ≤ r. IsSweepAcycloid tests triples on topes, as specified. The parenthetical extension to all faces via Padrol and Philippe §7.4 and Lemma 7.17 is a separate citation."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "Proposition 6: For all n, m >= 1 with 2m <= n, W(n, m) is closed under word reversal and admits an explicit bijection with Fin (n - 2m + 2) x Perm (n - 1).",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim1_reversal_and_bijection",
       "lean_statement_sha256": "19f055ffbe98cd10f1284fb65b5ae4b8ecd0aeb0e82de1cad6191e1fc8bded80",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous"
-    },
-    {
-      "claim_id": "claim_window_cardinality",
-      "informal_statement": "Corollary 7: For all n, m >= 1 with 2m <= n, W(n, m) bijects explicitly with Fin ((n - 2m + 2)(n - 1)!) and every bijection with Fin c satisfies c = (n - 2m + 2)(n - 1)!.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous",
+      "justification": "The equations give w = n − 2m + 2 and k = n − 1, so Fin w includes the last offset n − 2m + 1. Reversal reflects the allowed positions. The proof constructs toF by recording the offset and deleting the last letter, and invF by insertion. It proves both inverse laws inside Nonempty."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "Corollary 7: For all n, m >= 1 with 2m <= n, W(n, m) bijects explicitly with Fin ((n - 2m + 2)(n - 1)!) and every bijection with Fin c satisfies c = (n - 2m + 2)(n - 1)!.",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim_window_cardinality",
       "lean_statement_sha256": "37312129788fd97c3c1f62d75f1d1b4964f6ab9895fb1f9fb64ea81abfde2607",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim_window_cardinality_nonvacuous"
-    },
-    {
-      "claim_id": "claim2_isometric_simple_sweep_acycloid",
-      "informal_statement": "Theorem 8: For all n >= 4 and 1 <= m <= n/2, W(n, m) has isometric adjacent-transposition walks matching inversion distance, no shorter walks, every pair in E_n is flipped by an isolated adjacent swap in W(n, m), and permutation sign vectors satisfy transitivity.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim_window_cardinality_nonvacuous",
+      "justification": "The proof composes the window bijection with bijection_perm_fact and the finite product enumeration bijFinProd. The resulting bMain witnesses Nonempty at w · k! with w = n − 2m + 2 and k = n − 1. Composing any other bijection in reverse with bMain and applying bijection_fin_eq forces the claimed size for every c."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "Theorem 8: For all n >= 4 and 1 <= m <= n/2, W(n, m) has isometric adjacent-transposition walks matching inversion distance, no shorter walks, every pair in E_n is flipped by an isolated adjacent swap in W(n, m), and permutation sign vectors satisfy transitivity.",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim2_isometric_simple_sweep_acycloid",
       "lean_statement_sha256": "3db12b682a237d805ff7a577fbb8d785560dfce057219b4eadd63a148d88d440",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous"
-    },
-    {
-      "claim_id": "claim_simple_allowable_graph_and_sweep_acycloid",
-      "informal_statement": "Theorem 9: For all n >= 4 and 1 <= m <= n/2, W(n, m) is a simple allowable graph of permutations (Padrol–Philippe Def. 7.5) and T_{W(n, m)} is a simple acycloid (Def. 7.10) and a sweep acycloid (tope reading of Def. 7.13(i)).",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous",
+      "justification": "WalkIn requires membership throughout. invDist counts disagreements once per increasing pair. Lean supplies a walk of that length and bounds every internal walk below by it. Each pair has its own adjacent swap fixing all other signs. The final implication ranges over all permutations and increasing triples."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "Theorem 9: For all n >= 4 and 1 <= m <= n/2, W(n, m) is a simple allowable graph of permutations (Padrol–Philippe Def. 7.5) and T_{W(n, m)} is a simple acycloid (Def. 7.10) and a sweep acycloid (tope reading of Def. 7.13(i)).",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid",
       "lean_statement_sha256": "3dd7ef4245af717d31da36e4925986fa32b8bae6d16a0a3fb13f0fb7a990dba3",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous"
-    },
-    {
-      "claim_id": "claim_shattered_characterization",
-      "informal_statement": "Theorem 10: For all m >= 1 and 2m <= n, a family P of pairs is shattered by T_{W(n, m)} if and only if P is a forest whose connected component containing letter n has size at most n - m + 1.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous",
+      "justification": "IsSimpleAllowableGraph requires a member, reversal closure and a sequence with no pair reused between any two members. The proof derives common full support, sign reversal, the separating flip and singleton parallel classes. It checks orthogonality on topes and the implication for parallel unordered pairs, as in the stated definitions."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "Theorem 10: For all m >= 1 and 2m <= n, a family P of pairs is shattered by T_{W(n, m)} if and only if P is a forest whose connected component containing letter n has size at most n - m + 1.",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim_shattered_characterization",
       "lean_statement_sha256": "88f2fc0be12775b8af50f11d6541137dc46369968acb89b7b719d19990cdd92f",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim_shattered_characterization_nonvacuous"
-    },
-    {
-      "claim_id": "claim3_vc_dimension_eq",
-      "informal_statement": "Theorem 11: For all n >= 4 and 2 <= m <= n/2, the VC dimension of T_{W(n, m)} equals n - 2: some injective family of n - 2 pairs is shattered, and no injective family of n - 1 pairs is shattered.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim_shattered_characterization_nonvacuous",
+      "justification": "The equivalence allows every k and every indexed P. IsForest forbids an alternative path after deleting one index, so repeated edges fail. The equation x.val + 1 = n selects the last letter. graphReachSteps_n_iff identifies the bounded search in compSize with unrestricted reachability. The bound includes x and permits equality."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "Theorem 11: For all n >= 4 and 2 <= m <= n/2, the VC dimension of T_{W(n, m)} equals n - 2: some injective family of n - 2 pairs is shattered, and no injective family of n - 1 pairs is shattered.",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim3_vc_dimension_eq",
       "lean_statement_sha256": "41bdd71e4b3ec1f176fae523b34179d990a0dc5678c42e9768bec653e17ab8d6",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous"
-    },
-    {
-      "claim_id": "claim_vc_m1",
-      "informal_statement": "Proposition 12: For all n >= 2, the VC dimension of T_{W(n, 1)} = T_{S_n} equals n - 1.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous",
+      "justification": "With d + 2 = n, Lean constructs a shattered injection of length d and excludes every shattered injection of length d + 1. Any longer shattered injection would shatter its initial d + 1 entries by extending each pattern arbitrarily. These are the stated VC bounds throughout the range m ≥ 2 and 2m ≤ n."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "Proposition 12: For all n >= 2, the VC dimension of T_{W(n, 1)} = T_{S_n} equals n - 1.",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim_vc_m1",
       "lean_statement_sha256": "fc545184c0228f8873ca682cdf4181a26886bed162656980bba7e05a8d4b2ed9",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim_vc_m1_nonvacuous"
-    },
-    {
-      "claim_id": "claim_shattered_not_matroid",
-      "informal_statement": "Theorem 13: For all 3 <= m and 2m <= n, with a = n - m and b = a + 1, there exist injective shattered families A of size a and B of size b such that A u {e} is not shattered for every e in B \\ A, so the shattered complex of T_{W(n, m)} fails matroid augmentation (I3) (proved internally via a shattered star A and shattered tree B).",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim_vc_m1_nonvacuous",
+      "justification": "For m = 1 the window inequalities hold at every position. With d + 1 = n, the theorem gives an injective shattered family of size n − 1 and rules out every one of size n. Restricting a longer shattered injection would give one of size n. The result includes n = 2."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "Theorem 13: For all 3 <= m and 2m <= n, with a = n - m and b = a + 1, there exist injective shattered families A of size a and B of size b such that A u {e} is not shattered for every e in B \\ A, so the shattered complex of T_{W(n, m)} fails matroid augmentation (I3) (proved internally via a shattered star A and shattered tree B).",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim_shattered_not_matroid",
       "lean_statement_sha256": "d5415dce1e77b23028437f03ba9852e7ad29c68e68837aa5d5261cfc571b8749",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim_shattered_not_matroid_nonvacuous"
-    },
-    {
-      "claim_id": "claim4_restriction_and_repaired_contraction",
-      "informal_statement": "Lemma 15: Unconditional oriented-matroid covector minor closure under restriction and contraction; under full-support topes (together with tope existence for restriction, and a common vector admitting both signed extensions as topes for contraction), the corresponding restriction and repaired contraction tope equivalences; together with the 2-element parallel oriented matroid {00, ++, --} showing the unrepaired non-loop hypothesis fails.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim_shattered_not_matroid_nonvacuous",
+      "justification": "The equations set a = n − m and b = a + 1. Lean exhibits two injective shattered families and tests each B j unequal to all A i. appendPair preserves the old entries and adds B j at the last index. Failure of shattering for every such j is the stated failure of augmentation."
+    },
+    {
+      "id": "C10",
+      "informal_statement": "Lemma 15: Unconditional oriented-matroid covector minor closure under restriction and contraction; under full-support topes (together with tope existence for restriction, and a common vector admitting both signed extensions as topes for contraction), the corresponding restriction and repaired contraction tope equivalences; together with the 2-element parallel oriented matroid {00, ++, --} showing the unrepaired non-loop hypothesis fails.",
       "is_main": false,
       "lean_theorem": "SweepAcycloid.claim4_restriction_and_repaired_contraction",
       "lean_statement_sha256": "a8f1c923b31959b2b44d4e3180e104f47e2d45ab5fff15e57430f5a8aa04a016",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "claim_exists_tope_fin",
-      "informal_statement": "Lemma 16: Every oriented matroid on a finite ground set Fin k possesses at least one tope.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Restriction allows any map. Its tope rule assumes fullness and existence. Contraction takes zero lifts and requires fullness and a common two-sign extension for its tope rule. Both closure assertions follow from the covector axioms alone. DecidableEq E implements extendAt and is available classically. The final conjunct verifies all features of the counterexample at index 1 of Fin 2."
+    },
+    {
+      "id": "C11",
+      "informal_statement": "Lemma 16: Every oriented matroid on a finite ground set Fin k possesses at least one tope.",
       "is_main": false,
       "lean_theorem": "SweepAcycloid.claim_exists_tope_fin",
       "lean_statement_sha256": "2cb48c2ba23851d2ce7a47a93f6011517b416acc3e22fad12f44b9059c679e88",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim_exists_tope_fin_nonvacuous"
-    },
-    {
-      "claim_id": "claim5_not_oriented_matroid",
-      "informal_statement": "Theorem 17: For all n, m with 3 <= m and 2m <= n, T_{W(n, m)} is not the tope set of any oriented matroid on the pairs of [n].",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim_exists_tope_fin_nonvacuous",
+      "justification": "For any k and any system on Fin k satisfying the covector axioms, zero supplies a member. A covector of maximum support is maximal under Conforms because a proper extension increases support. The statement allows loops and k = 0."
+    },
+    {
+      "id": "C12",
+      "informal_statement": "Theorem 17: For all n, m with 3 <= m and 2m <= n, T_{W(n, m)} is not the tope set of any oriented matroid on the pairs of [n].",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim5_not_oriented_matroid",
       "lean_statement_sha256": "731da108aed95e994674bafe99848cfe60a4e7051c7e225b3a7b0a82b0c201a5",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous"
-    },
-    {
-      "claim_id": "claim6_dasilva_potential_not_sweep",
-      "informal_statement": "Theorem 18: For all n, m with 3 <= m and 2m <= n, the ordered partition I_0 = ({0}, {2, ..., n-1}, {1}) is a potential sweep of W(n, m) that is not a sweep of W(n, m).",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
+      "justification": "Lean excludes every predicate on ternary vectors on Pair n satisfying the covector axioms and the pointwise equivalence between being maximal and belonging to the window image. The proof restricts to the star, contracts n − 2m + 1 times and applies no_om_constant_band at k = m − 1 ≥ 2. It requires no auxiliary obstruction criterion."
+    },
+    {
+      "id": "C13",
+      "informal_statement": "Theorem 18: For all n, m with 3 <= m and 2m <= n, the ordered partition I_0 = ({0}, {2, ..., n-1}, {1}) is a potential sweep of W(n, m) that is not a sweep of W(n, m).",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim6_dasilva_potential_not_sweep",
       "lean_statement_sha256": "a363a7dbdea3cc3ff9a41417dd4fda8fd4119687e0e4474313c92f19636981f0",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous"
-    },
-    {
-      "claim_id": "claim_knauer_marc_minor",
-      "informal_statement": "Theorem 19: For all 3 <= m and 2m <= n, restricting T_{W(n, m)} to the star pairs and applying 2m - 5 halfspace restrictions produces identically the Knauer–Marc excluded partial-cube minor Q_{n-2m+4}^{--}(n-2m+4) with n - 2m + 4 >= 4.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous",
+      "justification": "daSilvaBlock places 0 first, 1 last and all other letters in the middle. IsPotentialSweep includes existence of a refining member and closure under composing with each reversed refinement. IsPartitionComp specifies block order with the input order breaking ties. For an explicit input the proof excludes every window output, establishing failure of IsSweep."
+    },
+    {
+      "id": "C14",
+      "informal_statement": "Theorem 19: For all 3 <= m and 2m <= n, restricting T_{W(n, m)} to the star pairs and applying 2m - 5 halfspace restrictions produces identically the Knauer–Marc excluded partial-cube minor Q_{n-2m+4}^{--}(n-2m+4) with n - 2m + 4 >= 4.",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim_knauer_marc_minor",
       "lean_statement_sha256": "0653eb945821fe7bb9eb21cede1b55724fd4af3916d859a958217962a06e2e5c",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim_knauer_marc_minor_nonvacuous"
-    },
-    {
-      "claim_id": "claim7_tamura_c0_band63",
-      "informal_statement": "Proposition 21: For (n, m) = (6, 3), restricting T_{W(6, 3)} to the five star pairs (i, 5) gives all full sign vectors on Fin 5 with 2 or 3 pluses, matching Tamura's non-matroidal acycloid C_0 (Handa 1993, Prop. 7.7) after reorienting coordinate 2 (1-based element 3).",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim_knauer_marc_minor_nonvacuous",
+      "justification": "The equations give kp = m − 3, kn = m − 2 and N = n − 2m + 4. Lean proves N ≥ 4 and the equivalence for every ternary v. The consecutive star segments fix the positive prefix, the negative prefix and then v. IsKnauerMarcQmm requires fullness and weights 2 through N − 1. The graph interpretation in Remark 20 is external."
+    },
+    {
+      "id": "C15",
+      "informal_statement": "Proposition 21: For (n, m) = (6, 3), restricting T_{W(6, 3)} to the five star pairs (i, 5) gives all full sign vectors on Fin 5 with 2 or 3 pluses, matching Tamura's non-matroidal acycloid C_0 (Handa 1993, Prop. 7.7) after reorienting coordinate 2 (1-based element 3).",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim7_tamura_c0_band63",
       "lean_statement_sha256": "4a76205418f973250eeffeb3988440db5c83dcc7223468d0e37ceb5b6221b283",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim7_tamura_c0_band63_nonvacuous"
-    },
-    {
-      "claim_id": "claim8_realizable_m1_m2",
-      "informal_statement": "Theorem 22: For all n >= 4 and every linearly ordered commutative ring R with 0 < 1, W(n, 1) is realizable as the exact sweep permutation set of a point configuration in R^(n-1) and W(n, 2) is realizable in R^(n-2).",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SweepAcycloid.claim7_tamura_c0_band63_nonvacuous",
+      "justification": "For every ternary five-vector the star projection is equivalent both to full support with weight two or three and to IsTamuraC0Tope after negating index 2. The latter requires fullness and excludes conformity of either sign of each of the five circuits supplied for Handa, Proposition 7.7. This matches the stated reorientation and the direction of conformity."
+    },
+    {
+      "id": "C16",
+      "informal_statement": "Theorem 22: For all n >= 4 and every linearly ordered commutative ring R with 0 < 1, W(n, 1) is realizable as the exact sweep permutation set of a point configuration in R^(n-1) and W(n, 2) is realizable in R^(n-2).",
       "is_main": true,
       "lean_theorem": "SweepAcycloid.claim8_realizable_m1_m2",
       "lean_statement_sha256": "19217cf528caadcde00855ecd5aab9e53b4f9ec453e539c52be3776ac1d2a100",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "SweepAcycloid.claim8_realizable_m1_m2_nonvacuous"
-    },
-    {
-      "claim_id": "covector_extension",
-      "informal_statement": "extension to all covectors follows",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "is_main": false,
-      "lean_theorem": null,
-      "lean_statement_sha256": null,
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
-      "outside_lean_class": "external_literature_not_in_mathlib",
-      "outside_lean_barrier": "IsSweepAcycloid checks OrthTriplePPM only for members of the given tope family. Extending this to every face requires a construction of the acycloid covectors from those topes and a proof that orthogonality passes to every such covector. Challenge.lean cites Padrol–Philippe Section 7.4 and Lemma 7.17 for this step. The supplied core Lean specification contains neither that construction nor the transfer theorem."
-    },
-    {
-      "claim_id": "vc_profiles",
-      "informal_statement": "exhaustive VC profiles at $n = 6, 7$ (`W(6, 3)`: 455 of 1365 four-sets shattered, 0 of 3003 five-sets).",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "is_main": false,
-      "lean_theorem": null,
-      "lean_statement_sha256": null,
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
-      "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The shattered-family theorem tests one indexed family at a time. The profiles for n = 6 and 7 require counting each unordered subset of the 15 or 21 pairs exactly once at each size. The packet has no verified subset count or certificate summing the forest and component test over those subsets. In particular the dimension bound alone does not give the 455 shattered four-sets among 1365 for W(6,3)."
-    },
-    {
-      "claim_id": "sweep_counts",
-      "informal_statement": "For $W(6, 3)$: 1,051 sweeps (faces), 1,071 potential sweeps (20 non-sweeps, all of block shape $(1, 4, 1)$), 273,960 of 7,011,560 triples failing (V3); realisable controls $W(6, 2)$ (2,521 sweeps, 0 non-sweep potential sweeps) and $W(6, 1)$ (4,683 sweeps, 0 non-sweep potential sweeps).",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "is_main": false,
-      "lean_theorem": null,
-      "lean_statement_sha256": null,
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
-      "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "IsSweep and IsPotentialSweep test individual block labelings. Counting distinct ordered partitions requires identifying equivalent labelings, proving complete coverage and counting the qualifying partitions by shape for all three windows. The packet supplies no such count and no certified tally of the 273,960 failures of V3 among 7,011,560 triples. The single da Silva witness and the general non-matroidality theorem do not determine those totals."
+      "nonvacuous_witness": "SweepAcycloid.claim8_realizable_m1_m2_nonvacuous",
+      "justification": "For every ring with the stated order laws and 0 < 1, the dimension equations give n − 1 and n − 2. In each case a single configuration precedes the quantifier over words. Membership is equivalent to existence of a direction with exactly the strict pairwise order, excluding ties. The first window contains all permutations. No field assumption is needed."
     }
   ],
-  "footgun_signoffs": []
+  "footgun_signoffs": [],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": []
 }

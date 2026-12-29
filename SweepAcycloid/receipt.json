@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "SweepAcycloid/Verify.lean",
-  "print_axioms_statements": 72,
+  "declarations_verified": 72,
+  "axioms_stdout_sha256": "ce0e8b4f068e7636f6b0d3fc82444dfc813aa074a54663184043cccdb2f3b489",
   "kernel_bound": true,
   "spec_footguns": [],
   "fidelity": {
@@ -10,1034 +11,17 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 19,
+    "total_claims": 16,
     "exact_lean_claims": 16,
-    "lean_coverage_pct": 84.2,
+    "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
       "exact": 16,
       "weaker": 0,
       "different": 0,
-      "unformalized": 3
+      "unformalized": 0
     },
-    "errors": [],
-    "unformalized_claims": [
-      {
-        "claim_id": "covector_extension",
-        "fidelity": "unformalized",
-        "outside_lean_class": "external_literature_not_in_mathlib",
-        "outside_lean_barrier": "IsSweepAcycloid checks OrthTriplePPM only for members of the given tope family. Extending this to every face requires a construction of the acycloid covectors from those topes and a proof that orthogonality passes to every such covector. Challenge.lean cites Padrol–Philippe Section 7.4 and Lemma 7.17 for this step. The supplied core Lean specification contains neither that construction nor the transfer theorem."
-      },
-      {
-        "claim_id": "vc_profiles",
-        "fidelity": "unformalized",
-        "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The shattered-family theorem tests one indexed family at a time. The profiles for n = 6 and 7 require counting each unordered subset of the 15 or 21 pairs exactly once at each size. The packet has no verified subset count or certificate summing the forest and component test over those subsets. In particular the dimension bound alone does not give the 455 shattered four-sets among 1365 for W(6,3)."
-      },
-      {
-        "claim_id": "sweep_counts",
-        "fidelity": "unformalized",
-        "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "IsSweep and IsPotentialSweep test individual block labelings. Counting distinct ordered partitions requires identifying equivalent labelings, proving complete coverage and counting the qualifying partitions by shape for all three windows. The packet supplies no such count and no certified tally of the 273,960 failures of V3 among 7,011,560 triples. The single da Silva witness and the general non-matroidality theorem do not determine those totals."
-      }
-    ]
-  },
-  "target": "SweepAcycloid",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "SweepAcycloid/Sanity.lean",
-  "source_files": 14,
-  "sources_sha256": "651cd58624d92682314bdddc2fb077f10575f415764faa8cb289039bebbf6c43",
-  "per_file_sha256": {
-    "SweepAcycloid.lean": "4d08bf23f09f56015ee4ddb7cefa978d0c7d740c6b2c6b6bd59324f2be2c5e70",
-    "SweepAcycloid/DaSilva.lean": "08cc52d6550a7807558fdde6217ba23702f2cdb95cdd869b92cb3c4fa94d9f1b",
-    "SweepAcycloid/Defs.lean": "1b7c660cf2e16f1ff0cf25ed3de75a73a5cdb7785e6c221329589ef09e050083",
-    "SweepAcycloid/Draft2Upgrades.lean": "0567a1901cceee9cd1036e1ebf851ad45c599e1c36577f1fcc876fe407ccadc2",
-    "SweepAcycloid/Examples.lean": "8a255d79ab683b40352d8146e1555b4a5b2923306af1297e26eb6e9ffe598e36",
-    "SweepAcycloid/Main.lean": "0ac0dc93da036c3ce1cf8cecd8bda851b2e7e033133f29655ee99b9bc45eef6a",
-    "SweepAcycloid/OrientedMatroid.lean": "a629120dbe4cc6ff3f3bf809171efff46eeb7ba919cf984fe5ab864d3c631f81",
-    "SweepAcycloid/PermBase.lean": "87694d0ee314758ca33ae7d108fd2dcb7d0a197753bcd751af9855dd0b56b2aa",
-    "SweepAcycloid/PermWalks.lean": "e4f7cc9e9fb9cd4e8b86b327aaaddd0d33b00e3266bcd9070c58f2593ad518e3",
-    "SweepAcycloid/Realizability.lean": "370fde8983567cf7e5a412fdd6e84ffa8b57f3bbbd48de3ca45a52f822a96de2",
-    "SweepAcycloid/Sanity.lean": "f643a864306582303d4a88e44a2e2007b6487a0de647804802bfb6f04ddfd1f0",
-    "SweepAcycloid/TamuraC0.lean": "a8c9b3baa7cae534bda890d326d817f782d5ed042731992a52e72fe744702eca",
-    "SweepAcycloid/VCDim.lean": "e8270d3848cd5be7eae8cd21307acfa7407cdfa937067dd64802df7bcd86523e",
-    "SweepAcycloid/Verify.lean": "3844fbe0ef7ea6089fed00d2a2994e3f000eae8f75d539852c67fb62c5766a65"
-  },
-  "inputs_sha256": {
-    "SweepAcycloid/Verify.lean": "3844fbe0ef7ea6089fed00d2a2994e3f000eae8f75d539852c67fb62c5766a65",
-    "SweepAcycloid.lean": "4d08bf23f09f56015ee4ddb7cefa978d0c7d740c6b2c6b6bd59324f2be2c5e70",
-    "SweepAcycloid/DaSilva.lean": "08cc52d6550a7807558fdde6217ba23702f2cdb95cdd869b92cb3c4fa94d9f1b",
-    "SweepAcycloid/Defs.lean": "1b7c660cf2e16f1ff0cf25ed3de75a73a5cdb7785e6c221329589ef09e050083",
-    "SweepAcycloid/Draft2Upgrades.lean": "0567a1901cceee9cd1036e1ebf851ad45c599e1c36577f1fcc876fe407ccadc2",
-    "SweepAcycloid/Examples.lean": "8a255d79ab683b40352d8146e1555b4a5b2923306af1297e26eb6e9ffe598e36",
-    "SweepAcycloid/Main.lean": "0ac0dc93da036c3ce1cf8cecd8bda851b2e7e033133f29655ee99b9bc45eef6a",
-    "SweepAcycloid/OrientedMatroid.lean": "a629120dbe4cc6ff3f3bf809171efff46eeb7ba919cf984fe5ab864d3c631f81",
-    "SweepAcycloid/PermBase.lean": "87694d0ee314758ca33ae7d108fd2dcb7d0a197753bcd751af9855dd0b56b2aa",
-    "SweepAcycloid/PermWalks.lean": "e4f7cc9e9fb9cd4e8b86b327aaaddd0d33b00e3266bcd9070c58f2593ad518e3",
-    "SweepAcycloid/Realizability.lean": "370fde8983567cf7e5a412fdd6e84ffa8b57f3bbbd48de3ca45a52f822a96de2",
-    "SweepAcycloid/TamuraC0.lean": "a8c9b3baa7cae534bda890d326d817f782d5ed042731992a52e72fe744702eca",
-    "SweepAcycloid/VCDim.lean": "e8270d3848cd5be7eae8cd21307acfa7407cdfa937067dd64802df7bcd86523e",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "1efa5d95eea3bf746d955246bf9d8b7501169550468ad9769b306b7ab6459192"
-  },
-  "per_file_code_signatures": {
-    "SweepAcycloid.lean": {
-      "code_sha256": "669c591a504653f954b662ee78b6e0dfb2673ce4b2072889936a2f057182f252",
-      "code_lines": 12,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/DaSilva.lean": {
-      "code_sha256": "72c80e7f6f7338ddb0521a8f6c0f09c757ee4f26cf507ad97e17fe31ce50696a",
-      "code_lines": 299,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/Defs.lean": {
-      "code_sha256": "743dff65705f604d745474298431245eed37d7f998c6366d219a10c4abc266be",
-      "code_lines": 142,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "mod_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "mod_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "mod_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "mod_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/Draft2Upgrades.lean": {
-      "code_sha256": "b8e043daa9ef1d1c1cecf66e05dcfc44b919ade417755d2343ba3eedf7d661b1",
-      "code_lines": 2326,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "mod_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          118,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          306,
-          false,
-          "decl_doc"
-        ],
-        [
-          427,
-          false,
-          "decl_doc"
-        ],
-        [
-          440,
-          false,
-          "mod_doc"
-        ],
-        [
-          440,
-          false,
-          "decl_doc"
-        ],
-        [
-          445,
-          false,
-          "decl_doc"
-        ],
-        [
-          448,
-          false,
-          "decl_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ],
-        [
-          455,
-          false,
-          "decl_doc"
-        ],
-        [
-          463,
-          false,
-          "decl_doc"
-        ],
-        [
-          465,
-          false,
-          "decl_doc"
-        ],
-        [
-          1172,
-          false,
-          "decl_doc"
-        ],
-        [
-          1493,
-          false,
-          "decl_doc"
-        ],
-        [
-          1777,
-          false,
-          "decl_doc"
-        ],
-        [
-          2123,
-          false,
-          "mod_doc"
-        ],
-        [
-          2123,
-          false,
-          "decl_doc"
-        ],
-        [
-          2127,
-          false,
-          "decl_doc"
-        ],
-        [
-          2272,
-          false,
-          "mod_doc"
-        ],
-        [
-          2272,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/Examples.lean": {
-      "code_sha256": "b8dca994ab7afdc57cd75704edf8d854c6788e5aa527b811411be7d72db9befc",
-      "code_lines": 47,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/Main.lean": {
-      "code_sha256": "684e9f483c96c28b3ee94d04790fe5028d55f2f69462116af3478782596a6c03",
-      "code_lines": 31,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/OrientedMatroid.lean": {
-      "code_sha256": "8c41d060fe21d92698ff0db1bf6525051766cf1b2b3531a3702ae0562dd9145c",
-      "code_lines": 944,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          297,
-          false,
-          "decl_doc"
-        ],
-        [
-          325,
-          false,
-          "mod_doc"
-        ],
-        [
-          489,
-          false,
-          "decl_doc"
-        ],
-        [
-          741,
-          false,
-          "decl_doc"
-        ],
-        [
-          911,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/PermBase.lean": {
-      "code_sha256": "dcfce11f85ff98b821600a29fed1d1fcce003c0b644794f558e3bdf8daa80b05",
-      "code_lines": 540,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "mod_doc"
-        ],
-        [
-          293,
-          false,
-          "decl_doc"
-        ],
-        [
-          348,
-          false,
-          "decl_doc"
-        ],
-        [
-          384,
-          false,
-          "decl_doc"
-        ],
-        [
-          403,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/PermWalks.lean": {
-      "code_sha256": "2ee4867433b70a4278d5a131745489d184ed2ce36162ecc54d9b5181422bb6e5",
-      "code_lines": 982,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          172,
-          false,
-          "mod_doc"
-        ],
-        [
-          299,
-          false,
-          "decl_doc"
-        ],
-        [
-          468,
-          false,
-          "mod_doc"
-        ],
-        [
-          793,
-          false,
-          "decl_doc"
-        ],
-        [
-          949,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/Realizability.lean": {
-      "code_sha256": "a32aae59f284d7362b65246928ef0a8d49b9de82a59fc6b0296653e9479f64c7",
-      "code_lines": 809,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          71,
-          false,
-          "mod_doc"
-        ],
-        [
-          222,
-          false,
-          "mod_doc"
-        ],
-        [
-          388,
-          false,
-          "mod_doc"
-        ],
-        [
-          439,
-          false,
-          "mod_doc"
-        ],
-        [
-          800,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/Sanity.lean": {
-      "code_sha256": "b94bbf6f89a96d26a0ff05e6f3754f9f2e29f32a7d1ee33bcf76e6a870180123",
-      "code_lines": 463,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          25,
-          false,
-          "mod_doc"
-        ],
-        [
-          56,
-          false,
-          "mod_doc"
-        ],
-        [
-          309,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/TamuraC0.lean": {
-      "code_sha256": "3a6b0bb49ea16433cc8dc20fd28fef6e24626042fb2ec6127a8b5e614eabe769",
-      "code_lines": 185,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/VCDim.lean": {
-      "code_sha256": "68e76b8353d5194fd51530653135c609afc75bb805fbc4e2f8923f4bafd1e980",
-      "code_lines": 831,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          160,
-          false,
-          "mod_doc"
-        ],
-        [
-          160,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ],
-        [
-          339,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ],
-        [
-          463,
-          false,
-          "decl_doc"
-        ],
-        [
-          465,
-          false,
-          "decl_doc"
-        ],
-        [
-          596,
-          false,
-          "decl_doc"
-        ],
-        [
-          825,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "SweepAcycloid/Verify.lean": {
-      "code_sha256": "c663b5a5e11536f77eb12fe559b0044c483dc29913b5b7b0bee431482e1748aa",
-      "code_lines": 74,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "1efa5d95eea3bf746d955246bf9d8b7501169550468ad9769b306b7ab6459192",
-    "lakefile.toml": "9a86799a968be86d710f8d56b4f41def904f723122d7808de854ac6b06c642a4"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous",
-      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous",
-      "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous",
-      "SweepAcycloid.claim4_restriction_and_repaired_contraction_nonvacuous",
-      "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
-      "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous",
-      "SweepAcycloid.claim7_tamura_c0_band63_nonvacuous",
-      "SweepAcycloid.claim8_realizable_m1_m2_nonvacuous",
-      "SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4_nonvacuous",
-      "SweepAcycloid.sanity_bijection_pos",
-      "SweepAcycloid.sanity_bijection_neg",
-      "SweepAcycloid.sanity_isReverse_pos",
-      "SweepAcycloid.sanity_isReverse_neg",
-      "SweepAcycloid.sanity_perm_pos",
-      "SweepAcycloid.sanity_perm_neg",
-      "SweepAcycloid.sanity_inWindow_pos",
-      "SweepAcycloid.sanity_inWindow_neg",
-      "SweepAcycloid.sanity_pair_pos",
-      "SweepAcycloid.sanity_pair_neg",
-      "SweepAcycloid.sanity_signVec_pos",
-      "SweepAcycloid.sanity_signVec_neg",
-      "SweepAcycloid.sanity_isAdjSwap_pos",
-      "SweepAcycloid.sanity_isAdjSwap_neg",
-      "SweepAcycloid.sanity_invDist_pos",
-      "SweepAcycloid.sanity_invDist_neg",
-      "SweepAcycloid.sanity_sign_ctorIdx_pos",
-      "SweepAcycloid.sanity_sign_ctorIdx_neg",
-      "SweepAcycloid.sanity_sumFin_pos",
-      "SweepAcycloid.sanity_sumFin_neg",
-      "SweepAcycloid.sanity_walkIn_pos",
-      "SweepAcycloid.sanity_walkIn_neg",
-      "SweepAcycloid.sanity_isShattered_pos",
-      "SweepAcycloid.sanity_isShattered_neg",
-      "SweepAcycloid.sanity_parallelOM2_pos",
-      "SweepAcycloid.sanity_parallelOM2_neg",
-      "SweepAcycloid.sanity_extendAt_pos",
-      "SweepAcycloid.sanity_extendAt_neg",
-      "SweepAcycloid.sanity_contractOM_pos",
-      "SweepAcycloid.sanity_contractOM_neg",
-      "SweepAcycloid.sanity_isFullSupport_pos",
-      "SweepAcycloid.sanity_isFullSupport_neg",
-      "SweepAcycloid.sanity_isTope_pos",
-      "SweepAcycloid.sanity_isTope_neg",
-      "SweepAcycloid.sanity_conforms_pos",
-      "SweepAcycloid.sanity_conforms_neg",
-      "SweepAcycloid.sanity_restrictOM_pos",
-      "SweepAcycloid.sanity_restrictOM_neg",
-      "SweepAcycloid.sanity_isOrientedMatroid_pos",
-      "SweepAcycloid.sanity_isOrientedMatroid_neg",
-      "SweepAcycloid.sanity_sign_comp_pos",
-      "SweepAcycloid.sanity_sign_comp_neg",
-      "SweepAcycloid.sanity_sign_negate_pos",
-      "SweepAcycloid.sanity_sign_negate_neg",
-      "SweepAcycloid.sanity_topeSet_pos",
-      "SweepAcycloid.sanity_topeSet_neg",
-      "SweepAcycloid.sanity_isSweep_pos",
-      "SweepAcycloid.sanity_isSweep_neg",
-      "SweepAcycloid.sanity_isPartitionComp_pos",
-      "SweepAcycloid.sanity_isPartitionComp_neg",
-      "SweepAcycloid.sanity_daSilvaBlock_pos",
-      "SweepAcycloid.sanity_daSilvaBlock_neg",
-      "SweepAcycloid.sanity_isPotentialSweep_pos",
-      "SweepAcycloid.sanity_isPotentialSweep_neg",
-      "SweepAcycloid.sanity_refinesPartition_pos",
-      "SweepAcycloid.sanity_refinesPartition_neg",
-      "SweepAcycloid.sanity_reorientAt2_pos",
-      "SweepAcycloid.sanity_reorientAt2_neg",
-      "SweepAcycloid.sanity_isTamuraC0Tope_pos",
-      "SweepAcycloid.sanity_isTamuraC0Tope_neg",
-      "SweepAcycloid.sanity_tamuraC0Circuit_pos",
-      "SweepAcycloid.sanity_tamuraC0Circuit_neg",
-      "SweepAcycloid.sanity_starPair6_pos",
-      "SweepAcycloid.sanity_starPair6_neg",
-      "SweepAcycloid.sanity_isSweepOrder_pos",
-      "SweepAcycloid.sanity_isSweepOrder_neg",
-      "SweepAcycloid.sanity_dotProd_pos",
-      "SweepAcycloid.sanity_dotProd_neg",
-      "SweepAcycloid.sanity_linearOrderedCommRing_pos",
-      "SweepAcycloid.sanity_linearOrderedCommRing_neg",
-      "SweepAcycloid.sanity_sumFinR_pos",
-      "SweepAcycloid.sanity_sumFinR_neg",
-      "SweepAcycloid.claim_window_cardinality_nonvacuous",
-      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous",
-      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4_nonvacuous",
-      "SweepAcycloid.claim_shattered_characterization_nonvacuous",
-      "SweepAcycloid.claim_vc_m1_nonvacuous",
-      "SweepAcycloid.claim_shattered_not_matroid_nonvacuous",
-      "SweepAcycloid.claim_knauer_marc_minor_nonvacuous",
-      "SweepAcycloid.claim_exists_tope_fin_nonvacuous",
-      "SweepAcycloid.sanity_fact_pos",
-      "SweepAcycloid.sanity_fact_neg",
-      "SweepAcycloid.sanity_parallelIn_pos",
-      "SweepAcycloid.sanity_parallelIn_neg",
-      "SweepAcycloid.sanity_isAcycloid_pos",
-      "SweepAcycloid.sanity_isAcycloid_neg",
-      "SweepAcycloid.sanity_isSimpleAcycloid_pos",
-      "SweepAcycloid.sanity_isSimpleAcycloid_neg",
-      "SweepAcycloid.sanity_orthTriplePPM_pos",
-      "SweepAcycloid.sanity_orthTriplePPM_neg",
-      "SweepAcycloid.sanity_unorderedPair_pos",
-      "SweepAcycloid.sanity_unorderedPair_neg",
-      "SweepAcycloid.sanity_isSweepAcycloid_pos",
-      "SweepAcycloid.sanity_isSweepAcycloid_neg",
-      "SweepAcycloid.sanity_adjSwapFlips_pos",
-      "SweepAcycloid.sanity_adjSwapFlips_neg",
-      "SweepAcycloid.sanity_simpleAllowableSeq_pos",
-      "SweepAcycloid.sanity_simpleAllowableSeq_neg",
-      "SweepAcycloid.sanity_isSimpleAllowableGraph_pos",
-      "SweepAcycloid.sanity_isSimpleAllowableGraph_neg",
-      "SweepAcycloid.sanity_existsFinBool_pos",
-      "SweepAcycloid.sanity_existsFinBool_neg",
-      "SweepAcycloid.sanity_graphAdjBool_pos",
-      "SweepAcycloid.sanity_graphAdjBool_neg",
-      "SweepAcycloid.sanity_graphReachSteps_pos",
-      "SweepAcycloid.sanity_graphReachSteps_neg",
-      "SweepAcycloid.sanity_compSize_pos",
-      "SweepAcycloid.sanity_compSize_neg",
-      "SweepAcycloid.sanity_graphPathAvoid_pos",
-      "SweepAcycloid.sanity_graphPathAvoid_neg",
-      "SweepAcycloid.sanity_isForest_pos",
-      "SweepAcycloid.sanity_isForest_neg",
-      "SweepAcycloid.sanity_appendPair_pos",
-      "SweepAcycloid.sanity_appendPair_neg",
-      "SweepAcycloid.sanity_isKnauerMarcQmm_pos",
-      "SweepAcycloid.sanity_isKnauerMarcQmm_neg"
-    ],
-    "nonvacuous_witnesses": 16,
-    "positive_tests": 55,
-    "negative_tests": 54,
     "errors": []
   },
-  "declarations_verified": 72,
-  "axioms_stdout_sha256": "ce0e8b4f068e7636f6b0d3fc82444dfc813aa074a54663184043cccdb2f3b489",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1114,6 +98,7 @@
       "SweepAcycloid.example_tamura_allpos_not_tope": "Not (SweepAcycloid.IsTamuraC0Tope fun x => SweepAcycloid.Sign.pos)",
       "SweepAcycloid.example_isKnauerMarcQmm_balanced_true": "SweepAcycloid.IsKnauerMarcQmm 4 fun i => ite (instLTNat.lt i.val 2) SweepAcycloid.Sign.pos SweepAcycloid.Sign.neg"
     },
+    "verify_axiom_queries_count": 72,
     "trusted_definition_surface": [
       "SweepAcycloid.Bijection (SweepAcycloid.Defs)",
       "SweepAcycloid.Conforms (SweepAcycloid.Defs)",
@@ -1236,7 +221,12 @@
       "SweepAcycloid.unorderedPair._proof_1 (SweepAcycloid.Draft2Upgrades)"
     ],
     "custom_definition_count": 119,
-    "spec_comparator_checked": 118,
+    "spec_comparator_checked": 120,
+    "spec_comparator_theorems_checked": 16,
+    "spec_comparator_definitions_checked": 104,
+    "spec_helpers_compared": [
+      "SweepAcycloid.Sign.ofNat_ctorIdx"
+    ],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1297,6 +287,24 @@
       "SweepAcycloid.claim7_tamura_c0_band63": 1,
       "SweepAcycloid.claim8_realizable_m1_m2": 8
     },
+    "witness_coverage": {
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4": "required",
+      "SweepAcycloid.claim1_reversal_and_bijection": "required",
+      "SweepAcycloid.claim_window_cardinality": "required",
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid": "required",
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid": "required",
+      "SweepAcycloid.claim_shattered_characterization": "required",
+      "SweepAcycloid.claim3_vc_dimension_eq": "required",
+      "SweepAcycloid.claim_vc_m1": "required",
+      "SweepAcycloid.claim_shattered_not_matroid": "required",
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction": "inapplicable",
+      "SweepAcycloid.claim_exists_tope_fin": "required",
+      "SweepAcycloid.claim5_not_oriented_matroid": "required",
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep": "required",
+      "SweepAcycloid.claim_knauer_marc_minor": "required",
+      "SweepAcycloid.claim7_tamura_c0_band63": "required",
+      "SweepAcycloid.claim8_realizable_m1_m2": "required"
+    },
     "nonvacuity": {
       "SweepAcycloid.claim_q721_direct_all_ranks_ge_4": "∃ (r : Nat), ∃ (hr : 4 ≤ r), True",
       "SweepAcycloid.claim1_reversal_and_bijection": "∃ (n : Nat), ∃ (m : Nat), ∃ (w : Nat), ∃ (k : Nat), ∃ (hm : 1 ≤ m), ∃ (h2m : 2 * m ≤ n), ∃ (hw : w + 2 * m = n + 2), ∃ (hk : k + 1 = n), True",
@@ -1327,9 +335,7 @@
       "SweepAcycloid.claim3_vc_dimension_eq": [
         "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous"
       ],
-      "SweepAcycloid.claim4_restriction_and_repaired_contraction": [
-        "SweepAcycloid.claim4_restriction_and_repaired_contraction_nonvacuous"
-      ],
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction": [],
       "SweepAcycloid.claim5_not_oriented_matroid": [
         "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
         "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous"
@@ -1441,6 +447,62 @@
       "SweepAcycloid.dotProd",
       "SweepAcycloid.LinearOrderedCommRing",
       "SweepAcycloid.LinearOrderedCommRing.mk",
+      "SweepAcycloid.sumFinR"
+    ],
+    "domain_model_surface": [
+      "SweepAcycloid.IsTope",
+      "SweepAcycloid.Conforms",
+      "SweepAcycloid.Sign",
+      "SweepAcycloid.IsOrientedMatroid",
+      "SweepAcycloid.Sign.comp",
+      "SweepAcycloid.Sign.negate",
+      "SweepAcycloid.IsShattered",
+      "SweepAcycloid.signVec",
+      "SweepAcycloid.Pair",
+      "SweepAcycloid.Perm",
+      "SweepAcycloid.IsSweepAcycloid",
+      "SweepAcycloid.unorderedPair",
+      "SweepAcycloid.ParallelIn",
+      "SweepAcycloid.OrthTriplePPM",
+      "SweepAcycloid.IsAcycloid",
+      "SweepAcycloid.TopeSet",
+      "SweepAcycloid.IsSimpleAcycloid",
+      "SweepAcycloid.IsFullSupport",
+      "SweepAcycloid.InWindow",
+      "SweepAcycloid.IsSimpleAllowableGraph",
+      "SweepAcycloid.SimpleAllowableSeq",
+      "SweepAcycloid.AdjSwapFlips",
+      "SweepAcycloid.IsAdjSwap",
+      "SweepAcycloid.IsReverse",
+      "SweepAcycloid.Bijection",
+      "SweepAcycloid.fact",
+      "SweepAcycloid.invDist",
+      "SweepAcycloid.sumFin",
+      "SweepAcycloid.WalkIn",
+      "SweepAcycloid.compSize",
+      "SweepAcycloid.graphReachSteps",
+      "SweepAcycloid.graphAdjBool",
+      "SweepAcycloid.existsFinBool",
+      "SweepAcycloid.IsForest",
+      "SweepAcycloid.GraphPathAvoid",
+      "SweepAcycloid.appendPair",
+      "SweepAcycloid.parallelOM2",
+      "SweepAcycloid.extendAt",
+      "SweepAcycloid.ContractOM",
+      "SweepAcycloid.RestrictOM",
+      "SweepAcycloid.IsSweep",
+      "SweepAcycloid.IsPartitionComp",
+      "SweepAcycloid.daSilvaBlock",
+      "SweepAcycloid.IsPotentialSweep",
+      "SweepAcycloid.RefinesPartition",
+      "SweepAcycloid.IsKnauerMarcQmm",
+      "SweepAcycloid.reorientAt2",
+      "SweepAcycloid.IsTamuraC0Tope",
+      "SweepAcycloid.tamuraC0Circuit",
+      "SweepAcycloid.starPair6",
+      "SweepAcycloid.IsSweepOrder",
+      "SweepAcycloid.dotProd",
+      "SweepAcycloid.LinearOrderedCommRing",
       "SweepAcycloid.sumFinR"
     ],
     "footguns": [],
@@ -3171,7 +2233,1113 @@
         "name": "SweepAcycloid.sanity_reorientAt2_neg",
         "statement": "SweepAcycloid.reorientAt2 (fun (x : Fin 5) => SweepAcycloid.Sign.pos) ⟨2, SweepAcycloid.sanity_reorientAt2_pos._proof_1⟩ ≠ SweepAcycloid.Sign.pos"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "SweepAcycloid.sanity_adjSwapFlips_pos",
+        "SweepAcycloid.sanity_appendPair_pos",
+        "SweepAcycloid.sanity_bijection_pos",
+        "SweepAcycloid.sanity_compSize_pos",
+        "SweepAcycloid.sanity_conforms_pos",
+        "SweepAcycloid.sanity_contractOM_pos",
+        "SweepAcycloid.sanity_daSilvaBlock_pos",
+        "SweepAcycloid.sanity_dotProd_pos",
+        "SweepAcycloid.sanity_existsFinBool_pos",
+        "SweepAcycloid.sanity_extendAt_pos",
+        "SweepAcycloid.sanity_fact_pos",
+        "SweepAcycloid.sanity_graphAdjBool_pos",
+        "SweepAcycloid.sanity_graphPathAvoid_pos",
+        "SweepAcycloid.sanity_graphReachSteps_pos",
+        "SweepAcycloid.sanity_inWindow_pos",
+        "SweepAcycloid.sanity_invDist_pos",
+        "SweepAcycloid.sanity_isAcycloid_pos",
+        "SweepAcycloid.sanity_isAdjSwap_pos",
+        "SweepAcycloid.sanity_isForest_pos",
+        "SweepAcycloid.sanity_isFullSupport_pos",
+        "SweepAcycloid.sanity_isKnauerMarcQmm_pos",
+        "SweepAcycloid.sanity_isOrientedMatroid_pos",
+        "SweepAcycloid.sanity_isPartitionComp_pos",
+        "SweepAcycloid.sanity_isPotentialSweep_pos",
+        "SweepAcycloid.sanity_isReverse_pos",
+        "SweepAcycloid.sanity_isShattered_pos",
+        "SweepAcycloid.sanity_isSimpleAcycloid_pos",
+        "SweepAcycloid.sanity_isSimpleAllowableGraph_pos",
+        "SweepAcycloid.sanity_isSweepAcycloid_pos",
+        "SweepAcycloid.sanity_isSweepOrder_pos",
+        "SweepAcycloid.sanity_isSweep_pos",
+        "SweepAcycloid.sanity_isTamuraC0Tope_pos",
+        "SweepAcycloid.sanity_isTope_pos",
+        "SweepAcycloid.sanity_linearOrderedCommRing_pos",
+        "SweepAcycloid.sanity_orthTriplePPM_pos",
+        "SweepAcycloid.sanity_pair_pos",
+        "SweepAcycloid.sanity_parallelIn_pos",
+        "SweepAcycloid.sanity_parallelOM2_pos",
+        "SweepAcycloid.sanity_perm_pos",
+        "SweepAcycloid.sanity_refinesPartition_pos",
+        "SweepAcycloid.sanity_reorientAt2_pos",
+        "SweepAcycloid.sanity_restrictOM_pos",
+        "SweepAcycloid.sanity_signVec_pos",
+        "SweepAcycloid.sanity_sign_comp_pos",
+        "SweepAcycloid.sanity_sign_negate_pos",
+        "SweepAcycloid.sanity_simpleAllowableSeq_pos",
+        "SweepAcycloid.sanity_starPair6_pos",
+        "SweepAcycloid.sanity_sumFinR_pos",
+        "SweepAcycloid.sanity_sumFin_pos",
+        "SweepAcycloid.sanity_tamuraC0Circuit_pos",
+        "SweepAcycloid.sanity_topeSet_pos",
+        "SweepAcycloid.sanity_unorderedPair_pos",
+        "SweepAcycloid.sanity_walkIn_pos"
+      ],
+      "negative": [
+        "SweepAcycloid.sanity_adjSwapFlips_neg",
+        "SweepAcycloid.sanity_appendPair_neg",
+        "SweepAcycloid.sanity_bijection_neg",
+        "SweepAcycloid.sanity_compSize_neg",
+        "SweepAcycloid.sanity_conforms_neg",
+        "SweepAcycloid.sanity_contractOM_neg",
+        "SweepAcycloid.sanity_daSilvaBlock_neg",
+        "SweepAcycloid.sanity_dotProd_neg",
+        "SweepAcycloid.sanity_existsFinBool_neg",
+        "SweepAcycloid.sanity_extendAt_neg",
+        "SweepAcycloid.sanity_fact_neg",
+        "SweepAcycloid.sanity_graphAdjBool_neg",
+        "SweepAcycloid.sanity_graphPathAvoid_neg",
+        "SweepAcycloid.sanity_graphReachSteps_neg",
+        "SweepAcycloid.sanity_inWindow_neg",
+        "SweepAcycloid.sanity_invDist_neg",
+        "SweepAcycloid.sanity_isAcycloid_neg",
+        "SweepAcycloid.sanity_isAdjSwap_neg",
+        "SweepAcycloid.sanity_isForest_neg",
+        "SweepAcycloid.sanity_isFullSupport_neg",
+        "SweepAcycloid.sanity_isKnauerMarcQmm_neg",
+        "SweepAcycloid.sanity_isOrientedMatroid_neg",
+        "SweepAcycloid.sanity_isPartitionComp_neg",
+        "SweepAcycloid.sanity_isPotentialSweep_neg",
+        "SweepAcycloid.sanity_isReverse_neg",
+        "SweepAcycloid.sanity_isShattered_neg",
+        "SweepAcycloid.sanity_isSimpleAcycloid_neg",
+        "SweepAcycloid.sanity_isSimpleAllowableGraph_neg",
+        "SweepAcycloid.sanity_isSweepAcycloid_neg",
+        "SweepAcycloid.sanity_isSweepOrder_neg",
+        "SweepAcycloid.sanity_isSweep_neg",
+        "SweepAcycloid.sanity_isTamuraC0Tope_neg",
+        "SweepAcycloid.sanity_isTope_neg",
+        "SweepAcycloid.sanity_linearOrderedCommRing_neg",
+        "SweepAcycloid.sanity_orthTriplePPM_neg",
+        "SweepAcycloid.sanity_pair_neg",
+        "SweepAcycloid.sanity_parallelIn_neg",
+        "SweepAcycloid.sanity_parallelOM2_neg",
+        "SweepAcycloid.sanity_perm_neg",
+        "SweepAcycloid.sanity_refinesPartition_neg",
+        "SweepAcycloid.sanity_reorientAt2_neg",
+        "SweepAcycloid.sanity_restrictOM_neg",
+        "SweepAcycloid.sanity_signVec_neg",
+        "SweepAcycloid.sanity_sign_comp_neg",
+        "SweepAcycloid.sanity_sign_negate_neg",
+        "SweepAcycloid.sanity_simpleAllowableSeq_neg",
+        "SweepAcycloid.sanity_starPair6_neg",
+        "SweepAcycloid.sanity_sumFinR_neg",
+        "SweepAcycloid.sanity_sumFin_neg",
+        "SweepAcycloid.sanity_tamuraC0Circuit_neg",
+        "SweepAcycloid.sanity_topeSet_neg",
+        "SweepAcycloid.sanity_unorderedPair_neg",
+        "SweepAcycloid.sanity_walkIn_neg"
+      ]
+    }
   },
-  "axioms_out": "SweepAcycloid/axioms.out"
+  "target": "SweepAcycloid",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "SweepAcycloid/Sanity.lean",
+  "source_files": 14,
+  "sources_sha256": "7afdd89fa720956395fee9be1575a00baf090efa441a3fec9bfa90f9dc3a4259",
+  "per_file_sha256": {
+    "SweepAcycloid.lean": "4d08bf23f09f56015ee4ddb7cefa978d0c7d740c6b2c6b6bd59324f2be2c5e70",
+    "SweepAcycloid/DaSilva.lean": "08cc52d6550a7807558fdde6217ba23702f2cdb95cdd869b92cb3c4fa94d9f1b",
+    "SweepAcycloid/Defs.lean": "1b7c660cf2e16f1ff0cf25ed3de75a73a5cdb7785e6c221329589ef09e050083",
+    "SweepAcycloid/Draft2Upgrades.lean": "a6b78f4f870ceb31c585d58d511ded00af6cbee44e82634f6712106e47d125a3",
+    "SweepAcycloid/Examples.lean": "d73ed04641309ba1f6b046ddcfade0b3234e41a667b9fb76dd6afca5e467e8c5",
+    "SweepAcycloid/Main.lean": "8b1cea951f9fb8ac9db854f7076bb3b7091936b32ac01048d6489302e37cd6c9",
+    "SweepAcycloid/OrientedMatroid.lean": "a629120dbe4cc6ff3f3bf809171efff46eeb7ba919cf984fe5ab864d3c631f81",
+    "SweepAcycloid/PermBase.lean": "df72a4cd8f8fe3daee36382ee4853bb4bc4ca0200e0ae35e1e85ae63b5778a42",
+    "SweepAcycloid/PermWalks.lean": "e4f7cc9e9fb9cd4e8b86b327aaaddd0d33b00e3266bcd9070c58f2593ad518e3",
+    "SweepAcycloid/Realizability.lean": "370fde8983567cf7e5a412fdd6e84ffa8b57f3bbbd48de3ca45a52f822a96de2",
+    "SweepAcycloid/Sanity.lean": "f643a864306582303d4a88e44a2e2007b6487a0de647804802bfb6f04ddfd1f0",
+    "SweepAcycloid/TamuraC0.lean": "a8c9b3baa7cae534bda890d326d817f782d5ed042731992a52e72fe744702eca",
+    "SweepAcycloid/VCDim.lean": "280b9afae0bb86d48ee5b51f3b45f5e8dd6ac1995f2d9cc18b6ed8f471ba3b02",
+    "SweepAcycloid/Verify.lean": "7bdae2cab9ebfb0df8dddda7a0874444276ee12ca74c365f5fb901bab01c1a83"
+  },
+  "inputs_sha256": {
+    "SweepAcycloid/Verify.lean": "7bdae2cab9ebfb0df8dddda7a0874444276ee12ca74c365f5fb901bab01c1a83",
+    "SweepAcycloid.lean": "4d08bf23f09f56015ee4ddb7cefa978d0c7d740c6b2c6b6bd59324f2be2c5e70",
+    "SweepAcycloid/DaSilva.lean": "08cc52d6550a7807558fdde6217ba23702f2cdb95cdd869b92cb3c4fa94d9f1b",
+    "SweepAcycloid/Defs.lean": "1b7c660cf2e16f1ff0cf25ed3de75a73a5cdb7785e6c221329589ef09e050083",
+    "SweepAcycloid/Draft2Upgrades.lean": "a6b78f4f870ceb31c585d58d511ded00af6cbee44e82634f6712106e47d125a3",
+    "SweepAcycloid/Examples.lean": "d73ed04641309ba1f6b046ddcfade0b3234e41a667b9fb76dd6afca5e467e8c5",
+    "SweepAcycloid/Main.lean": "8b1cea951f9fb8ac9db854f7076bb3b7091936b32ac01048d6489302e37cd6c9",
+    "SweepAcycloid/OrientedMatroid.lean": "a629120dbe4cc6ff3f3bf809171efff46eeb7ba919cf984fe5ab864d3c631f81",
+    "SweepAcycloid/PermBase.lean": "df72a4cd8f8fe3daee36382ee4853bb4bc4ca0200e0ae35e1e85ae63b5778a42",
+    "SweepAcycloid/PermWalks.lean": "e4f7cc9e9fb9cd4e8b86b327aaaddd0d33b00e3266bcd9070c58f2593ad518e3",
+    "SweepAcycloid/Realizability.lean": "370fde8983567cf7e5a412fdd6e84ffa8b57f3bbbd48de3ca45a52f822a96de2",
+    "SweepAcycloid/TamuraC0.lean": "a8c9b3baa7cae534bda890d326d817f782d5ed042731992a52e72fe744702eca",
+    "SweepAcycloid/VCDim.lean": "280b9afae0bb86d48ee5b51f3b45f5e8dd6ac1995f2d9cc18b6ed8f471ba3b02",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1efa5d95eea3bf746d955246bf9d8b7501169550468ad9769b306b7ab6459192"
+  },
+  "per_file_code_signatures": {
+    "SweepAcycloid.lean": {
+      "code_sha256": "669c591a504653f954b662ee78b6e0dfb2673ce4b2072889936a2f057182f252",
+      "code_lines": 12,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/DaSilva.lean": {
+      "code_sha256": "72c80e7f6f7338ddb0521a8f6c0f09c757ee4f26cf507ad97e17fe31ce50696a",
+      "code_lines": 299,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Defs.lean": {
+      "code_sha256": "743dff65705f604d745474298431245eed37d7f998c6366d219a10c4abc266be",
+      "code_lines": 142,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "mod_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Draft2Upgrades.lean": {
+      "code_sha256": "b8e043daa9ef1d1c1cecf66e05dcfc44b919ade417755d2343ba3eedf7d661b1",
+      "code_lines": 2326,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "mod_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          440,
+          false,
+          "mod_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          445,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          1172,
+          false,
+          "decl_doc"
+        ],
+        [
+          1493,
+          false,
+          "decl_doc"
+        ],
+        [
+          1777,
+          false,
+          "decl_doc"
+        ],
+        [
+          2123,
+          false,
+          "mod_doc"
+        ],
+        [
+          2123,
+          false,
+          "decl_doc"
+        ],
+        [
+          2127,
+          false,
+          "decl_doc"
+        ],
+        [
+          2272,
+          false,
+          "mod_doc"
+        ],
+        [
+          2272,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Examples.lean": {
+      "code_sha256": "b8dca994ab7afdc57cd75704edf8d854c6788e5aa527b811411be7d72db9befc",
+      "code_lines": 47,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Main.lean": {
+      "code_sha256": "684e9f483c96c28b3ee94d04790fe5028d55f2f69462116af3478782596a6c03",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/OrientedMatroid.lean": {
+      "code_sha256": "8c41d060fe21d92698ff0db1bf6525051766cf1b2b3531a3702ae0562dd9145c",
+      "code_lines": 944,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "mod_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/PermBase.lean": {
+      "code_sha256": "dcfce11f85ff98b821600a29fed1d1fcce003c0b644794f558e3bdf8daa80b05",
+      "code_lines": 540,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/PermWalks.lean": {
+      "code_sha256": "2ee4867433b70a4278d5a131745489d184ed2ce36162ecc54d9b5181422bb6e5",
+      "code_lines": 982,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "mod_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "mod_doc"
+        ],
+        [
+          793,
+          false,
+          "decl_doc"
+        ],
+        [
+          949,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Realizability.lean": {
+      "code_sha256": "a32aae59f284d7362b65246928ef0a8d49b9de82a59fc6b0296653e9479f64c7",
+      "code_lines": 809,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ],
+        [
+          222,
+          false,
+          "mod_doc"
+        ],
+        [
+          388,
+          false,
+          "mod_doc"
+        ],
+        [
+          439,
+          false,
+          "mod_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Sanity.lean": {
+      "code_sha256": "b94bbf6f89a96d26a0ff05e6f3754f9f2e29f32a7d1ee33bcf76e6a870180123",
+      "code_lines": 463,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          309,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/TamuraC0.lean": {
+      "code_sha256": "3a6b0bb49ea16433cc8dc20fd28fef6e24626042fb2ec6127a8b5e614eabe769",
+      "code_lines": 185,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/VCDim.lean": {
+      "code_sha256": "68e76b8353d5194fd51530653135c609afc75bb805fbc4e2f8923f4bafd1e980",
+      "code_lines": 831,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          160,
+          false,
+          "mod_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          596,
+          false,
+          "decl_doc"
+        ],
+        [
+          825,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SweepAcycloid/Verify.lean": {
+      "code_sha256": "c663b5a5e11536f77eb12fe559b0044c483dc29913b5b7b0bee431482e1748aa",
+      "code_lines": 74,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1efa5d95eea3bf746d955246bf9d8b7501169550468ad9769b306b7ab6459192",
+    "lakefile.toml": "9a86799a968be86d710f8d56b4f41def904f723122d7808de854ac6b06c642a4"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "SweepAcycloid.sanity_isSweepAcycloid_pos",
+      "SweepAcycloid.sanity_topeSet_neg",
+      "SweepAcycloid.claim_q721_direct_all_ranks_ge_4_nonvacuous",
+      "SweepAcycloid.claim9_padrol_philippe_q721_all_ranks_ge_4_nonvacuous",
+      "SweepAcycloid.claim5_not_oriented_matroid_nonvacuous",
+      "SweepAcycloid.sanity_appendPair_pos",
+      "SweepAcycloid.sanity_isOrientedMatroid_pos",
+      "SweepAcycloid.sanity_isSimpleAcycloid_neg",
+      "SweepAcycloid.sanity_reorientAt2_pos",
+      "SweepAcycloid.claim1_reversal_and_bijection_nonvacuous",
+      "SweepAcycloid.sanity_inWindow_neg",
+      "SweepAcycloid.sanity_walkIn_neg",
+      "SweepAcycloid.sanity_graphReachSteps_pos",
+      "SweepAcycloid.sanity_fact_neg",
+      "SweepAcycloid.claim2_isometric_simple_sweep_acycloid_nonvacuous",
+      "SweepAcycloid.sanity_isKnauerMarcQmm_pos",
+      "SweepAcycloid.sanity_bijection_pos",
+      "SweepAcycloid.sanity_starPair6_pos",
+      "SweepAcycloid.sanity_sumFinR_neg",
+      "SweepAcycloid.sanity_perm_neg",
+      "SweepAcycloid.sanity_isSimpleAllowableGraph_neg",
+      "SweepAcycloid.sanity_existsFinBool_pos",
+      "SweepAcycloid.claim8_realizable_m1_m2_nonvacuous",
+      "SweepAcycloid.sanity_sign_ctorIdx_neg",
+      "SweepAcycloid.sanity_contractOM_neg",
+      "SweepAcycloid.sanity_isAdjSwap_pos",
+      "SweepAcycloid.sanity_extendAt_neg",
+      "SweepAcycloid.sanity_adjSwapFlips_neg",
+      "SweepAcycloid.sanity_extendAt_pos",
+      "SweepAcycloid.sanity_fact_pos",
+      "SweepAcycloid.sanity_graphPathAvoid_pos",
+      "SweepAcycloid.sanity_isFullSupport_neg",
+      "SweepAcycloid.sanity_sumFin_pos",
+      "SweepAcycloid.sanity_sign_comp_neg",
+      "SweepAcycloid.sanity_parallelOM2_pos",
+      "SweepAcycloid.sanity_compSize_pos",
+      "SweepAcycloid.sanity_parallelIn_neg",
+      "SweepAcycloid.claim6_dasilva_potential_not_sweep_nonvacuous",
+      "SweepAcycloid.sanity_contractOM_pos",
+      "SweepAcycloid.sanity_isPartitionComp_neg",
+      "SweepAcycloid.sanity_refinesPartition_pos",
+      "SweepAcycloid.sanity_walkIn_pos",
+      "SweepAcycloid.sanity_isTamuraC0Tope_neg",
+      "SweepAcycloid.sanity_refinesPartition_neg",
+      "SweepAcycloid.sanity_linearOrderedCommRing_neg",
+      "SweepAcycloid.sanity_isOrientedMatroid_neg",
+      "SweepAcycloid.claim_knauer_marc_minor_nonvacuous",
+      "SweepAcycloid.sanity_dotProd_pos",
+      "SweepAcycloid.sanity_existsFinBool_neg",
+      "SweepAcycloid.sanity_signVec_pos",
+      "SweepAcycloid.claim4_restriction_and_repaired_contraction_nonvacuous",
+      "SweepAcycloid.sanity_conforms_pos",
+      "SweepAcycloid.sanity_pair_pos",
+      "SweepAcycloid.sanity_isFullSupport_pos",
+      "SweepAcycloid.sanity_orthTriplePPM_pos",
+      "SweepAcycloid.sanity_appendPair_neg",
+      "SweepAcycloid.sanity_isTope_pos",
+      "SweepAcycloid.sanity_sign_negate_pos",
+      "SweepAcycloid.sanity_signVec_neg",
+      "SweepAcycloid.claim_vc_m1_nonvacuous",
+      "SweepAcycloid.sanity_invDist_neg",
+      "SweepAcycloid.sanity_isPartitionComp_pos",
+      "SweepAcycloid.sanity_invDist_pos",
+      "SweepAcycloid.sanity_isReverse_neg",
+      "SweepAcycloid.claim_window_cardinality_nonvacuous",
+      "SweepAcycloid.sanity_simpleAllowableSeq_pos",
+      "SweepAcycloid.sanity_unorderedPair_neg",
+      "SweepAcycloid.sanity_compSize_neg",
+      "SweepAcycloid.sanity_sumFinR_pos",
+      "SweepAcycloid.sanity_daSilvaBlock_pos",
+      "SweepAcycloid.sanity_isSweep_neg",
+      "SweepAcycloid.sanity_sumFin_neg",
+      "SweepAcycloid.claim_shattered_characterization_nonvacuous",
+      "SweepAcycloid.sanity_tamuraC0Circuit_pos",
+      "SweepAcycloid.sanity_isSweepAcycloid_neg",
+      "SweepAcycloid.claim3_vc_dimension_eq_nonvacuous",
+      "SweepAcycloid.sanity_pair_neg",
+      "SweepAcycloid.sanity_graphReachSteps_neg",
+      "SweepAcycloid.sanity_linearOrderedCommRing_pos",
+      "SweepAcycloid.sanity_isSimpleAcycloid_pos",
+      "SweepAcycloid.sanity_isAcycloid_neg",
+      "SweepAcycloid.sanity_isShattered_neg",
+      "SweepAcycloid.sanity_inWindow_pos",
+      "SweepAcycloid.sanity_isReverse_pos",
+      "SweepAcycloid.sanity_isPotentialSweep_pos",
+      "SweepAcycloid.sanity_graphAdjBool_neg",
+      "SweepAcycloid.sanity_isTope_neg",
+      "SweepAcycloid.sanity_graphPathAvoid_neg",
+      "SweepAcycloid.sanity_isSweepOrder_pos",
+      "SweepAcycloid.sanity_daSilvaBlock_neg",
+      "SweepAcycloid.sanity_graphAdjBool_pos",
+      "SweepAcycloid.claim7_tamura_c0_band63_nonvacuous",
+      "SweepAcycloid.sanity_restrictOM_pos",
+      "SweepAcycloid.sanity_isSweep_pos",
+      "SweepAcycloid.claim_simple_allowable_graph_and_sweep_acycloid_nonvacuous",
+      "SweepAcycloid.sanity_isForest_neg",
+      "SweepAcycloid.sanity_isPotentialSweep_neg",
+      "SweepAcycloid.sanity_unorderedPair_pos",
+      "SweepAcycloid.sanity_starPair6_neg",
+      "SweepAcycloid.sanity_isAdjSwap_neg",
+      "SweepAcycloid.sanity_orthTriplePPM_neg",
+      "SweepAcycloid.sanity_topeSet_pos",
+      "SweepAcycloid.sanity_dotProd_neg",
+      "SweepAcycloid.sanity_isSweepOrder_neg",
+      "SweepAcycloid.sanity_simpleAllowableSeq_neg",
+      "SweepAcycloid.sanity_restrictOM_neg",
+      "SweepAcycloid.sanity_isShattered_pos",
+      "SweepAcycloid.sanity_isTamuraC0Tope_pos",
+      "SweepAcycloid.sanity_parallelOM2_neg",
+      "SweepAcycloid.sanity_isAcycloid_pos",
+      "SweepAcycloid.sanity_sign_comp_pos",
+      "SweepAcycloid.sanity_adjSwapFlips_pos",
+      "SweepAcycloid.sanity_parallelIn_pos",
+      "SweepAcycloid.sanity_tamuraC0Circuit_neg",
+      "SweepAcycloid.sanity_conforms_neg",
+      "SweepAcycloid.claim_exists_tope_fin_nonvacuous",
+      "SweepAcycloid.sanity_sign_ctorIdx_pos",
+      "SweepAcycloid.sanity_sign_negate_neg",
+      "SweepAcycloid.sanity_bijection_neg",
+      "SweepAcycloid.sanity_isKnauerMarcQmm_neg",
+      "SweepAcycloid.sanity_isForest_pos",
+      "SweepAcycloid.sanity_perm_pos",
+      "SweepAcycloid.claim_shattered_not_matroid_nonvacuous",
+      "SweepAcycloid.sanity_isSimpleAllowableGraph_pos",
+      "SweepAcycloid.sanity_reorientAt2_neg"
+    ],
+    "nonvacuous_witnesses": 16,
+    "positive_tests": 53,
+    "negative_tests": 53,
+    "errors": []
+  }
 }

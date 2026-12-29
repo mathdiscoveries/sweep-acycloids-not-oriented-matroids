@@ -14,21 +14,26 @@ Eliminates every remaining written-only corollary from Draft 1 into pure core Le
 three new structural theorems:
 
 1. **Exact Factorial Cardinality (`claim_window_cardinality`):**
-   Constructs an explicit `Bijection {σ : Perm n // InWindow n m σ} (Fin (w * fact k))`
-   and proves cardinality uniqueness `c = w * fact k` (eliminating Draft 1 Corollary 5).
+   For `1 ≤ m`, `2 * m ≤ n`, `w + 2 * m = n + 2` and `k + 1 = n`, constructs a
+   `Bijection {σ : Perm n // InWindow n m σ} (Fin (w * fact k))` and proves that
+   any bijection from the same domain to `Fin c` forces `c = w * fact k`
+   (eliminating Draft 1 Corollary 5).
 2. **Direct Formalization of Padrol–Philippe Definitions 7.5, 7.10, and 7.13
    (`claim_simple_allowable_graph_and_sweep_acycloid`, `claim_q721_direct_all_ranks_ge_4`):**
-   Proves directly in Lean 4 that `W(n, m)` is a simple allowable graph of permutations,
-   that `T_{W(n, m)}` is a simple sweep acycloid, and that `W(r + 2, 3)` answers
-   Padrol–Philippe Question 7.21 in the negative for every rank `r ≥ 4`
-   (eliminating Draft 1 Corollaries 2 and 7).
-3. **Exact Shattered-Set Characterization, `VC(W(n, 1)) = n - 1`, and Failure of
+   For `4 ≤ n`, `1 ≤ m` and `2 * m ≤ n`, proves that `W(n, m)` is a simple allowable
+   graph of permutations and `T_{W(n, m)}` is both a simple acycloid and a sweep
+   acycloid. `IsSweepAcycloid` uses the tope reading of Definition 7.13(i).
+   The extension to all covectors is cited from Padrol–Philippe §7.4 and Lemma 7.17.
+   With this reading, `W(r + 2, 3)` answers Padrol–Philippe Question 7.21 in the
+   negative for every rank `r ≥ 4` (eliminating Draft 1 Corollaries 2 and 7).
+3. **Exact Shattered-Set Characterization, `VC(W(n, 1)) = n - 1` for `2 ≤ n`, and Failure of
    Matroid Augmentation (`claim_shattered_characterization`, `claim_vc_m1`,
    `claim_shattered_not_matroid`):**
-   Proves that an injective family `P : Fin k → Pair n` is shattered by `T_{W(n, m)}`
-   if and only if `P` is a forest whose connected component containing letter `n - 1`
-   has size at most `n - m + 1`, deduces `VC(T_{W(n, 1)}) = n - 1`, and proves that
-   the shattered complex violates the matroid augmentation axiom for all `3 ≤ m`, `2m ≤ n`.
+   For `1 ≤ m` and `2 * m ≤ n`, a family `P : Fin k → Pair n` is shattered by
+   `T_{W(n, m)}` if and only if `P` is a forest whose connected component containing
+   letter `n - 1` has size at most `n - m + 1`. For `2 ≤ n` and `d + 1 = n`,
+   `VC(T_{W(n, 1)}) = d`. For `3 ≤ m` and `2 * m ≤ n`, the shattered complex
+   violates the matroid augmentation axiom.
 4. **Knauer–Marc Excluded Partial-Cube Minor `Q_N^{--}(N)` (`claim_knauer_marc_minor`):**
    Proves that restricting `T_{W(n, m)}` (`3 ≤ m`, `2m ≤ n`) to star pairs and fixing
    `m - 3` coordinates to `+` and `m - 2` coordinates to `-` yields identically the
@@ -163,7 +168,7 @@ theorem claim_window_cardinality (n m w k : Nat)
 
 /-! ### 2. Direct Formalization of Padrol–Philippe Definitions 7.5, 7.10, and 7.13 -/
 
-/-- Parallelism in a sign-vector collection `T` (Padrol–Philippe Section 3.1, Footnote 4):
+/-- Parallelism in a sign-vector collection `T` (Padrol–Philippe §3.1 and §7.2, footnote 4):
 `e` and `f` are parallel if `X e = X f` for all `X ∈ T` or `X e = -(X f)` for all `X ∈ T`. -/
 def ParallelIn {E : Type} (T : (E → Sign) → Prop) (e f : E) : Prop :=
   (∀ X : E → Sign, T X → X e = X f) ∨ (∀ X : E → Sign, T X → X e = (X f).negate)

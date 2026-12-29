@@ -9,12 +9,13 @@ public import SweepAcycloid.PermBase
 /-!
 # VC-Dimension Rank of `T_{W(n, m)}` Equals `n - 2` (Claim 3)
 
-Proves `claim3_vc_dimension_eq` in pure core Lean 4:
+For `4 ≤ n`, `2 ≤ m`, `2 * m ≤ n` and `d + 2 = n`, the proof of
+`claim3_vc_dimension_eq` in pure core Lean 4 has two parts.
 - Lower bound: the path `{(r, r + 1) : r < d}` (`d = n - 2`) is shattered by `W(n, m)`.
 - Upper bound: any injective family `P : Fin (d + 1) → Pair n` either contains a cycle
-  (unorientable by any permutation) or forms a spanning tree (2-colorable, hence every
-  edge connects vertices at distinct distances from `x = n - 1`; orienting away from `x`
-  forces `σ⁻¹(x) = 0`, contradicting `m ≥ 2`).
+  whose cyclic orientation cannot be realized by any permutation or forms a spanning tree.
+  In the tree, every edge connects vertices at distinct distances from `x = n - 1`.
+  Orienting away from `x` forces `σ⁻¹(x) = 0`, outside the window for `m ≥ 2`.
 -/
 
 @[expose] public section
@@ -521,7 +522,7 @@ private theorem shattered_acyclic {n E : Nat} {S : Perm n → Prop}
   change (σ.inv (P r).snd).val < (σ.inv (P r).fst).val at hr_neg
   omega
 
-/-- Decidability of `ReachPrefix P t u v` (classical). -/
+/-- `v` is the least vertex in its component using the edges of `P` indexed below `t`. -/
 private noncomputable def isCompRep {n E : Nat} (P : Fin E → Pair n) (t : Nat) (v : Fin n) : Prop :=
   ∀ u : Fin n, u.val < v.val → ¬ ReachPrefix P t u v
 

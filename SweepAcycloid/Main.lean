@@ -21,9 +21,12 @@ Combines Claims 1, 2, 3, and 5 at `(n, m) = (r + 2, 3)` for every `r ≥ 4`.
 
 namespace SweepAcycloid
 
-/-- **Claim 9:** For every rank `r ≥ 4`, `W(r + 2, 3)` is a simple allowable graph of
-permutations / simple sweep acycloid of VC-dimension rank `r` whose sign-vector set is
-not the tope set of any oriented matroid on `Pair (r + 2)`. -/
+/-- **Claim 9:** For `r ≥ 4`, `W(r + 2, 3)` is closed under reversal. Any two members `σ`, `τ`
+are joined within the window by an adjacent-swap walk of length `invDist σ τ`.
+For each pair, some adjacent swap within the window flips its sign alone.
+The sign-vector set has VC dimension `r` and is not the tope set of any oriented
+matroid on `Pair (r + 2)`. The graph and acycloid conclusions are stated in
+`claim_q721_direct_all_ranks_ge_4`. -/
 theorem claim9_padrol_philippe_q721_all_ranks_ge_4 (r : Nat) (hr : 4 ≤ r) :
     (∀ σ : Perm (r + 2), InWindow (r + 2) 3 σ →
       ∃ τ : Perm (r + 2), IsReverse σ τ ∧ InWindow (r + 2) 3 τ) ∧

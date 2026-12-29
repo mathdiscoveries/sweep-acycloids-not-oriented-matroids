@@ -254,7 +254,7 @@ def fact : Nat → Nat
   | 0 => 1
   | k + 1 => (k + 1) * fact k
 
-/-- Parallelism in a sign-vector collection `T` (Padrol–Philippe Section 3.1, Footnote 4):
+/-- Parallelism in a sign-vector collection `T` (Padrol–Philippe §3.1 and §7.2, footnote 4):
 `e` and `f` are parallel if `X e = X f` for all `X ∈ T` or `X e = -(X f)` for all `X ∈ T`. -/
 def ParallelIn {E : Type} (T : (E → Sign) → Prop) (e f : E) : Prop :=
   (∀ X : E → Sign, T X → X e = X f) ∨ (∀ X : E → Sign, T X → X e = (X f).negate)

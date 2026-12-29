@@ -344,7 +344,7 @@ theorem sumFin_lt_of_false {k : Nat} (P : Fin k → Bool) (a : Fin k) (ha : P a 
       _ = k := by rw [sumFin_const, Nat.mul_one]
   omega
 
-/-- Counting via `sumFin`: an injection `Fin a → Fin b` implies `a ≤ b`. -/
+/-- Induction on the codomain size, skipping a preimage of its last element when present. -/
 theorem pigeonhole_fin {a b : Nat} (f : Fin a → Fin b) (hf : Function.Injective f) :
     a ≤ b := by
   induction b generalizing a with

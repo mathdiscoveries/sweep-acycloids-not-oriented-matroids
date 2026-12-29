@@ -92,7 +92,7 @@ Only standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) are pe
 #print axioms SweepAcycloid.claim_knauer_marc_minor
 #print axioms SweepAcycloid.claim_exists_tope_fin
 
--- Examples (Box 1 Sanity Examples)
+-- Examples (Section 2 Sanity Examples)
 #print axioms SweepAcycloid.example_signVec_id3
 #print axioms SweepAcycloid.example_invDist_id3
 #print axioms SweepAcycloid.example_invDist_rev3

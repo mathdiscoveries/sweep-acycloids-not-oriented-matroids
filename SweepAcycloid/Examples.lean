@@ -10,10 +10,10 @@ public import SweepAcycloid.PermWalks
 public import SweepAcycloid.Draft2Upgrades
 
 /-!
-# Concrete Sanity Examples for Box 1 (`SweepAcycloid`)
+# Concrete Sanity Examples for Section 2 (`SweepAcycloid`)
 
 Closed kernel-checked equalities and a discriminating Tamura conformity example
-illustrating core Box 1 definitions on concrete arguments (selected examples
+illustrating core Section 2 definitions on concrete arguments (selected examples
 only, not global identity proofs).
 -/
 
